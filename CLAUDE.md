@@ -1,18 +1,39 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Unofficial F1 strategy game. **Read `SPEC.md` at the start of each session**: it is the source of
+truth for scope, data, models, targets and milestones.
 
-## Current state
+## Commands
 
-This is a new repository with one commit (`Initial commit` on `main`, remote `origin` at `github.com/JamieCStewart/pitwall-strategy-game`). It contains only:
+| Command | Purpose |
+|---|---|
+| `uv sync` | Install Python and dependencies |
+| `make check` | Run every check: format, lint, types, tests |
+| `make fix` | Apply formatting and lint fixes |
+| `uv run pytest tests/test_x.py -k name` | Run one test |
 
-- `README.md`: a one-line description, "Motorsport Race Strategy game."
-- `LICENSE`: MIT, copyright 2026 JamieCStewart.
-- `.gitignore`: the standard GitHub Python template.
+## Layout
 
-There is no source code, package manifest, test suite, or build or lint configuration yet. No build, lint, or test commands exist to document.
+- `src/f1game/`: `ingest/` (download, clean), `models/` (fit), `engine/` (simulate), `ai/`, `api/`
+- `config/`: thresholds and race rules; `params/`: fitted parameters, committed
+- `data/`: git-ignored; `raw/` holds untouched API responses, `clean/` holds Parquet
+- `reports/`: data quality, model fit and validation reports
+- `web/`: React app, added in M4
 
-## Notes for future sessions
+`engine/` imports nothing from the rest of `f1game`, nor any I/O, web or database library.
+`tests/test_engine_boundary.py` enforces this.
 
-- The `.gitignore` suggests the project is intended to be Python, but nothing in the repo confirms the language or stack. Check with the user before assuming one.
-- Once code lands, replace this section with the real build, test, and lint commands and the high-level architecture. Do not guess them in advance.
+## Working rules (SPEC section 10)
+
+- Plan the milestone before writing code. One milestone at a time, then stop for the user.
+- Write tests from the acceptance criteria first. Run `make check` before calling anything done.
+- Make routine technical decisions yourself and log notable ones in `DECISIONS.md`.
+- Stop and ask before changing scope, validation targets, the data split or the tech stack.
+- If the same problem survives three genuine attempts, record it in `NOTES.md` and stop.
+- Never fake data, weaken a test or hard-code a result to get a pass.
+- Report results honestly, including failures and assumptions.
+- Print summaries, not large tables or raw API responses.
+- Commit small working steps.
+
+Tests use saved fixtures, never the live API. OpenF1 access in a cloud session needs an environment
+that allows `api.openf1.org`.
