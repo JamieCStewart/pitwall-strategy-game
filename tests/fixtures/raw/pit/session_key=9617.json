@@ -1,0 +1,6 @@
+[
+{"date":"2024-10-20T19:48:17.561000+00:00","session_key":9617,"stop_duration":2.7,"lap_number":25,"lane_duration":24.228,"driver_number":1,"meeting_key":1247,"pit_duration":24.228},
+{"date":"2024-10-20T19:49:45.492000+00:00","session_key":9617,"stop_duration":2.5,"lap_number":26,"lane_duration":23.817,"driver_number":16,"meeting_key":1247,"pit_duration":23.817},
+{"date":"2024-10-20T19:58:17.472000+00:00","session_key":9617,"stop_duration":2.2,"lap_number":31,"lane_duration":23.731,"driver_number":4,"meeting_key":1247,"pit_duration":23.731},
+{"date":"2024-10-20T20:13:46.808000+00:00","session_key":9617,"stop_duration":8.0,"lap_number":40,"lane_duration":29.327,"driver_number":63,"meeting_key":1247,"pit_duration":29.327}
+]

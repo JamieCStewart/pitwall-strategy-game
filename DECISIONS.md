@@ -10,3 +10,23 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   with the milestone that first uses them.
 - **The engine boundary is an allow-list test**: standard library (minus network, process and
   database modules), `numpy`, and `f1game.engine` itself.
+
+## M1
+
+- **`httpx` is the download client** (approved with the M1 plan).
+- **Requests are evenly spaced, 2.4 s apart.** This keeps to 25 a minute even when a run is stopped and
+  restarted, which a counter held in memory would not.
+- **"No results" (HTTP 404) is saved as no data.** OpenF1 answers 404 for an empty result. Any other 404
+  or client error stops the run and is not saved.
+- **The grid comes from the main qualifying session.** `/starting_grid` has nothing under race sessions,
+  and asking by meeting also returns the sprint grid.
+- **Safety cars and VSCs last until "TRACK CLEAR"**, not "IN THIS LAP" or "ENDING", because cars are held
+  up until then.
+- **A yellow in any sector excludes that lap for every car.** Cautious: OpenF1 does not say which cars
+  passed the yellow. The report shows how many laps this costs.
+- **Clean air needs two gaps over 2 s:** the median interval to the car one place ahead, and the time since
+  any car last crossed the line. The first alone misses lapped cars; the second alone misses the rest of
+  the lap.
+- **An extreme outlier is at least 2 s, and 5 robust standard deviations, from its stint's trend.** A
+  tighter limit removed ordinary slow laps, which M2 needs for the random variation in lap times.
+- **Test fixtures are trimmed OpenF1 data** and carry its CC BY-NC-SA licence, not MIT.

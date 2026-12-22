@@ -1,0 +1,15 @@
+# Settings for downloading and cleaning race data (SPEC section 4).
+
+[download]
+base_url = "https://api.openf1.org/v1/"
+requests_per_minute = 25    # OpenF1's documented free limit is 30 a minute and 3 a second
+max_attempts = 6
+timeout_seconds = 60
+
+[clean]
+clean_air_gap_s = 2.0       # SPEC 4.4
+# A lap is an extreme outlier when it is further than `outlier_mads` robust standard deviations
+# from its stint's straight-line trend. The floor stops very consistent stints flagging ordinary laps.
+outlier_mads = 5.0
+outlier_min_scale_s = 0.4   # so a lap must be at least 2 s off; smaller slips are real variation
+outlier_min_laps = 6        # stints with fewer comparable laps are not checked
