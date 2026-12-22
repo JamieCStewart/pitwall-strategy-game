@@ -34,3 +34,8 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   the thresholds are assumptions, fixed before the full download. They can be changed.
 - **One race failing does not stop the full run.** It is listed in the report and the command exits
   non-zero.
+- **A missing chequered flag message falls back to `SESSION FINISHED`** (Monza 2023).
+- **The lap before a pit-out lap counts as an in-lap**, as well as laps in `/pit`. OpenF1 has no pit data
+  for the first six races of 2023. Nothing is added to the `pit_stops` table.
+- **Any lap over 1.2 times the race's median clean lap is an outlier.** The trend test skips short
+  stints, which let a few incident laps through. Added after seeing the full data.

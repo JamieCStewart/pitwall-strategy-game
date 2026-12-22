@@ -12,7 +12,9 @@ clean_air_gap_s = 2.0       # SPEC 4.4
 # from its stint's straight-line trend. The floor stops very consistent stints flagging ordinary laps.
 outlier_mads = 5.0
 outlier_min_scale_s = 0.4   # so a lap must be at least 2 s off; smaller slips are real variation
-outlier_min_laps = 6        # stints with fewer comparable laps are not checked
+outlier_min_laps = 6        # stints with fewer comparable laps get no trend check
+# Backstop for every stint: slower than this multiple of the race's median clean lap.
+outlier_max_ratio = 1.2
 
 [report]
 # SPEC 9 (M1) asks whether the chosen tracks have "enough" clean dry laps without defining it.

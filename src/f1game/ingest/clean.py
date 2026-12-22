@@ -30,9 +30,12 @@ def clean_race(raw: RawRace, config: CleanConfig) -> Tables:
     key = raw.session["session_key"]
     messages = raw.data["race_control"]
     started = session_time(messages, "SESSION STARTED")
-    finished = session_time(messages, "CHEQUERED FLAG")
+    # A few races (Monza 2023) have no chequered flag message.
+    finished = session_time(messages, "CHEQUERED FLAG") or session_time(
+        messages, "SESSION FINISHED"
+    )
     if started is None or finished is None:
-        raise ValueError(f"race {key}: race control has no start or chequered flag")
+        raise ValueError(f"race {key}: race control has no start or finish")
 
     # Cars still on track finish their lap after the flag, so statuses stay open a while longer.
     periods = status_periods(messages, finished + timedelta(minutes=5))
@@ -100,6 +103,10 @@ def _laps(
 ) -> list[Row]:
     stints = _by_driver(raw.data["stints"])
     pit_laps = {(p["driver_number"], p["lap_number"]) for p in raw.data["pit"]}
+    # Some races have no pit data. The lap before an out-lap is an in-lap either way.
+    pit_laps |= {
+        (r["driver_number"], r["lap_number"] - 1) for r in raw.data["laps"] if r["is_pit_out_lap"]
+    }
     positions = {d: _timeline(rows) for d, rows in _by_driver(raw.data["position"]).items()}
     intervals = {d: _timeline(rows) for d, rows in _by_driver(raw.data["intervals"]).items()}
     crossings = sorted(
@@ -228,7 +235,13 @@ def _line_gap(
 
 
 def _mark_outliers(rows: list[Row], config: CleanConfig) -> None:
-    """Flag laps far from the straight-line trend of the same driver's stint."""
+    """Flag very slow laps, and laps far from the trend of the same driver's stint."""
+    typical = [row["lap_time_s"] for row in rows if not row["exclusions"]]
+    if typical:
+        limit = config.outlier_max_ratio * median(typical)
+        for row in rows:
+            if not row["exclusions"] and row["lap_time_s"] > limit:
+                row["exclusions"].append("outlier")
     stints: dict[tuple[int, int], list[Row]] = defaultdict(list)
     for row in rows:
         if not row["exclusions"]:

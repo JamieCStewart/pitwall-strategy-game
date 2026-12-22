@@ -24,6 +24,7 @@ class CleanConfig:
     outlier_mads: float
     outlier_min_scale_s: float
     outlier_min_laps: int
+    outlier_max_ratio: float
 
 
 @dataclass(frozen=True)

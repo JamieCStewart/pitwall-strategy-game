@@ -119,7 +119,7 @@ def test_only_extreme_laps_are_outliers(raw: RawRace, seconds: float, flagged: b
 
 
 def test_short_stints_are_not_checked_for_outliers(raw: RawRace) -> None:
-    strict = CleanConfig(2.0, 0.0, 0.0001, 1000)
+    strict = CleanConfig(2.0, 0.0, 0.0001, 1000, 1.2)
     assert not clean_race(raw, strict)["laps"]["exclusions"].explode().eq("outlier").any()
 
 
@@ -168,3 +168,26 @@ def test_report_and_parquet_round_trip(raw: RawRace, tables: Tables, tmp_path: P
 
 def test_fixtures_are_enough_to_run_without_the_network(offline_client: OpenF1Client) -> None:
     assert offline_client.requests_made == 0
+
+
+def test_session_finished_stands_in_for_a_missing_chequered_flag(raw: RawRace) -> None:
+    messages = [m for m in raw.data["race_control"] if m["message"] != "CHEQUERED FLAG"]
+    tables = cleaned(edited(raw, "race_control", messages))
+    assert tables["races"]["finished_at"].item() is not None
+    assert lap(tables, LEC, 6)["usable"]
+
+
+def test_in_laps_are_found_from_out_laps_when_there_is_no_pit_data(raw: RawRace) -> None:
+    tables = cleaned(edited(raw, "pit", []))
+    assert lap(tables, LEC, 26)["exclusions"] == ["in_lap"]
+    assert lap(tables, LEC, 27)["exclusions"] == ["out_lap"]
+    assert len(tables["pit_stops"]) == 0
+
+
+def test_very_slow_laps_are_outliers_even_in_short_stints(raw: RawRace) -> None:
+    laps = [dict(r) for r in raw.data["laps"]]
+    target = next(r for r in laps if r["driver_number"] == LEC and r["lap_number"] == 35)
+    target["lap_duration"] *= 1.3
+    strict = CleanConfig(2.0, 5.0, 0.4, 1000, 1.2)  # no stint is long enough for the trend test
+    result = lap(clean_race(edited(raw, "laps", laps), strict), LEC, 35)
+    assert result["exclusions"] == ["outlier"]
