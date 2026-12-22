@@ -26,6 +26,21 @@ class CleanConfig:
     outlier_min_laps: int
 
 
+@dataclass(frozen=True)
+class ReportConfig:
+    tracks: list[str]
+    training_years: list[int]
+    test_years: list[int]
+    min_usable_laps: int
+    min_clean_air_laps: int
+    min_compound_laps: int
+    min_compounds: int
+
+
+def load_report_config(path: Path = ROOT / "config" / "ingest.toml") -> ReportConfig:
+    return ReportConfig(**tomllib.loads(path.read_text())["report"])
+
+
 def load_config(
     path: Path = ROOT / "config" / "ingest.toml",
 ) -> tuple[DownloadConfig, CleanConfig]:

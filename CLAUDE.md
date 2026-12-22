@@ -10,6 +10,7 @@ truth for scope, data, models, targets and milestones.
 | `uv sync` | Install Python and dependencies |
 | `make check` | Run every check: format, lint, types, tests |
 | `make fix` | Apply formatting and lint fixes |
+| `uv run python -m f1game.ingest` | Download (once), clean and report on every race |
 | `uv run python -m f1game.ingest 2024 9617` | Download, clean and report on one race |
 | `uv run pytest tests/test_x.py -k name` | Run one test |
 

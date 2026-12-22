@@ -30,3 +30,7 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
 - **An extreme outlier is at least 2 s, and 5 robust standard deviations, from its stint's trend.** A
   tighter limit removed ordinary slow laps, which M2 needs for the random variation in lap times.
 - **Test fixtures are trimmed OpenF1 data** and carry its CC BY-NC-SA licence, not MIT.
+- **"Enough" clean laps is defined in `config/ingest.toml`** (`[report]`). The spec gives no number, so
+  the thresholds are assumptions, fixed before the full download. They can be changed.
+- **One race failing does not stop the full run.** It is listed in the report and the command exits
+  non-zero.
