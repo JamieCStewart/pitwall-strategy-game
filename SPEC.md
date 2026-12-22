@@ -1,0 +1,312 @@
+# F1 Strategy Game: Specification
+
+## 1. What we are building
+
+A single-player browser game in which the player runs race strategy for one F1 team (two cars) against AI-run rivals. Race behaviour comes from models fitted to real race data.
+
+**Purpose:** personal interest, learning, and possibly a public portfolio project. Not a commercial product.
+
+**Success means:**
+
+1. Simulated races look like real ones, measured against the targets in section 7.
+2. Strategy decisions matter: good calls gain places and bad calls lose them, but luck still plays a part.
+3. The player wants to play again.
+
+When realism and fun conflict, keep the fitted baseline realistic and tune the game mechanics (pace modes, information shown, race speed).
+
+### In scope (version 1)
+
+- One player, one race at a time, two cars, all other cars run by AI
+- Dry races at three tracks: Hungaroring, Monza, Barcelona
+- Decisions: when to pit, which compound to fit, pace mode
+- Safety cars, virtual safety cars, retirements, variable pit stops
+- Runs locally
+
+### Out of scope (version 1)
+
+Do not build these, or add abstractions for them, unless this spec changes:
+
+- Multiplayer, accounts, matchmaking, hosting
+- Rain, intermediate and wet tyres
+- Red flags, sprints, qualifying, practice, car setup, seasons, budgets
+- Car telemetry (`/car_data`, `/location`), team radio, 3D graphics
+- 2026 data (different technical regulations)
+- Machine learning models, unless a simple model has failed its target and the user agrees
+
+## 2. Tech stack
+
+| Area | Choice |
+|---|---|
+| Python | Managed with `uv`; type hints throughout |
+| Quality | `pytest`, `ruff`, `mypy` on `engine/` |
+| Race data | Raw JSON on disk, then Parquet, queried with DuckDB |
+| Modelling | `numpy`, `scipy`, `polars`; `statsmodels` if needed |
+| API | FastAPI |
+| Saved races | SQLite |
+| Front end | React, TypeScript, Vite; `vitest` and Playwright |
+
+Ask before adding any other significant dependency or service.
+
+## 3. Repository layout
+
+```text
+data/            # git-ignored
+  raw/           # untouched API responses
+  clean/         # Parquet tables
+params/          # fitted model parameters, versioned JSON, committed
+config/          # team and driver names, colours, race rules
+src/f1game/
+  ingest/        # download and clean
+  models/        # fit parameters from clean data
+  engine/        # race simulation, no I/O
+  ai/            # rival strategy
+  api/           # FastAPI
+web/             # React app
+tests/
+reports/         # data quality, model fit and validation reports
+```
+
+**Dependency rule:** `engine/` imports nothing from `ingest/`, `models/`, `api/` or any web or database library. It receives parameters as plain typed objects.
+
+## 4. Data
+
+### 4.1 Source
+
+OpenF1, base URL `https://api.openf1.org/v1/`. Historical data from 2023 onwards is free and needs no login. Do not use FastF1's timing data: since October 2026 it needs a paid F1 TV subscription.
+
+Scope: every **Race** session (not Sprint) from 2023, 2024 and 2025. Exclude cancelled sessions.
+
+| Endpoint | Used for |
+|---|---|
+| `/meetings`, `/sessions` | Finding races and circuits |
+| `/drivers` | Driver and team for each race |
+| `/laps` | Lap times, pit-out laps |
+| `/stints` | Compound, stint length, tyre age at start |
+| `/pit` | Pit lane time, stationary time |
+| `/position`, `/intervals` | Running order and gaps |
+| `/race_control` | Safety cars, VSCs, flags |
+| `/weather` | Excluding wet races, track temperature |
+| `/starting_grid`, `/session_result` | Grid, result, retirements |
+
+### 4.2 Known data problems
+
+- `/pit`: `stop_duration` only exists from the 2024 US Grand Prix. Use `lane_duration` for pit loss. `pit_duration` is deprecated.
+- `/laps`: `date_start` is approximate. There is no track status per lap, so derive it from `/race_control` messages.
+- `/intervals`: values can be `null` or text such as `+1 LAP`.
+- `/overtakes`: may be incomplete and includes changes from pit stops and penalties. Do not treat it as a clean count of on-track passes.
+- Compounds are only labelled SOFT, MEDIUM and HARD. The actual tyre behind each label varies by race. Fit per track and do not compare labels across tracks.
+
+### 4.3 Download rules
+
+- Save every raw response before processing it. Never download the same thing twice.
+- Make downloads resumable after interruption.
+- Limit to 25 requests a minute. The official docs do not state a limit; third-party sources report 30. On HTTP 429, honour `Retry-After` if present, otherwise back off exponentially.
+- Prove the pipeline on one race before downloading the rest.
+- Never invent or silently fill missing data. Record it in the report.
+- Tests use small saved fixtures, never the live API.
+
+### 4.4 Clean laps
+
+A lap used for pace and tyre fitting must be: green flag throughout, not lap 1, not an in-lap or out-lap, on a dry compound, in a dry race, and not an extreme outlier for that driver and stint. Also flag laps as **clean air** when the gap to the car ahead is more than 2 seconds. Keep excluded laps in the table with the reason.
+
+## 5. Models
+
+Prefer simple, explainable models. Every parameter in `params/` records its value, uncertainty, sample size, and whether it was **fitted**, **pooled** or **assumed**.
+
+### 5.1 Lap time
+
+```text
+lap time = track base
+         + car and driver pace
+         + fuel effect
+         + tyre effect (compound, age)
+         + pace mode
+         + traffic effect
+         + random variation
+```
+
+| Component | Approach |
+|---|---|
+| Track base | Per track, from clean-air laps |
+| Car and driver pace | Percentage gap to the fastest car, per season, using dry races at all tracks. Shrink small samples towards the team average |
+| Fuel | **Assumed**, not fitted: it cannot be reliably separated from tyre wear. Start at 0.03 s per kg and 110 kg at the start, burned evenly |
+| Tyre | Per track and compound: initial offset plus wear that increases with age. Pool across tracks where data is thin |
+| Pace mode | **Designed**, see 5.3 |
+| Traffic | Time lost when close behind another car |
+| Variation | Per driver, with occasional slow laps. Do not assume it is normally distributed |
+
+**Known bias:** teams pit before tyres collapse, so the data understates wear on old tyres. Beyond the observed stint lengths, add an assumed steep loss of pace (the "cliff") and mark it as assumed.
+
+### 5.2 Race events
+
+| Event | Approach |
+|---|---|
+| Pit loss | Per track, from in-laps and out-laps against normal laps; separate values for green flag, safety car and VSC |
+| Pit stop variation | Skewed distribution with rare slow stops |
+| Overtaking | Probability per lap from pace difference and track difficulty |
+| Safety car and VSC | Chance per lap and duration, pooled across tracks with a track adjustment |
+| Retirement | Chance per lap, pooled |
+| Lap 1 | Position changes from the grid, drawn from history |
+
+Under a safety car, lap times rise, gaps close up, and overtaking stops. Under a VSC, lap times rise and gaps hold.
+
+### 5.3 Pace modes (game mechanic)
+
+There is no public data for this, so the numbers are design choices held in config:
+
+| Mode | Lap time | Tyre wear | Risk |
+|---|---|---|---|
+| Push | 0.4 s faster | 1.6x | Slightly more errors |
+| Normal | Baseline | 1.0x | Baseline |
+| Conserve | 0.5 s slower | 0.6x | Slightly fewer errors |
+
+Tune these in milestone 4 so that no single mode is best all race.
+
+## 6. Simulation engine
+
+### 6.1 Design
+
+A pure function that advances the race by one lap:
+
+```python
+def advance(state: RaceState, decisions: Decisions, params: RaceParams) -> RaceState: ...
+```
+
+- **Deterministic:** the same seed, parameters and decisions give an identical race.
+- **Stable randomness:** derive each random draw from seed, lap, car and purpose. A player's pit stop must not change when the safety car appears or how other cars' random draws fall.
+- **Fast:** 1,000 full races without AI search in under 60 seconds on a laptop.
+- **Server decides everything:** the browser never calculates results.
+
+### 6.2 Order of a lap
+
+1. Apply decisions
+2. Decide retirements and track status
+3. Calculate each car's lap time
+4. Resolve pit stops
+5. Resolve traffic and overtaking
+6. Update gaps, positions, tyres and fuel
+7. Record events
+
+### 6.3 Rules
+
+- A decision applies to the next lap to be simulated.
+- Every finisher must use at least two different dry compounds. Breaking this means disqualification; the interface must warn the player in good time.
+- Tyre sets are unlimited in version 1.
+- If both cars pit on the same lap and are close together, the second waits.
+- Lapped cars finish on the lap in which the winner finishes.
+
+### 6.4 AI rivals
+
+- Each starts with a sensible plan, chosen by simulating several strategies for that track.
+- Each reacts to safety cars, undercut threats, traffic and worn tyres.
+- AI sees only what the player could see. It must never read future random events.
+- Teams vary slightly, so they don't all pit on the same lap.
+
+## 7. Validation
+
+**Data split:** fit track, tyre and overtaking parameters on 2023 and 2024. Test on the 2025 races at the three tracks. Take 2025 car and driver pace from *other* 2025 races only.
+
+| Check | Starting target |
+|---|---|
+| Green-flag lap time error on test races | Mean absolute error within 0.7% |
+| Winning time, for test races without a safety car | Median within 1% |
+| Stop count | Most common simulated count matches the real one at 2 or more of 3 tracks |
+| Finishing order | Average rank correlation with the real result of 0.6 or more |
+| Spread of results | 80-97% of real finishes fall inside the simulated 5th-95th percentile range |
+| Retirements and safety cars | Simulated rate within 25% of the 2023-2025 rate |
+
+Use 1,000 simulated races per track. With only three test races this is a sanity check, not proof, and the report must say so.
+
+**These targets are starting estimates. Claude must not loosen a target, drop a race or change the data split to get a pass.** If a target looks wrong, stop, explain why, and ask.
+
+## 8. The game
+
+### 8.1 Flow
+
+1. Choose track, team and starting tyres for both cars. Grid is generated from car and driver pace with some variation.
+2. Race runs at about 8 seconds a lap, with pause, 2x and 4x speeds.
+3. The player gives orders at any time, including while paused.
+4. The race pauses automatically for a safety car or VSC (can be turned off).
+5. Results show finishing order, a strategy timeline for every car, and the key moments that decided the race.
+
+### 8.2 Race screen
+
+- **Timing tower:** position, driver, gap, interval, compound, tyre age, stops made
+- **Two car panels:** tyre condition, recent lap times, pace mode, pit order with compound choice and cancel
+- **Pit prediction:** where each car would rejoin if it pitted now
+- **Track status and event log**
+- **Gap chart** over the race
+- Works from 1280 px wide; usable by keyboard; tyre compounds identified by letter as well as colour
+
+Show the player estimates, as a real pit wall would have. Never show exact hidden wear values or future events.
+
+### 8.3 API
+
+| Method and path | Purpose |
+|---|---|
+| `GET /api/setup` | Tracks, teams, compounds |
+| `POST /api/races` | Create a race (optional seed) |
+| `GET /api/races/{id}` | Current visible state |
+| `POST /api/races/{id}/advance` | Send decisions, simulate one lap |
+| `GET /api/races/{id}/results` | Results and analysis |
+
+`advance` includes the expected lap number, so a repeated request cannot simulate a lap twice. SQLite stores the seed, parameter version and decision log, which is enough to replay any race.
+
+## 9. Milestones
+
+Work on one at a time, in order. Each ends with passing tests, a short report in `reports/`, a commit, and a stop for the user.
+
+### M0: Project setup
+- [ ] Layout, tooling, and a single command that runs all checks
+- [ ] Short `CLAUDE.md` with commands, layout and the rules in section 10
+
+### M1: Data
+- [ ] One race downloaded, cleaned and checked end to end
+- [ ] All 2023-2025 races downloaded; a second run makes no unnecessary requests
+- [ ] Clean Parquet tables with documented columns
+- [ ] Report lists missing data, wet races, and usable laps per track, season and compound
+- [ ] Report confirms whether the three chosen tracks have enough clean dry laps, and suggests replacements if not
+
+### M2: Models
+- [ ] All section 5 parameters saved with uncertainty and source
+- [ ] Charts of tyre curves, pace and residuals for each track
+- [ ] Any parameter with an implausible sign or size is flagged, not hidden
+- [ ] **User reviews the curves before M3**
+
+### M3: Simulator
+- [ ] Engine and AI rivals meet sections 6.1-6.4
+- [ ] Tests cover determinism, stable randomness, rules and pit stops
+- [ ] Validation report against every section 7 target
+- [ ] A command-line race that prints a lap-by-lap summary
+
+### M4: Playable game
+- [ ] Section 8 complete at all three tracks
+- [ ] Playwright test completes a full race
+- [ ] Balance report: always-push, always-conserve and random strategies all lose to the AI plan on average with equal cars
+- [ ] **User plays at least five races and decides what to tune**
+
+### M5: Breadth (later)
+More dry tracks first, then rain, then red flags. Write a spec update before starting.
+
+### M6: Multiplayer (later)
+Private rooms, with the server running the clock instead of the browser. Write a spec update before starting.
+
+## 10. Working rules for Claude
+
+- Read this file at the start of each session. Plan the milestone before writing code.
+- Write tests from the acceptance criteria first. Run all checks before calling anything done.
+- Make routine technical decisions yourself and log notable ones in `DECISIONS.md`.
+- Stop and ask before changing scope, validation targets, the data split or the tech stack.
+- If the same problem survives three genuine attempts, record it in `NOTES.md` and stop.
+- Never fake data, weaken a test or hard-code a result to get a pass.
+- Report results honestly, including failures and assumptions.
+- Print summaries, not large tables or raw API responses.
+- Commit small working steps.
+
+## 11. If the repository becomes public
+
+- Keep downloaded data out of git. Check OpenF1's terms before publishing any derived data.
+- Do not use F1 or team logos, driver photos or official branding, including in the project name.
+- Keep names and colours in `config/` so fictional ones can replace them.
+- State in the README that the project is unofficial, not associated with Formula 1, and credits OpenF1.
+- Check the licence of any outside code before reusing it.
