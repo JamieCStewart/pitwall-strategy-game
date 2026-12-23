@@ -57,3 +57,5 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
 - **Safety car pit loss compares cars that stopped with cars that stayed out on the same laps**, since
   there is no normal lap time under a safety car.
 - **Stops with a pending time penalty are left out of stationary times.** All 33 lasted over 7.5 s.
+- **Base lap times come from 2024 only** (user decision, made before looking at 2025 lap times). Monza was
+  about 2 s a lap quicker in 2024 than in 2023. Tyre wear still uses both years.

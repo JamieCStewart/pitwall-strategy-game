@@ -333,28 +333,33 @@ def _season_pace(rows: list[tuple[int, tuple[str, str], float]], config: ModelCo
 
 
 def track_base(
-    fit: LapFit, track: str, laps: pl.DataFrame, pace: dict[int, SeasonPace]
+    fit: LapFit,
+    track: str,
+    laps: pl.DataFrame,
+    pace: dict[int, SeasonPace],
+    config: ModelConfig,
 ) -> Estimate:
-    """Lap time of the fastest car: new mediums, empty tank, clear track."""
+    """Lap time of the fastest car: new mediums, empty tank, clear track.
+
+    Only the base year counts, as a track can change between seasons. Other years go in the note.
+    """
     entries = (
         laps.filter(pl.col("circuit") == track)
         .select("session_key", "driver_number", "driver", "team", "year")
         .unique()
+        .sort("session_key", "driver_number")
     )
-    by_race: dict[int, list[float]] = defaultdict(list)
+    by_year: dict[int, list[float]] = defaultdict(list)
     for key, number, driver, team, year in entries.iter_rows():
         gap = pace[year].gap_pct.get((driver, team))
         level = fit.level.get((key, number))
         if gap is not None and level is not None:
-            by_race[key].append(level * float(np.exp(-gap.value / 100)))
-    medians = [median_estimate(v) for v in by_race.values()]
-    error = float(np.mean([e**2 for _, e in medians]) / len(medians)) ** 0.5
-    if len(medians) > 1:
-        between = float(np.std([m for m, _ in medians], ddof=1)) / len(medians) ** 0.5
-        error = max(error, between)
-    return Estimate(
-        float(np.mean([m for m, _ in medians])), error, len(medians), "fitted", "races averaged"
-    )
+            by_year[year].append(level * float(np.exp(-gap.value / 100)))
+    base = by_year.pop(config.base_lap_year)
+    value, error = median_estimate(base)
+    others = ", ".join(f"{y}: {np.median(v):.2f}" for y, v in sorted(by_year.items()))
+    note = f"cars in {config.base_lap_year}; excludes change between seasons"
+    return Estimate(value, error, len(base), "fitted", note + (f" ({others})" if others else ""))
 
 
 # --- Random variation ------------------------------------------------------------------------

@@ -25,11 +25,11 @@
  "tracks": {
   "Hungaroring": {
    "base_lap_s": {
-    "value": 80.756,
-    "uncertainty": 0.0926,
-    "n": 2,
+    "value": 80.663,
+    "uncertainty": 0.056,
+    "n": 20,
     "source": "fitted",
-    "note": "races averaged"
+    "note": "cars in 2024; excludes change between seasons (2023: 80.85)"
    },
    "tyres": {
     "SOFT": {
@@ -156,11 +156,11 @@
   },
   "Monza": {
    "base_lap_s": {
-    "value": 82.568,
-    "uncertainty": 1.12,
-    "n": 2,
+    "value": 81.447,
+    "uncertainty": 0.126,
+    "n": 20,
     "source": "fitted",
-    "note": "races averaged"
+    "note": "cars in 2024; excludes change between seasons (2023: 83.69)"
    },
    "tyres": {
     "SOFT": {
@@ -287,11 +287,11 @@
   },
   "Catalunya": {
    "base_lap_s": {
-    "value": 77.021,
-    "uncertainty": 0.232,
-    "n": 2,
+    "value": 77.253,
+    "uncertainty": 0.0991,
+    "n": 20,
     "source": "fitted",
-    "note": "races averaged"
+    "note": "cars in 2024; excludes change between seasons (2023: 76.79)"
    },
    "tyres": {
     "SOFT": {
@@ -1716,7 +1716,6 @@
   "Hungaroring: MEDIUM wears more slowly than HARD (0.065 against 0.078 s per lap)",
   "Monza HARD offset is -0.0816 \u00b1 0.2, outside 0 to 1.5 (within two standard errors)",
   "Monza: the assumed SOFT cliff comes later than MEDIUM",
-  "Monza: MEDIUM wears more slowly than HARD (0.063 against 0.065 s per lap)",
-  "Monza base lap time is uncertain by 1.1 s, more than 1%: its races disagree"
+  "Monza: MEDIUM wears more slowly than HARD (0.063 against 0.065 s per lap)"
  ]
 }

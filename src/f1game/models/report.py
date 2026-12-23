@@ -92,15 +92,17 @@ def model_report(models: Models, config: ModelConfig) -> str:
         "",
         "## Tracks",
         "",
-        "Base lap: the fastest car on new mediums, with no fuel and a clear track.",
+        f"Base lap: the fastest car on new mediums, with no fuel and a clear track, in "
+        f"{config.base_lap_year}. The uncertainty leaves out change between seasons.",
         "",
-        "| Track | Base lap (s) | Green pit loss (s) | Stops |",
-        "|---|---|---|---|",
+        "| Track | Base lap (s) | Other seasons (s) | Green pit loss (s) | Stops |",
+        "|---|---|---|---|---|",
     ]
     for track in config.tracks:
-        loss = pit.green_loss_s[track]
+        loss, base = pit.green_loss_s[track], models.base_s[track]
+        earlier = base.note.partition("(")[2].rstrip(")")
         lines.append(
-            f"| {NAMES.get(track, track)} | {pm(models.base_s[track])} | {pm(loss, 1)} | {loss.n} |"
+            f"| {NAMES.get(track, track)} | {pm(base)} | {earlier} | {pm(loss, 1)} | {loss.n} |"
         )
     lines += [
         "",

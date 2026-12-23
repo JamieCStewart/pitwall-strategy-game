@@ -38,6 +38,7 @@ class Traffic:
 class ModelConfig:
     tracks: list[str]
     training_years: list[int]
+    base_lap_year: int
     fuel: Fuel
     tyres: Tyres
     pace: Pace
@@ -53,6 +54,7 @@ def load_model_config(path: Path = ROOT / "config" / "models.toml") -> ModelConf
     return ModelConfig(
         tracks=raw["tracks"],
         training_years=raw["training_years"],
+        base_lap_year=raw["base_lap_year"],
         fuel=Fuel(**raw["fuel"]),
         tyres=Tyres(**raw["tyres"]),
         pace=Pace(**raw["pace"]),

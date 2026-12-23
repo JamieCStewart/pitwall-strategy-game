@@ -68,7 +68,9 @@ def fit_all(data: RaceData, config: ModelConfig) -> Models:
     pairs = overtaking_chances(training.laps, races, config.overtake_max_gap_s)
     return Models(
         training=training,
-        base_s={t: track_base(track_fits[t], t, training.laps, pace) for t in config.tracks},
+        base_s={
+            t: track_base(track_fits[t], t, training.laps, pace, config) for t in config.tracks
+        },
         tyres=tyres,
         track_fits=track_fits,
         fuel_sensitivity={
@@ -120,12 +122,6 @@ def plausibility_flags(models: Models, config: ModelConfig) -> list[str]:
                 )
             if compounds[softer].cliff_age.value > compounds[harder].cliff_age.value:
                 flags.append(f"{track}: the assumed {softer} cliff comes later than {harder}")
-        base = models.base_s[track]
-        if base.uncertainty and base.uncertainty > 0.01 * base.value:
-            flags.append(
-                f"{track} base lap time is uncertain by {base.uncertainty:.1f} s, "
-                "more than 1%: its races disagree"
-            )
         check(f"{track} pit loss", "pit_loss_s", models.pit.green_loss_s[track])
     for status, ratio in models.pit.caution_ratio.items():
         check(f"{status} pit loss ratio", "caution_pit_ratio", ratio)

@@ -13,7 +13,6 @@ Surprising signs or sizes. These are left as fitted.
 - Monza HARD offset is -0.0816 ± 0.2, outside 0 to 1.5 (within two standard errors)
 - Monza: the assumed SOFT cliff comes later than MEDIUM
 - Monza: MEDIUM wears more slowly than HARD (0.063 against 0.065 s per lap)
-- Monza base lap time is uncertain by 1.1 s, more than 1%: its races disagree
 
 ## Tyres
 
@@ -64,13 +63,13 @@ Pace also moves from race to race, by 0.41 ± 0.02% in 2023, 0.39 ± 0.01% in 20
 
 ## Tracks
 
-Base lap: the fastest car on new mediums, with no fuel and a clear track.
+Base lap: the fastest car on new mediums, with no fuel and a clear track, in 2024. The uncertainty leaves out change between seasons.
 
-| Track | Base lap (s) | Green pit loss (s) | Stops |
-|---|---|---|---|
-| Hungaroring | 80.76 ± 0.09 | 21.4 ± 0.5 | 76 |
-| Monza | 82.57 ± 1.12 | 25.6 ± 0.3 | 54 |
-| Barcelona | 77.02 ± 0.23 | 23.4 ± 0.4 | 84 |
+| Track | Base lap (s) | Other seasons (s) | Green pit loss (s) | Stops |
+|---|---|---|---|---|
+| Hungaroring | 80.66 ± 0.06 | 2023: 80.85 | 21.4 ± 0.5 | 76 |
+| Monza | 81.45 ± 0.13 | 2023: 83.69 | 25.6 ± 0.3 | 54 |
+| Barcelona | 77.25 ± 0.10 | 2023: 76.79 | 23.4 ± 0.4 | 84 |
 
 ## Overtaking
 

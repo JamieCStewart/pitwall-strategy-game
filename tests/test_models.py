@@ -346,3 +346,13 @@ def test_pooling_shrinks_noisy_groups_most() -> None:
 
 def test_fits_are_repeatable(models: Models) -> None:
     assert parameters(fit_all(generated(), CONFIG), CONFIG) == parameters(models, CONFIG)
+
+
+def test_base_lap_uses_only_the_base_year(models: Models) -> None:
+    data = generated()
+    resurfaced = data.laps.with_columns(
+        lap_time_s=pl.col("lap_time_s") + 3 * (pl.col("year") == 2023).cast(pl.Float64)
+    )
+    changed = fit_all(replace(data, laps=resurfaced), CONFIG)
+    for track in CONFIG.tracks:
+        assert near(changed.base_s[track], BASE[track], 0.2)
