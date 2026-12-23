@@ -39,3 +39,21 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   for the first six races of 2023. Nothing is added to the `pit_stops` table.
 - **Any lap over 1.2 times the race's median clean lap is an outlier.** The trend test skips short
   stints, which let a few incident laps through. Added after seeing the full data.
+
+## M2
+
+- **`matplotlib` draws the report charts** (approved with the M2 plan).
+- **Only the three 2025 test races are held out of everything.** Other 2025 races set 2025 driver pace,
+  driver variation and stationary times. All other fits use 2023 and 2024 only.
+- **One regression does most of the work:** fuel-corrected lap time against a level for each car in each
+  race, plus compound offset and wear. Comparing a car with itself keeps slow cars from looking like worn
+  tyres. Uncertainties treat laps in a stint as related.
+- **Wear is a straight line** up to the assumed cliff. The binned laps in the tyre chart show no clear bend.
+- **Compounds with under 150 clean-air laps borrow from other tracks**, as a share of lap time. This
+  compares labels across tracks, which SPEC 4.2 warns about, so those values are marked pooled.
+- **When a track's two races disagree by more than the fit's own error, the larger uncertainty is kept.**
+- **A pass is a pair of cars within 1.5 s crossing the line in the opposite order one lap later.** Neither
+  may pit. Mistakes and team orders cannot be told apart from real passes.
+- **Safety car pit loss compares cars that stopped with cars that stayed out on the same laps**, since
+  there is no normal lap time under a safety car.
+- **Stops with a pending time penalty are left out of stationary times.** All 33 lasted over 7.5 s.

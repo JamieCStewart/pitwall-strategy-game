@@ -1,0 +1,1722 @@
+{
+ "version": 1,
+ "source": "OpenF1 (openf1.org), CC BY-NC-SA 4.0; fitted values are derived from it",
+ "training_years": [
+  2023,
+  2024
+ ],
+ "training_races": 41,
+ "fuel": {
+  "s_per_kg": {
+   "value": 0.03,
+   "uncertainty": null,
+   "n": 0,
+   "source": "assumed",
+   "note": ""
+  },
+  "start_kg": {
+   "value": 110.0,
+   "uncertainty": null,
+   "n": 0,
+   "source": "assumed",
+   "note": ""
+  }
+ },
+ "tracks": {
+  "Hungaroring": {
+   "base_lap_s": {
+    "value": 80.756,
+    "uncertainty": 0.0926,
+    "n": 2,
+    "source": "fitted",
+    "note": "races averaged"
+   },
+   "tyres": {
+    "SOFT": {
+     "offset_s": {
+      "value": -0.163,
+      "uncertainty": 0.109,
+      "n": 18,
+      "source": "pooled",
+      "note": "18 own clean-air laps, combined with 3 other tracks"
+     },
+     "wear_s_per_lap": {
+      "value": 0.080754,
+      "uncertainty": 0.0268,
+      "n": 18,
+      "source": "pooled",
+      "note": "18 own clean-air laps, combined with 3 other tracks"
+     },
+     "cliff_age": {
+      "value": 25.0,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "95% of 391 stints at all tracks ended by this age"
+     },
+     "cliff_s_per_lap": {
+      "value": 0.3,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "extra seconds per lap beyond the cliff age"
+     }
+    },
+    "MEDIUM": {
+     "offset_s": {
+      "value": 0.0,
+      "uncertainty": 0.0,
+      "n": 420,
+      "source": "fitted",
+      "note": "reference tyre"
+     },
+     "wear_s_per_lap": {
+      "value": 0.064758,
+      "uncertainty": 0.00849,
+      "n": 420,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "cliff_age": {
+      "value": 30.0,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "95% of 48 stints at this track ended by this age"
+     },
+     "cliff_s_per_lap": {
+      "value": 0.3,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "extra seconds per lap beyond the cliff age"
+     }
+    },
+    "HARD": {
+     "offset_s": {
+      "value": -0.073496,
+      "uncertainty": 0.146,
+      "n": 895,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "wear_s_per_lap": {
+      "value": 0.078428,
+      "uncertainty": 0.00975,
+      "n": 895,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "cliff_age": {
+      "value": 39.0,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "95% of 58 stints at this track ended by this age"
+     },
+     "cliff_s_per_lap": {
+      "value": 0.3,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "extra seconds per lap beyond the cliff age"
+     }
+    }
+   },
+   "pit_loss_s": {
+    "value": 21.435,
+    "uncertainty": 0.486,
+    "n": 76,
+    "source": "fitted",
+    "note": "green-flag stops"
+   },
+   "overtaking_intercept": {
+    "value": -4.035,
+    "uncertainty": 0.19,
+    "n": 534,
+    "source": "fitted",
+    "note": "nose-to-tail laps; shrunk towards all tracks"
+   },
+   "caution_multiplier": {
+    "safety_car": {
+     "value": 0.98072,
+     "uncertainty": 0.139,
+     "n": 2,
+     "source": "pooled",
+     "note": "races, with 0 seen; shrunk towards all tracks"
+    },
+    "vsc": {
+     "value": 0.98184,
+     "uncertainty": 0.139,
+     "n": 2,
+     "source": "pooled",
+     "note": "races, with 0 seen; shrunk towards all tracks"
+    }
+   }
+  },
+  "Monza": {
+   "base_lap_s": {
+    "value": 82.568,
+    "uncertainty": 1.12,
+    "n": 2,
+    "source": "fitted",
+    "note": "races averaged"
+   },
+   "tyres": {
+    "SOFT": {
+     "offset_s": {
+      "value": -0.16604,
+      "uncertainty": 0.111,
+      "n": 1,
+      "source": "pooled",
+      "note": "1 own clean-air laps, combined with 3 other tracks"
+     },
+     "wear_s_per_lap": {
+      "value": 0.08226,
+      "uncertainty": 0.0273,
+      "n": 1,
+      "source": "pooled",
+      "note": "1 own clean-air laps, combined with 3 other tracks"
+     },
+     "cliff_age": {
+      "value": 25.0,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "95% of 391 stints at all tracks ended by this age"
+     },
+     "cliff_s_per_lap": {
+      "value": 0.3,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "extra seconds per lap beyond the cliff age"
+     }
+    },
+    "MEDIUM": {
+     "offset_s": {
+      "value": 0.0,
+      "uncertainty": 0.0,
+      "n": 251,
+      "source": "fitted",
+      "note": "reference tyre"
+     },
+     "wear_s_per_lap": {
+      "value": 0.06343,
+      "uncertainty": 0.0129,
+      "n": 251,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "cliff_age": {
+      "value": 22.8,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "95% of 45 stints at this track ended by this age"
+     },
+     "cliff_s_per_lap": {
+      "value": 0.3,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "extra seconds per lap beyond the cliff age"
+     }
+    },
+    "HARD": {
+     "offset_s": {
+      "value": -0.081571,
+      "uncertainty": 0.195,
+      "n": 586,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "wear_s_per_lap": {
+      "value": 0.065356,
+      "uncertainty": 0.019,
+      "n": 586,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "cliff_age": {
+      "value": 38.0,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "95% of 49 stints at this track ended by this age"
+     },
+     "cliff_s_per_lap": {
+      "value": 0.3,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "extra seconds per lap beyond the cliff age"
+     }
+    }
+   },
+   "pit_loss_s": {
+    "value": 25.62,
+    "uncertainty": 0.305,
+    "n": 54,
+    "source": "fitted",
+    "note": "green-flag stops"
+   },
+   "overtaking_intercept": {
+    "value": -3.5541,
+    "uncertainty": 0.179,
+    "n": 627,
+    "source": "fitted",
+    "note": "nose-to-tail laps; shrunk towards all tracks"
+   },
+   "caution_multiplier": {
+    "safety_car": {
+     "value": 0.98568,
+     "uncertainty": 0.139,
+     "n": 2,
+     "source": "pooled",
+     "note": "races, with 0 seen; shrunk towards all tracks"
+    },
+    "vsc": {
+     "value": 0.98651,
+     "uncertainty": 0.14,
+     "n": 2,
+     "source": "pooled",
+     "note": "races, with 0 seen; shrunk towards all tracks"
+    }
+   }
+  },
+  "Catalunya": {
+   "base_lap_s": {
+    "value": 77.021,
+    "uncertainty": 0.232,
+    "n": 2,
+    "source": "fitted",
+    "note": "races averaged"
+   },
+   "tyres": {
+    "SOFT": {
+     "offset_s": {
+      "value": -0.1801,
+      "uncertainty": 0.163,
+      "n": 348,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "wear_s_per_lap": {
+      "value": 0.078189,
+      "uncertainty": 0.0159,
+      "n": 348,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "cliff_age": {
+      "value": 24.35,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "95% of 54 stints at this track ended by this age"
+     },
+     "cliff_s_per_lap": {
+      "value": 0.3,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "extra seconds per lap beyond the cliff age"
+     }
+    },
+    "MEDIUM": {
+     "offset_s": {
+      "value": 0.0,
+      "uncertainty": 0.0,
+      "n": 451,
+      "source": "fitted",
+      "note": "reference tyre"
+     },
+     "wear_s_per_lap": {
+      "value": 0.061197,
+      "uncertainty": 0.0118,
+      "n": 451,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "cliff_age": {
+      "value": 28.0,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "95% of 36 stints at this track ended by this age"
+     },
+     "cliff_s_per_lap": {
+      "value": 0.3,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "extra seconds per lap beyond the cliff age"
+     }
+    },
+    "HARD": {
+     "offset_s": {
+      "value": 0.032036,
+      "uncertainty": 0.115,
+      "n": 481,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "wear_s_per_lap": {
+      "value": 0.054511,
+      "uncertainty": 0.011,
+      "n": 481,
+      "source": "fitted",
+      "note": "clean-air laps"
+     },
+     "cliff_age": {
+      "value": 35.3,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "95% of 35 stints at this track ended by this age"
+     },
+     "cliff_s_per_lap": {
+      "value": 0.3,
+      "uncertainty": null,
+      "n": 0,
+      "source": "assumed",
+      "note": "extra seconds per lap beyond the cliff age"
+     }
+    }
+   },
+   "pit_loss_s": {
+    "value": 23.382,
+    "uncertainty": 0.42,
+    "n": 84,
+    "source": "fitted",
+    "note": "green-flag stops"
+   },
+   "overtaking_intercept": {
+    "value": -2.7492,
+    "uncertainty": 0.129,
+    "n": 592,
+    "source": "fitted",
+    "note": "nose-to-tail laps; shrunk towards all tracks"
+   },
+   "caution_multiplier": {
+    "safety_car": {
+     "value": 0.98182,
+     "uncertainty": 0.139,
+     "n": 2,
+     "source": "pooled",
+     "note": "races, with 0 seen; shrunk towards all tracks"
+    },
+    "vsc": {
+     "value": 0.98287,
+     "uncertainty": 0.139,
+     "n": 2,
+     "source": "pooled",
+     "note": "races, with 0 seen; shrunk towards all tracks"
+    }
+   }
+  }
+ },
+ "pace": {
+  "2023": {
+   "race_day_sd_pct": {
+    "value": 0.41371,
+    "uncertainty": 0.016,
+    "n": 376,
+    "source": "fitted",
+    "note": "car-races"
+   },
+   "entries": [
+    {
+     "driver": "VER",
+     "team": "Red Bull Racing",
+     "gap_pct": {
+      "value": 0.0,
+      "uncertainty": 0.0851,
+      "n": 20,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "PER",
+     "team": "Red Bull Racing",
+     "gap_pct": {
+      "value": 0.33546,
+      "uncertainty": 0.089,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "LEC",
+     "team": "Ferrari",
+     "gap_pct": {
+      "value": 0.57851,
+      "uncertainty": 0.089,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "HAM",
+     "team": "Mercedes",
+     "gap_pct": {
+      "value": 0.59566,
+      "uncertainty": 0.087,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "RUS",
+     "team": "Mercedes",
+     "gap_pct": {
+      "value": 0.64102,
+      "uncertainty": 0.087,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "NOR",
+     "team": "McLaren",
+     "gap_pct": {
+      "value": 0.74817,
+      "uncertainty": 0.087,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "SAI",
+     "team": "Ferrari",
+     "gap_pct": {
+      "value": 0.83156,
+      "uncertainty": 0.087,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "ALO",
+     "team": "Aston Martin",
+     "gap_pct": {
+      "value": 0.86406,
+      "uncertainty": 0.0851,
+      "n": 20,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "STR",
+     "team": "Aston Martin",
+     "gap_pct": {
+      "value": 1.0469,
+      "uncertainty": 0.087,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "GAS",
+     "team": "Alpine",
+     "gap_pct": {
+      "value": 1.0905,
+      "uncertainty": 0.0871,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "PIA",
+     "team": "McLaren",
+     "gap_pct": {
+      "value": 1.123,
+      "uncertainty": 0.089,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "OCO",
+     "team": "Alpine",
+     "gap_pct": {
+      "value": 1.2359,
+      "uncertainty": 0.0912,
+      "n": 17,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "RIC",
+     "team": "AlphaTauri",
+     "gap_pct": {
+      "value": 1.2944,
+      "uncertainty": 0.127,
+      "n": 7,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "TSU",
+     "team": "AlphaTauri",
+     "gap_pct": {
+      "value": 1.449,
+      "uncertainty": 0.089,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "ALB",
+     "team": "Williams",
+     "gap_pct": {
+      "value": 1.5134,
+      "uncertainty": 0.089,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "ZHO",
+     "team": "Alfa Romeo",
+     "gap_pct": {
+      "value": 1.6121,
+      "uncertainty": 0.0851,
+      "n": 20,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "HUL",
+     "team": "Haas F1 Team",
+     "gap_pct": {
+      "value": 1.6191,
+      "uncertainty": 0.087,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "DEV",
+     "team": "AlphaTauri",
+     "gap_pct": {
+      "value": 1.6689,
+      "uncertainty": 0.121,
+      "n": 8,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "LAW",
+     "team": "AlphaTauri",
+     "gap_pct": {
+      "value": 1.6893,
+      "uncertainty": 0.15,
+      "n": 4,
+      "source": "pooled",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "SAR",
+     "team": "Williams",
+     "gap_pct": {
+      "value": 1.7209,
+      "uncertainty": 0.087,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "MAG",
+     "team": "Haas F1 Team",
+     "gap_pct": {
+      "value": 1.7465,
+      "uncertainty": 0.087,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "BOT",
+     "team": "Alfa Romeo",
+     "gap_pct": {
+      "value": 1.7704,
+      "uncertainty": 0.087,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    }
+   ]
+  },
+  "2024": {
+   "race_day_sd_pct": {
+    "value": 0.38935,
+    "uncertainty": 0.0146,
+    "n": 399,
+    "source": "fitted",
+    "note": "car-races"
+   },
+   "entries": [
+    {
+     "driver": "NOR",
+     "team": "McLaren",
+     "gap_pct": {
+      "value": 0.0,
+      "uncertainty": 0.0801,
+      "n": 21,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "VER",
+     "team": "Red Bull Racing",
+     "gap_pct": {
+      "value": 0.0087136,
+      "uncertainty": 0.0819,
+      "n": 20,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "LEC",
+     "team": "Ferrari",
+     "gap_pct": {
+      "value": 0.14536,
+      "uncertainty": 0.0801,
+      "n": 21,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "SAI",
+     "team": "Ferrari",
+     "gap_pct": {
+      "value": 0.21206,
+      "uncertainty": 0.0819,
+      "n": 20,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "PIA",
+     "team": "McLaren",
+     "gap_pct": {
+      "value": 0.27388,
+      "uncertainty": 0.0801,
+      "n": 21,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "BEA",
+     "team": "Ferrari",
+     "gap_pct": {
+      "value": 0.32683,
+      "uncertainty": 0.205,
+      "n": 1,
+      "source": "pooled",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "RUS",
+     "team": "Mercedes",
+     "gap_pct": {
+      "value": 0.41973,
+      "uncertainty": 0.0802,
+      "n": 21,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "HAM",
+     "team": "Mercedes",
+     "gap_pct": {
+      "value": 0.42937,
+      "uncertainty": 0.0819,
+      "n": 20,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "PER",
+     "team": "Red Bull Racing",
+     "gap_pct": {
+      "value": 0.50795,
+      "uncertainty": 0.0838,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "ALO",
+     "team": "Aston Martin",
+     "gap_pct": {
+      "value": 1.1765,
+      "uncertainty": 0.0819,
+      "n": 20,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "BEA",
+     "team": "Haas F1 Team",
+     "gap_pct": {
+      "value": 1.241,
+      "uncertainty": 0.205,
+      "n": 1,
+      "source": "pooled",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "HUL",
+     "team": "Haas F1 Team",
+     "gap_pct": {
+      "value": 1.2847,
+      "uncertainty": 0.0819,
+      "n": 20,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "COL",
+     "team": "Williams",
+     "gap_pct": {
+      "value": 1.3241,
+      "uncertainty": 0.126,
+      "n": 7,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "STR",
+     "team": "Aston Martin",
+     "gap_pct": {
+      "value": 1.378,
+      "uncertainty": 0.0838,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "MAG",
+     "team": "Haas F1 Team",
+     "gap_pct": {
+      "value": 1.4733,
+      "uncertainty": 0.0838,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "ALB",
+     "team": "Williams",
+     "gap_pct": {
+      "value": 1.501,
+      "uncertainty": 0.0838,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "RIC",
+     "team": "RB",
+     "gap_pct": {
+      "value": 1.5257,
+      "uncertainty": 0.0928,
+      "n": 15,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "GAS",
+     "team": "Alpine",
+     "gap_pct": {
+      "value": 1.5564,
+      "uncertainty": 0.0819,
+      "n": 20,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "LAW",
+     "team": "RB",
+     "gap_pct": {
+      "value": 1.6101,
+      "uncertainty": 0.141,
+      "n": 5,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "OCO",
+     "team": "Alpine",
+     "gap_pct": {
+      "value": 1.6629,
+      "uncertainty": 0.0858,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "DOO",
+     "team": "Alpine",
+     "gap_pct": {
+      "value": 1.7234,
+      "uncertainty": 0.205,
+      "n": 1,
+      "source": "pooled",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "TSU",
+     "team": "RB",
+     "gap_pct": {
+      "value": 1.7311,
+      "uncertainty": 0.0838,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "BOT",
+     "team": "Kick Sauber",
+     "gap_pct": {
+      "value": 1.851,
+      "uncertainty": 0.0802,
+      "n": 21,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "SAR",
+     "team": "Williams",
+     "gap_pct": {
+      "value": 1.8591,
+      "uncertainty": 0.102,
+      "n": 12,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "ZHO",
+     "team": "Kick Sauber",
+     "gap_pct": {
+      "value": 1.9226,
+      "uncertainty": 0.0838,
+      "n": 19,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    }
+   ]
+  },
+  "2025": {
+   "race_day_sd_pct": {
+    "value": 0.36357,
+    "uncertainty": 0.0148,
+    "n": 341,
+    "source": "fitted",
+    "note": "car-races"
+   },
+   "entries": [
+    {
+     "driver": "NOR",
+     "team": "McLaren",
+     "gap_pct": {
+      "value": 0.0,
+      "uncertainty": 0.0813,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "PIA",
+     "team": "McLaren",
+     "gap_pct": {
+      "value": 0.035904,
+      "uncertainty": 0.0834,
+      "n": 17,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "VER",
+     "team": "Red Bull Racing",
+     "gap_pct": {
+      "value": 0.25355,
+      "uncertainty": 0.0834,
+      "n": 17,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "LEC",
+     "team": "Ferrari",
+     "gap_pct": {
+      "value": 0.38594,
+      "uncertainty": 0.0834,
+      "n": 17,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "RUS",
+     "team": "Mercedes",
+     "gap_pct": {
+      "value": 0.57658,
+      "uncertainty": 0.0813,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "ANT",
+     "team": "Mercedes",
+     "gap_pct": {
+      "value": 0.69953,
+      "uncertainty": 0.0834,
+      "n": 17,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "HAM",
+     "team": "Ferrari",
+     "gap_pct": {
+      "value": 0.72028,
+      "uncertainty": 0.0813,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "LAW",
+     "team": "Red Bull Racing",
+     "gap_pct": {
+      "value": 0.89513,
+      "uncertainty": 0.21,
+      "n": 1,
+      "source": "pooled",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "SAI",
+     "team": "Williams",
+     "gap_pct": {
+      "value": 1.1737,
+      "uncertainty": 0.0857,
+      "n": 16,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "BEA",
+     "team": "Haas F1 Team",
+     "gap_pct": {
+      "value": 1.1747,
+      "uncertainty": 0.0834,
+      "n": 17,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "TSU",
+     "team": "Red Bull Racing",
+     "gap_pct": {
+      "value": 1.2087,
+      "uncertainty": 0.0857,
+      "n": 16,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "ALB",
+     "team": "Williams",
+     "gap_pct": {
+      "value": 1.2151,
+      "uncertainty": 0.0813,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "HAD",
+     "team": "Racing Bulls",
+     "gap_pct": {
+      "value": 1.2347,
+      "uncertainty": 0.0813,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "TSU",
+     "team": "Racing Bulls",
+     "gap_pct": {
+      "value": 1.2569,
+      "uncertainty": 0.21,
+      "n": 1,
+      "source": "pooled",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "OCO",
+     "team": "Haas F1 Team",
+     "gap_pct": {
+      "value": 1.3313,
+      "uncertainty": 0.0813,
+      "n": 18,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "ALO",
+     "team": "Aston Martin",
+     "gap_pct": {
+      "value": 1.3833,
+      "uncertainty": 0.0834,
+      "n": 17,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "LAW",
+     "team": "Racing Bulls",
+     "gap_pct": {
+      "value": 1.3972,
+      "uncertainty": 0.0882,
+      "n": 15,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "HUL",
+     "team": "Kick Sauber",
+     "gap_pct": {
+      "value": 1.5009,
+      "uncertainty": 0.0834,
+      "n": 17,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "STR",
+     "team": "Aston Martin",
+     "gap_pct": {
+      "value": 1.5801,
+      "uncertainty": 0.0834,
+      "n": 17,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "GAS",
+     "team": "Alpine",
+     "gap_pct": {
+      "value": 1.5814,
+      "uncertainty": 0.0857,
+      "n": 16,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "BOR",
+     "team": "Kick Sauber",
+     "gap_pct": {
+      "value": 1.6146,
+      "uncertainty": 0.0882,
+      "n": 15,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "DOO",
+     "team": "Alpine",
+     "gap_pct": {
+      "value": 1.617,
+      "uncertainty": 0.148,
+      "n": 4,
+      "source": "pooled",
+      "note": "races; shrunk towards the team average"
+     }
+    },
+    {
+     "driver": "COL",
+     "team": "Alpine",
+     "gap_pct": {
+      "value": 1.8179,
+      "uncertainty": 0.0939,
+      "n": 13,
+      "source": "fitted",
+      "note": "races; shrunk towards the team average"
+     }
+    }
+   ]
+  }
+ },
+ "traffic_s": {
+  "close": {
+   "value": 0.43447,
+   "uncertainty": 0.033,
+   "n": 38157,
+   "source": "pooled",
+   "note": "laps, across 41 races"
+  },
+  "near": {
+   "value": 0.19809,
+   "uncertainty": 0.0204,
+   "n": 38157,
+   "source": "pooled",
+   "note": "laps, across 41 races"
+  }
+ },
+ "variation": {
+  "driver_spread_pct": {
+   "ALB": {
+    "value": 0.48601,
+    "uncertainty": 0.0113,
+    "n": 2578,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "ALO": {
+    "value": 0.51522,
+    "uncertainty": 0.0115,
+    "n": 2801,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "ANT": {
+    "value": 0.43765,
+    "uncertainty": 0.0164,
+    "n": 852,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "BEA": {
+    "value": 0.50871,
+    "uncertainty": 0.0181,
+    "n": 970,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "BOR": {
+    "value": 0.4895,
+    "uncertainty": 0.0188,
+    "n": 792,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "BOT": {
+    "value": 0.51156,
+    "uncertainty": 0.0136,
+    "n": 1918,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "COL": {
+    "value": 0.45979,
+    "uncertainty": 0.016,
+    "n": 1018,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "DEV": {
+    "value": 0.43229,
+    "uncertainty": 0.0213,
+    "n": 402,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "DOO": {
+    "value": 0.46852,
+    "uncertainty": 0.0267,
+    "n": 241,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "GAS": {
+    "value": 0.47177,
+    "uncertainty": 0.0107,
+    "n": 2695,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "HAD": {
+    "value": 0.44526,
+    "uncertainty": 0.0161,
+    "n": 924,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "HAM": {
+    "value": 0.49519,
+    "uncertainty": 0.011,
+    "n": 2811,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "HUL": {
+    "value": 0.52928,
+    "uncertainty": 0.0119,
+    "n": 2747,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "LAW": {
+    "value": 0.48388,
+    "uncertainty": 0.0155,
+    "n": 1248,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "LEC": {
+    "value": 0.44103,
+    "uncertainty": 0.00977,
+    "n": 2839,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "MAG": {
+    "value": 0.53436,
+    "uncertainty": 0.0144,
+    "n": 1852,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "NOR": {
+    "value": 0.45569,
+    "uncertainty": 0.0099,
+    "n": 2956,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "OCO": {
+    "value": 0.46722,
+    "uncertainty": 0.0107,
+    "n": 2637,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "PER": {
+    "value": 0.47011,
+    "uncertainty": 0.0127,
+    "n": 1848,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "PIA": {
+    "value": 0.46136,
+    "uncertainty": 0.0102,
+    "n": 2855,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "RIC": {
+    "value": 0.53771,
+    "uncertainty": 0.018,
+    "n": 1126,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "RUS": {
+    "value": 0.42185,
+    "uncertainty": 0.00916,
+    "n": 2962,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "SAI": {
+    "value": 0.42566,
+    "uncertainty": 0.00949,
+    "n": 2799,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "SAR": {
+    "value": 0.52524,
+    "uncertainty": 0.0155,
+    "n": 1496,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "STR": {
+    "value": 0.46564,
+    "uncertainty": 0.0105,
+    "n": 2747,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "TSU": {
+    "value": 0.4847,
+    "uncertainty": 0.011,
+    "n": 2692,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "VER": {
+    "value": 0.41491,
+    "uncertainty": 0.00908,
+    "n": 2918,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   },
+   "ZHO": {
+    "value": 0.53101,
+    "uncertainty": 0.0141,
+    "n": 1922,
+    "source": "fitted",
+    "note": "laps; shrunk towards all drivers"
+   }
+  },
+  "typical_spread_pct": {
+   "value": 0.47752,
+   "uncertainty": 0.0394,
+   "n": 55646,
+   "source": "fitted",
+   "note": "laps; for drivers not listed"
+  },
+  "slow_lap_chance": {
+   "value": 0.02311,
+   "uncertainty": 0.000637,
+   "n": 55646,
+   "source": "fitted",
+   "note": "per lap"
+  },
+  "slow_lap_extra_pct": {
+   "value": 5.4312,
+   "uncertainty": 0.321,
+   "n": 1286,
+   "source": "fitted",
+   "note": "slow laps"
+  }
+ },
+ "pit_stops": {
+  "stationary_s": {
+   "value": 2.6,
+   "uncertainty": 0.0231,
+   "n": 581,
+   "source": "pooled",
+   "note": "median of normal stops"
+  },
+  "stationary_quantiles_s": {
+   "values": {
+    "0.05": 2.1,
+    "0.25": 2.4,
+    "0.5": 2.6,
+    "0.75": 3.1,
+    "0.95": 4.1
+   },
+   "n": 581,
+   "source": "pooled",
+   "uncertainty": null,
+   "note": "normal stops"
+  },
+  "slow_stop_chance": {
+   "value": 0.065916,
+   "uncertainty": 0.00995,
+   "n": 622,
+   "source": "pooled",
+   "note": "per stop"
+  },
+  "slow_stop_quantiles_s": {
+   "values": {
+    "0.05": 5.2,
+    "0.25": 6.4,
+    "0.5": 9.8,
+    "0.75": 13.1,
+    "0.95": 18.5
+   },
+   "n": 41,
+   "source": "pooled",
+   "uncertainty": null,
+   "note": "slow stops"
+  }
+ },
+ "overtaking_slope_per_s": {
+  "value": 2.5042,
+  "uncertainty": 0.0673,
+  "n": 12389,
+  "source": "pooled",
+  "note": "nose-to-tail laps"
+ },
+ "cautions": {
+  "safety_car": {
+   "lap_1_chance": {
+    "value": 0.17073,
+    "uncertainty": 0.0588,
+    "n": 41,
+    "source": "pooled",
+    "note": "races"
+   },
+   "chance_per_lap": {
+    "value": 0.0071219,
+    "uncertainty": 0.00173,
+    "n": 2387,
+    "source": "pooled",
+    "note": "race laps, 17 seen"
+   },
+   "mean_laps": {
+    "value": 3.625,
+    "uncertainty": 0.247,
+    "n": 24,
+    "source": "pooled",
+    "note": "periods, counting part laps by the leader"
+   },
+   "laps_quantiles": {
+    "values": {
+     "0.05": 2.0,
+     "0.25": 3.0,
+     "0.5": 3.0,
+     "0.75": 4.25,
+     "0.95": 5.85
+    },
+    "n": 24,
+    "source": "pooled",
+    "uncertainty": null,
+    "note": "periods"
+   },
+   "lap_time_ratio": {
+    "value": 1.5654,
+    "uncertainty": 0.00755,
+    "n": 581,
+    "source": "pooled",
+    "note": "full laps, against a typical clean lap"
+   },
+   "pit_loss_ratio": {
+    "value": 0.57764,
+    "uncertainty": 0.0989,
+    "n": 109,
+    "source": "pooled",
+    "note": "stops in 13 races at all tracks"
+   }
+  },
+  "vsc": {
+   "lap_1_chance": {
+    "value": 0.02439,
+    "uncertainty": 0.0241,
+    "n": 41,
+    "source": "pooled",
+    "note": "races"
+   },
+   "chance_per_lap": {
+    "value": 0.006703,
+    "uncertainty": 0.00168,
+    "n": 2387,
+    "source": "pooled",
+    "note": "race laps, 16 seen"
+   },
+   "mean_laps": {
+    "value": 1.5294,
+    "uncertainty": 0.151,
+    "n": 17,
+    "source": "pooled",
+    "note": "periods, counting part laps by the leader"
+   },
+   "laps_quantiles": {
+    "values": {
+     "0.05": 1.0,
+     "0.25": 1.0,
+     "0.5": 1.0,
+     "0.75": 2.0,
+     "0.95": 2.2
+    },
+    "n": 17,
+    "source": "pooled",
+    "uncertainty": null,
+    "note": "periods"
+   },
+   "lap_time_ratio": {
+    "value": 1.3594,
+    "uncertainty": 0.00823,
+    "n": 68,
+    "source": "pooled",
+    "note": "full laps, against a typical clean lap"
+   },
+   "pit_loss_ratio": {
+    "value": 0.63785,
+    "uncertainty": 0.0994,
+    "n": 40,
+    "source": "pooled",
+    "note": "stops in 9 races at all tracks"
+   }
+  }
+ },
+ "retirements": {
+  "lap_1_chance": {
+   "value": 0.020859,
+   "uncertainty": 0.00501,
+   "n": 815,
+   "source": "pooled",
+   "note": "starters, 17 retired"
+  },
+  "chance_per_lap": {
+   "value": 0.0017976,
+   "uncertainty": 0.000202,
+   "n": 43948,
+   "source": "pooled",
+   "note": "car laps, 79 retired"
+  }
+ },
+ "lap_1_places_gained": {
+  "1-5": {
+   "values": {
+    "-17": 1,
+    "-15": 1,
+    "-11": 1,
+    "-7": 1,
+    "-4": 1,
+    "-3": 6,
+    "-2": 8,
+    "-1": 37,
+    "0": 83,
+    "1": 38,
+    "2": 7,
+    "3": 2
+   },
+   "n": 186,
+   "source": "pooled",
+   "uncertainty": null,
+   "note": "observed counts of places gained"
+  },
+  "6-10": {
+   "values": {
+    "-6": 1,
+    "-5": 4,
+    "-4": 2,
+    "-3": 8,
+    "-2": 17,
+    "-1": 27,
+    "0": 46,
+    "1": 51,
+    "2": 19,
+    "3": 3,
+    "4": 4
+   },
+   "n": 182,
+   "source": "pooled",
+   "uncertainty": null,
+   "note": "observed counts of places gained"
+  },
+  "11-15": {
+   "values": {
+    "-8": 1,
+    "-7": 2,
+    "-6": 2,
+    "-5": 4,
+    "-4": 6,
+    "-3": 7,
+    "-2": 13,
+    "-1": 24,
+    "0": 32,
+    "1": 41,
+    "2": 19,
+    "3": 16,
+    "4": 8,
+    "5": 4,
+    "7": 1
+   },
+   "n": 180,
+   "source": "pooled",
+   "uncertainty": null,
+   "note": "observed counts of places gained"
+  },
+  "16-20": {
+   "values": {
+    "-3": 2,
+    "-2": 8,
+    "-1": 19,
+    "0": 40,
+    "1": 38,
+    "2": 25,
+    "3": 23,
+    "4": 7,
+    "5": 7,
+    "6": 2,
+    "8": 2,
+    "10": 1,
+    "11": 1
+   },
+   "n": 175,
+   "source": "pooled",
+   "uncertainty": null,
+   "note": "observed counts of places gained"
+  }
+ },
+ "flags": [
+  "Hungaroring HARD offset is -0.0735 \u00b1 0.15, outside 0 to 1.5 (within two standard errors)",
+  "Hungaroring: MEDIUM wears more slowly than HARD (0.065 against 0.078 s per lap)",
+  "Monza HARD offset is -0.0816 \u00b1 0.2, outside 0 to 1.5 (within two standard errors)",
+  "Monza: the assumed SOFT cliff comes later than MEDIUM",
+  "Monza: MEDIUM wears more slowly than HARD (0.063 against 0.065 s per lap)",
+  "Monza base lap time is uncertain by 1.1 s, more than 1%: its races disagree"
+ ]
+}

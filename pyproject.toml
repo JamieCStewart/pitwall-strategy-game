@@ -35,6 +35,10 @@ select = ["E", "F", "W", "I", "B", "UP", "ANN", "SIM", "RUF"]
 strict = true
 files = ["src", "tests"]
 
+[[tool.mypy.overrides]]
+module = "scipy.*"  # ships no type information
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q --strict-markers"
