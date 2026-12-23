@@ -15,6 +15,15 @@ uv sync
 make check
 ```
 
+## Run a race
+
+```bash
+uv run python -m f1game.race Monza --seed 7 --car NOR --pit SC:HARD
+```
+
+This prints one race lap by lap. `--pit SC:HARD` calls your car in for hard tyres the moment a safety car
+appears; `--pit 20.5:HARD` calls it in halfway round lap 21.
+
 ## Data and trademarks
 
 This project is unofficial and is not associated with, endorsed by or sponsored by Formula 1 or any

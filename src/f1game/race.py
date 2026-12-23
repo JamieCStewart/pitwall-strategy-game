@@ -60,7 +60,7 @@ def race(params: RaceParams, seed: int, car: int | None, orders: list[Order]) ->
     while not state.over.all():
         view = visible(state, params)
         decisions = rivals.decide(view)
-        if car is not None and orders:
+        if car is not None and orders and state.running[0, car]:
             decisions.pit[0, car] = NO_CHANGE
             for order in [o for o in waiting if o.is_due(before, state, car)]:
                 waiting.remove(order)
@@ -109,7 +109,9 @@ def _lap_line(
 
     top = f"{names[order[0]]} " + " ".join(f"{names[c]} {gap(c)}" for c in order[1:3])
     text = f"{lap:>3}  {STATUS.get(int(state.status[0]), ''):<3} {top:<28}"
-    if car is not None:
+    if car is not None and state.retired[0, car]:
+        text += f" | {names[car]} out"
+    elif car is not None:
         tyre = COMPOUNDS[view.compound[0, car]][0]
         box = {ON_TRACK: "", IN_BOX: " in box"}.get(int(state.pit_phase[0, car]), " in pits")
         text += f" | {names[car]} P{view.position[0, car]} {gap(car)} {tyre}"

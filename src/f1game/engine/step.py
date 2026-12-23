@@ -270,8 +270,11 @@ def _pass_and_follow(
     racing = state.running & (state.pit_phase == ON_TRACK)
     order = np.where(racing, -state.progress, np.inf).argsort(axis=1)
 
+    races, cars = order.shape
+    flat = order + np.arange(races)[:, None] * cars  # quicker than take_along_axis
+
     def ordered(values: Floats) -> Floats:
-        return np.take_along_axis(values, order, axis=1)
+        return np.asarray(values.take(flat))
 
     def shifted(values: Floats, fill: float) -> Floats:
         """The value for the car one place ahead."""
@@ -279,8 +282,8 @@ def _pass_and_follow(
         out[:, 1:] = values[:, :-1]
         return out
 
-    on = np.take_along_axis(racing, order, axis=1)
-    after_lap_1 = np.take_along_axis(state.lap, order, axis=1) > 1
+    on = racing.take(flat)
+    after_lap_1 = state.lap.take(flat) > 1
     was, now, pace = ordered(state.progress), ordered(moved), ordered(actual)
     left, rate = ordered(state.pass_left_s), ordered(state.pass_rate)
 
@@ -331,7 +334,7 @@ def _pass_and_follow(
 
     def restored(values: Floats) -> Floats:
         out = np.empty_like(values)
-        np.put_along_axis(out, order, values, axis=1)
+        out.reshape(-1)[flat] = values
         return out
 
     return replace(state, pass_left_s=restored(left), pass_rate=restored(rate)), restored(now)
