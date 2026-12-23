@@ -1,0 +1,28 @@
+# Settings for downloading and cleaning race data (SPEC section 4).
+
+[download]
+base_url = "https://api.openf1.org/v1/"
+requests_per_minute = 25    # OpenF1's documented free limit is 30 a minute and 3 a second
+max_attempts = 6
+timeout_seconds = 60
+
+[clean]
+clean_air_gap_s = 2.0       # SPEC 4.4
+# A lap is an extreme outlier when it is further than `outlier_mads` robust standard deviations
+# from its stint's straight-line trend. The floor stops very consistent stints flagging ordinary laps.
+outlier_mads = 5.0
+outlier_min_scale_s = 0.4   # so a lap must be at least 2 s off; smaller slips are real variation
+outlier_min_laps = 6        # stints with fewer comparable laps get no trend check
+# Backstop for every stint: slower than this multiple of the race's median clean lap.
+outlier_max_ratio = 1.2
+
+[report]
+# SPEC 9 (M1) asks whether the chosen tracks have "enough" clean dry laps without defining it.
+# These thresholds are assumptions, fixed before the full download.
+tracks = ["Hungaroring", "Monza", "Catalunya"]   # Catalunya is OpenF1's name for Barcelona
+training_years = [2023, 2024]
+test_years = [2025]
+min_usable_laps = 800          # per track, over the training years
+min_clean_air_laps = 300       # per track, over the training years
+min_compound_laps = 150        # a compound counts as covered with this many usable laps
+min_compounds = 2              # covered compounds needed to fit wear and compare tyres

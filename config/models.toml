@@ -1,0 +1,44 @@
+# Assumptions and settings for fitting (SPEC section 5). Fitted values live in params/.
+
+tracks = ["Hungaroring", "Monza", "Catalunya"]
+training_years = [2023, 2024]   # SPEC 7. Test races are 2025 at the tracks above.
+
+base_lap_year = 2024            # base lap times come from this season only (approved after M2)
+
+[fuel]                          # assumed: cannot be separated from tyre wear
+s_per_kg = 0.03
+start_kg = 110.0
+sensitivity_s_per_kg = [0.025, 0.035]
+
+[tyres]
+min_laps = 150                  # fewer clean-air laps than this: pooled with other tracks
+min_laps_to_fit = 30            # fewer than this: no own estimate at all
+cliff_s_per_lap = 0.3           # assumed extra loss per lap beyond the longest stints seen
+cliff_stint_quantile = 0.95
+
+[pace]
+min_laps = 10                   # usable laps for a car to count in a race
+min_races = 5                   # fewer: marked as pooled
+
+[traffic]
+close_gap_s = 1.0
+near_gap_s = 2.0
+
+[variation]
+slow_lap_scales = 4.0           # a lap this many spreads slow counts as a slow lap
+
+[overtaking]
+max_gap_s = 1.5                 # an attempt: this close at the start of a lap
+
+[pit]
+slow_stop_s = 5.0               # stationary time from which a stop counts as slow
+
+[plausible]                     # outside these ranges a value is flagged, never changed
+wear_s_per_lap = [0.0, 0.25]
+soft_offset_s = [-1.5, 0.0]     # against the medium
+hard_offset_s = [0.0, 1.5]
+pit_loss_s = [15.0, 32.0]
+caution_pit_ratio = [0.2, 0.9]
+traffic_s = [0.0, 1.5]
+overtake_slope = [0.0, 5.0]
+driver_gap_pct = [0.0, 4.0]

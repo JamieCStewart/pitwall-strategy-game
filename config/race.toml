@@ -1,0 +1,36 @@
+# Race rules and design choices (SPEC sections 5.3 and 6). None of these are fitted.
+
+step_s = 0.5                    # race time simulated per step
+
+[tracks.Hungaroring]
+laps = 70
+[tracks.Monza]
+laps = 53
+[tracks.Catalunya]
+laps = 66
+
+[pit]
+rejoin_traffic_s = 0.8          # tuned: part of the fitted pit loss is traffic met on rejoining, which
+                                # the simulator produces by itself
+# Tuned, safety car then VSC. The fitted losses are what a stop has cost once racing resumes. At the
+# time it costs more: a stopped car then covers at full speed ground the others covered slowly.
+caution_loss_scale = [1.10, 1.18]
+exit_fraction = 0.03            # assumed: where round the next lap the pit lane ends
+
+[following]                     # tuned on 2023-2024 so that simulated races match real gaps, time lost
+                                # in dirty air and passing rates (see reports/m3-validation.md)
+min_gap_s = 0.3                 # closest one car sits behind another
+settle_gap_s = [0.3, 2.5]       # a held-up car keeps a gap in this range
+settle_laps = 5                 # and holds it for this many laps
+press_s = 3.0                   # seconds closer for each second a lap it is quicker
+settle_rate = 0.005             # the most pace it gives up to drop back to that gap
+queue_gap_s = 1.0               # spacing behind the safety car
+pass_s = 12.0                   # how long a pass takes to play out
+
+[start]
+grid_gap_s = 0.15               # time between grid slots
+
+[modes]                         # push, normal, conserve
+lap_time_s = [-0.4, 0.0, 0.5]
+tyre_wear = [1.6, 1.0, 0.6]
+slow_lap_chance = [1.25, 1.0, 0.8]

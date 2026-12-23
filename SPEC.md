@@ -166,41 +166,45 @@ Tune these in milestone 4 so that no single mode is best all race.
 
 ### 6.1 Design
 
-A pure function that advances the race by one lap:
+A pure function that advances the race by one small time step (0.5 seconds of race time), so the race
+looks continuous to the player and events can happen anywhere around the lap:
 
 ```python
 def advance(state: RaceState, decisions: Decisions, params: RaceParams) -> RaceState: ...
 ```
 
 - **Deterministic:** the same seed, parameters and decisions give an identical race.
-- **Stable randomness:** derive each random draw from seed, lap, car and purpose. A player's pit stop must not change when the safety car appears or how other cars' random draws fall.
+- **Stable randomness:** derive each random draw from seed, lap, car and purpose, never from the step count. A player's pit stop must not change when the safety car appears or how other cars' random draws fall.
 - **Fast:** 1,000 full races without AI search in under 60 seconds on a laptop.
 - **Server decides everything:** the browser never calculates results.
 
-### 6.2 Order of a lap
+### 6.2 Order of a step
 
 1. Apply decisions
-2. Decide retirements and track status
-3. Calculate each car's lap time
-4. Resolve pit stops
-5. Resolve traffic and overtaking
-6. Update gaps, positions, tyres and fuel
-7. Record events
+2. Update track status and retirements
+3. Move each car by its current pace (tyres, fuel, mode, traffic, track status)
+4. Move cars through the pit lane
+5. Resolve passing and following
+6. Update laps, tyres, fuel and finishes
+
+Events are found by comparing the race before and after a step.
 
 ### 6.3 Rules
 
-- A decision applies to the next lap to be simulated.
+- A decision applies from the next step. A car can pit on this lap if the order arrives before it reaches
+  the pit entry, so a player can react to a safety car depending on where it catches each car.
 - Every finisher must use at least two different dry compounds. Breaking this means disqualification; the interface must warn the player in good time.
 - Tyre sets are unlimited in version 1.
-- If both cars pit on the same lap and are close together, the second waits.
+- A team serves one car at a time. A second car waits until the first leaves the box.
 - Lapped cars finish on the lap in which the winner finishes.
 
 ### 6.4 AI rivals
 
-- Each starts with a sensible plan, chosen by simulating several strategies for that track.
-- Each reacts to safety cars, undercut threats, traffic and worn tyres.
+- For version 1, each picks from a small set of varied, sensible strategies for that track. Cars must not
+  all do the same thing, and team-mates start on different plans.
+- Each may bring a stop forward under a safety car or VSC.
 - AI sees only what the player could see. It must never read future random events.
-- Teams vary slightly, so they don't all pit on the same lap.
+- Later: react to undercuts, traffic and unusually worn tyres.
 
 ## 7. Validation
 
@@ -214,6 +218,21 @@ def advance(state: RaceState, decisions: Decisions, params: RaceParams) -> RaceS
 | Finishing order | Average rank correlation with the real result of 0.6 or more |
 | Spread of results | 80-97% of real finishes fall inside the simulated 5th-95th percentile range |
 | Retirements and safety cars | Simulated rate within 25% of the 2023-2025 rate |
+
+**Strategy checks.** These matter most: a constant added to every lap time changes no decision. Each is
+measured the same way in 2025 races and in simulated ones, and compared with the fitted value.
+
+| Check | Measured on | Agrees within |
+|---|---|---|
+| Tyre wear, by compound and track | Test races | 0.02 s per lap, per lap of age |
+| Difference between new tyres | Test races | 0.3 s |
+| Time lost in dirty air (within 1 s, and 1-2 s) | All dry 2025 races | 0.15 s per lap |
+| Overtaking: passes predicted against seen | Test races | 25% |
+| Pit loss under green | Test races | 1.5 s |
+| Pit loss under a safety car and VSC, as a share of green | All dry 2025 races | 0.1 |
+
+One race can be too noisy to tell. A difference beyond the limit but within two standard errors is
+reported as unclear, not as a pass.
 
 Use 1,000 simulated races per track. With only three test races this is a sanity check, not proof, and the report must say so.
 
@@ -247,10 +266,10 @@ Show the player estimates, as a real pit wall would have. Never show exact hidde
 | `GET /api/setup` | Tracks, teams, compounds |
 | `POST /api/races` | Create a race (optional seed) |
 | `GET /api/races/{id}` | Current visible state |
-| `POST /api/races/{id}/advance` | Send decisions, simulate one lap |
+| `POST /api/races/{id}/advance` | Send decisions, simulate a number of steps |
 | `GET /api/races/{id}/results` | Results and analysis |
 
-`advance` includes the expected lap number, so a repeated request cannot simulate a lap twice. SQLite stores the seed, parameter version and decision log, which is enough to replay any race.
+`advance` includes the expected step number, so a repeated request cannot simulate a step twice. SQLite stores the seed, parameter version and decision log (with step numbers), which is enough to replay any race.
 
 ## 9. Milestones
 

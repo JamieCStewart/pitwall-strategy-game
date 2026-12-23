@@ -1,0 +1,89 @@
+# Decisions
+
+Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
+
+## M0
+
+- **`make check` is the single check command.** It wraps `uv run`, so only `uv` and `make` are needed.
+- **mypy runs in strict mode on all Python**, not only `engine/` as the spec requires.
+- **Later-milestone tooling is not installed yet.** `web/`, FastAPI and the modelling libraries arrive
+  with the milestone that first uses them.
+- **The engine boundary is an allow-list test**: standard library (minus network, process and
+  database modules), `numpy`, and `f1game.engine` itself.
+
+## M1
+
+- **`httpx` is the download client** (approved with the M1 plan).
+- **Requests are evenly spaced, 2.4 s apart.** This keeps to 25 a minute even when a run is stopped and
+  restarted, which a counter held in memory would not.
+- **"No results" (HTTP 404) is saved as no data.** OpenF1 answers 404 for an empty result. Any other 404
+  or client error stops the run and is not saved.
+- **The grid comes from the main qualifying session.** `/starting_grid` has nothing under race sessions,
+  and asking by meeting also returns the sprint grid.
+- **Safety cars and VSCs last until "TRACK CLEAR"**, not "IN THIS LAP" or "ENDING", because cars are held
+  up until then.
+- **A yellow in any sector excludes that lap for every car.** Cautious: OpenF1 does not say which cars
+  passed the yellow. The report shows how many laps this costs.
+- **Clean air needs two gaps over 2 s:** the median interval to the car one place ahead, and the time since
+  any car last crossed the line. The first alone misses lapped cars; the second alone misses the rest of
+  the lap.
+- **An extreme outlier is at least 2 s, and 5 robust standard deviations, from its stint's trend.** A
+  tighter limit removed ordinary slow laps, which M2 needs for the random variation in lap times.
+- **Test fixtures are trimmed OpenF1 data** and carry its CC BY-NC-SA licence, not MIT.
+- **"Enough" clean laps is defined in `config/ingest.toml`** (`[report]`). The spec gives no number, so
+  the thresholds are assumptions, fixed before the full download. They can be changed.
+- **One race failing does not stop the full run.** It is listed in the report and the command exits
+  non-zero.
+- **A missing chequered flag message falls back to `SESSION FINISHED`** (Monza 2023).
+- **The lap before a pit-out lap counts as an in-lap**, as well as laps in `/pit`. OpenF1 has no pit data
+  for the first six races of 2023. Nothing is added to the `pit_stops` table.
+- **Any lap over 1.2 times the race's median clean lap is an outlier.** The trend test skips short
+  stints, which let a few incident laps through. Added after seeing the full data.
+
+## M2
+
+- **`matplotlib` draws the report charts** (approved with the M2 plan).
+- **Only the three 2025 test races are held out of everything.** Other 2025 races set 2025 driver pace,
+  driver variation and stationary times. All other fits use 2023 and 2024 only.
+- **One regression does most of the work:** fuel-corrected lap time against a level for each car in each
+  race, plus compound offset and wear. Comparing a car with itself keeps slow cars from looking like worn
+  tyres. Uncertainties treat laps in a stint as related.
+- **Wear is a straight line** up to the assumed cliff. The binned laps in the tyre chart show no clear bend.
+- **Compounds with under 150 clean-air laps borrow from other tracks**, as a share of lap time. This
+  compares labels across tracks, which SPEC 4.2 warns about, so those values are marked pooled.
+- **When a track's two races disagree by more than the fit's own error, the larger uncertainty is kept.**
+- **A pass is a pair of cars within 1.5 s crossing the line in the opposite order one lap later.** Neither
+  may pit. Mistakes and team orders cannot be told apart from real passes.
+- **Safety car pit loss compares cars that stopped with cars that stayed out on the same laps**, since
+  there is no normal lap time under a safety car.
+- **Stops with a pending time penalty are left out of stationary times.** All 33 lasted over 7.5 s.
+- **Base lap times come from 2024 only** (user decision, made before looking at 2025 lap times). Monza was
+  about 2 s a lap quicker in 2024 than in 2023. Tyre wear still uses both years.
+
+## M3
+
+- **The race advances in steps of 0.5 s, not laps** (user decision). Each car has a position around the
+  lap, so a safety car can appear anywhere and a pit call counts only if the car has not passed the pit
+  entry. SPEC sections 6 and 8.3 were updated to match. Lap-based odds are drawn once per car per lap and
+  given a random point around it, so the step size does not change them.
+- **Safety cars start by the race clock**, from the seed alone. No car's stop can move one.
+- **Rivals pick from the six quickest plans** within 15 s of the best on an empty track, quicker ones more
+  often, and team-mates never share one (user decision: varied now, optimised later). They bring a stop
+  forward by 5 to 12 laps under a caution.
+- **Tyres, dirty air, overtaking and pit loss are validated directly** (user decision), with the same
+  measuring code run on real and simulated races. The limits in SPEC 7 were set before looking at 2025.
+- **Passing depends on distance as well as pace.** At the same pace advantage, cars 0.5 s behind pass far
+  more often than cars 1 s behind. Adding distance greatly improved the fit on training races.
+- **The time lost in dirty air is not added in the engine.** It comes out of cars being held up. Adding the
+  fitted loss as well gave 1.07 s a lap where real races show 0.43 s.
+- **DRS is not modelled separately.** All the data has it, so its effect is inside the passing chance. The
+  model describes 2023-2025 cars, not the 2026 rules.
+- **Following distances, and three small corrections to pit loss, are tuned** on 2023-2024 so that
+  simulated races reproduce the fitted values. They are in `config/race.toml`.
+- **The pit lane exit is assumed** to be 3% into the lap. The entry comes from pit lane times.
+- **How the section 7 checks are measured** was fixed before the 2025 run: real starting order; winning
+  times against simulated races without a safety car; rank correlation averaged over simulated races, not
+  taken from the average position; finishing positions of classified cars only; rates against all dry
+  2023-2025 races.
+- **Stop counts of the 2025 test races were seen earlier**, while planning (1, 1 and 3), as were their
+  approximate pit losses. Nothing was tuned towards them.
