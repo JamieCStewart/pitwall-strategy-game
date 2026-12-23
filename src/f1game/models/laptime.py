@@ -372,6 +372,12 @@ class Variation:
     slow_lap_chance: Estimate
     slow_lap_extra_pct: Estimate
     """Mean time lost on a slow lap, as a share of the lap time."""
+    slow_lap_least_pct: Estimate
+    shape_quantiles: dict[str, float]
+    """Ordinary laps, in units of the driver's own spread."""
+
+
+SHAPE = (0.005, 0.025, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.975, 0.995)
 
 
 def residuals(races: dict[int, LapFit], laps: pl.DataFrame, config: ModelConfig) -> pl.DataFrame:
@@ -427,4 +433,10 @@ def fit_variation(residual: pl.DataFrame, config: ModelConfig) -> Variation:
             "fitted",
             "slow laps",
         ),
+        slow_lap_least_pct=assumed(
+            config.slow_lap_scales * typical, "where a lap starts to count as slow"
+        ),
+        shape_quantiles={
+            f"{q:g}": round(float(np.quantile(values[~slow] / typical, q)), 4) for q in SHAPE
+        },
     )

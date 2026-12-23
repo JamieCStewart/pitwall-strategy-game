@@ -13,6 +13,9 @@ truth for scope, data, models, targets and milestones.
 | `uv run python -m f1game.ingest` | Download (once), clean and report on every race |
 | `uv run python -m f1game.ingest 2024 9617` | Download, clean and report on one race |
 | `uv run python -m f1game.models` | Fit all parameters, and write charts and the model report |
+| `uv run python -m f1game.race Monza --car NOR --pit SC:HARD` | Run one race and print it lap by lap |
+| `uv run python -m f1game.validation` | Compare simulated with 2024 races, for tuning |
+| `uv run python -m f1game.validation --test` | Compare with the 2025 test races; never tune on this |
 | `uv run pytest tests/test_x.py -k name` | Run one test |
 
 ## Layout

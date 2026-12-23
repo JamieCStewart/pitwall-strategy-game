@@ -1,5 +1,7 @@
 """The written model report."""
 
+import numpy as np
+
 from f1game.models.charts import NAMES
 from f1game.models.config import ModelConfig
 from f1game.models.estimate import Estimate
@@ -110,15 +112,17 @@ def model_report(models: Models, config: ModelConfig) -> str:
         "",
         "![Overtaking](m2/overtaking.png)",
         "",
-        "| Track | Chance per lap at equal pace | 1 s a lap quicker | Laps nose to tail |",
-        "|---|---|---|---|",
+        "Chance per lap, by distance behind at the start of the lap and pace advantage.",
+        "",
+        "| Track | 0.5 s behind, equal pace | 0.5 s behind, 1 s quicker | 1 s behind, equal pace |"
+        " 1 s behind, 1 s quicker | Laps nose to tail |",
+        "|---|---|---|---|---|---|",
     ]
     for track in config.tracks:
-        intercept = passing.track_intercept[track]
-        even, quick = (
-            _chance(intercept.value + passing.slope_per_s.value * advantage) for advantage in (0, 1)
-        )
-        lines.append(f"| {NAMES.get(track, track)} | {even:.0%} | {quick:.0%} | {intercept.n} |")
+        chances = passing.chance(track, np.array([0, 1, 0, 1]), np.array([0.5, 0.5, 1, 1]))
+        cells = " | ".join(f"{c:.0%}" for c in chances)
+        n = passing.track_intercept[track].n
+        lines.append(f"| {NAMES.get(track, track)} | {cells} | {n} |")
     lines += [
         "",
         "## Race events",
@@ -145,7 +149,3 @@ def model_report(models: Models, config: ModelConfig) -> str:
         "- Lap 1 place changes are stored as observed counts for each part of the grid",
     ]
     return "\n".join(lines) + "\n"
-
-
-def _chance(score: float) -> float:
-    return float(1 / (1 + 2.718281828 ** (-score)))

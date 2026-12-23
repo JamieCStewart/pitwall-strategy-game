@@ -50,6 +50,8 @@ class PitModel:
     stationary_quantiles_s: dict[str, float]
     slow_stop_chance: Estimate
     slow_stop_quantiles_s: dict[str, float]
+    entry_fraction: dict[str, Estimate]
+    """Track: how far round the lap the pit lane begins, as a share of lap time."""
 
 
 def _lap_pairs(laps: pl.DataFrame) -> pl.DataFrame:
@@ -164,7 +166,33 @@ def fit_pit(
             chance, (chance * (1 - chance) / len(stops)) ** 0.5, len(stops), "pooled", "per stop"
         ),
         slow_stop_quantiles_s=_quantiles(stops[slow]),
+        entry_fraction={t: fit_pit_entry(training, t) for t in config.tracks},
     )
+
+
+def fit_pit_entry(data: RaceData, track: str) -> Estimate:
+    """A car's lap ends partway down the pit lane. Time in the lane, less the time from the line to
+    the exit, is how long before the line it came in."""
+    following = data.laps.select(
+        "session_key", "driver_number", lap=pl.col("lap") - 1, line_at="started_at"
+    )
+    stops = (
+        data.stops.filter(
+            (pl.col("circuit") == track)
+            & (pl.col("track_status").list.len() == 0)
+            & (pl.col("lane_s") < 60)
+        )
+        .join(following, on=["session_key", "driver_number", "lap"])
+        .with_columns(
+            before=pl.col("lane_s")
+            - (pl.col("exited_at") - pl.col("line_at")).dt.total_milliseconds() / 1000
+        )
+        .drop_nulls("before")
+    )
+    typical = data.laps.filter((pl.col("circuit") == track) & pl.col("usable"))["lap_time_s"]
+    lap = float(np.median(typical.to_numpy()))
+    value, error = median_estimate(stops["before"].to_list())
+    return Estimate(1 - value / lap, error / lap, stops.height, "fitted", "green-flag stops")
 
 
 def _quantiles(values: Array) -> dict[str, float]:
@@ -176,10 +204,19 @@ def _quantiles(values: Array) -> dict[str, float]:
 
 @dataclass(frozen=True)
 class OvertakingModel:
-    """Chance per lap = 1 / (1 + exp(-(track + slope * pace advantage in seconds)))."""
+    """Chance per lap = 1 / (1 + exp(-score)), where
+
+    score = track + slope * pace advantage + gap slope * (distance behind - 1), all in seconds."""
 
     track_intercept: dict[str, Estimate]
+    """At equal pace, one second behind."""
     slope_per_s: Estimate
+    gap_slope_per_s: Estimate
+
+    def chance(self, track: str, advantage_s: Array, gap_s: Array) -> Array:
+        score = self.track_intercept[track].value + self.slope_per_s.value * advantage_s
+        score = score + self.gap_slope_per_s.value * (gap_s - 1)
+        return np.asarray(1 / (1 + np.exp(-score)), float)
 
 
 def overtaking_chances(
@@ -206,11 +243,12 @@ def overtaking_chances(
                 gap = (behind[2] - ahead[2]).total_seconds()
                 advantage = ahead[4] - behind[4]
                 if ahead[5] and behind[5] and gap <= max_gap_s and np.isfinite(advantage):
-                    rows.append((behind[0], behind[1], advantage, behind[3] < ahead[3]))
+                    rows.append((behind[0], behind[1], advantage, gap, behind[3] < ahead[3]))
     schema = {
         "circuit": pl.String(),
         "session_key": pl.Int64(),
         "advantage_s": pl.Float64(),
+        "gap_s": pl.Float64(),
         "passed": pl.Boolean(),
     }
     return pl.DataFrame(rows, schema=schema, orient="row")
@@ -232,12 +270,13 @@ def logistic(x: Array, passed: Array, steps: int = 50) -> tuple[Array, Array]:
 
 def fit_overtaking(pairs: pl.DataFrame, config: ModelConfig) -> OvertakingModel:
     circuits = pairs["circuit"].unique().sort().to_list()
-    x = np.zeros((pairs.height, len(circuits) + 1))
+    x = np.zeros((pairs.height, len(circuits) + 2))
     x[np.arange(pairs.height), [circuits.index(c) for c in pairs["circuit"]]] = 1
-    x[:, -1] = pairs["advantage_s"].to_numpy()
+    x[:, -2] = pairs["advantage_s"].to_numpy()
+    x[:, -1] = pairs["gap_s"].to_numpy() - 1
     beta, covariance = logistic(x, pairs["passed"].to_numpy().astype(float))
     error = np.sqrt(np.diag(covariance))
-    pooled = pool(beta[:-1].tolist(), error[:-1].tolist())
+    pooled = pool(beta[:-2].tolist(), error[:-2].tolist())
     intercepts = {}
     for track in config.tracks:
         i = circuits.index(track)
@@ -248,6 +287,7 @@ def fit_overtaking(pairs: pl.DataFrame, config: ModelConfig) -> OvertakingModel:
         )
     return OvertakingModel(
         intercepts,
+        Estimate(float(beta[-2]), float(error[-2]), pairs.height, "pooled", "nose-to-tail laps"),
         Estimate(float(beta[-1]), float(error[-1]), pairs.height, "pooled", "nose-to-tail laps"),
     )
 
@@ -263,6 +303,7 @@ class CautionModel:
     track_multiplier: dict[str, Estimate]
     laps_quantiles: dict[str, float]
     mean_laps: Estimate
+    seconds_quantiles: dict[str, float]
     lap_time_ratio: Estimate
 
 
@@ -324,6 +365,11 @@ def fit_caution(data: RaceData, status: str, config: ModelConfig) -> CautionMode
             len(lengths),
             "pooled",
             "periods, counting part laps by the leader",
+        ),
+        seconds_quantiles=_quantiles(
+            starts.select(s=(pl.col("ended_at") - pl.col("started_at")).dt.total_seconds())["s"]
+            .cast(pl.Float64)
+            .to_numpy()
         ),
         lap_time_ratio=Estimate(
             value, error, len(ratios), "pooled", "full laps, against a typical clean lap"
@@ -427,3 +473,38 @@ def fit_lap_1(data: RaceData) -> dict[str, dict[str, int]]:
         counts = gained.value_counts().sort("gained")
         result[name] = {str(k): int(n) for k, n in counts.iter_rows()}
     return result
+
+
+def fit_start(data: RaceData, races: dict[int, LapFit]) -> tuple[Estimate, Estimate]:
+    """Extra time the leader's first lap takes, and the usual spacing between cars after it."""
+    clean = data.laps.filter(
+        (pl.col("lap") == 1)
+        & pl.col("lap_time_s").is_not_null()
+        & (pl.col("position") == 1)
+        & pl.col("exclusions")
+        .list.set_intersection(["safety_car", "red_flag", "vsc"])
+        .list.len()
+        .eq(0)
+    )
+    extra = [
+        time - expected
+        for (key,), race in clean.group_by(["session_key"], maintain_order=True)
+        for time, expected in zip(race["lap_time_s"], races[int(key)].predict(race), strict=True)
+        if np.isfinite(expected)
+    ]
+    second = (
+        data.laps.filter((pl.col("lap") == 2) & pl.col("started_at").is_not_null())
+        .join(clean.select("session_key"), on="session_key", how="semi")
+        .sort("session_key", "started_at")
+        .with_columns(
+            gap=pl.col("started_at").diff().over("session_key").dt.total_milliseconds() / 1000
+        )["gap"]
+        .drop_nulls()
+        .to_list()
+    )
+    value, error = median_estimate(extra)
+    spacing, spacing_error = median_estimate(second)
+    return (
+        Estimate(value, error, len(extra), "pooled", "races, leader's first lap"),
+        Estimate(spacing, spacing_error, len(second), "pooled", "gaps after lap 1"),
+    )

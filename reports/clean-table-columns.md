@@ -70,7 +70,7 @@ One row per trip through the pit lane.
 | `session_key` | Int64 | OpenF1 key of the race |
 | `driver_number` | Int64 | Car number |
 | `lap` | Int64 | The in-lap |
-| `entered_at` | Datetime(time_unit='us', time_zone='UTC') | Time of the stop |
+| `exited_at` | Datetime(time_unit='us', time_zone='UTC') | Approximate time of leaving the pit lane |
 | `lane_s` | Float64 | Time in the pit lane |
 | `stationary_s` | Float64 | Time stopped; exists from the 2024 US Grand Prix |
 | `track_status` | List(String) | Non-green statuses at that moment |

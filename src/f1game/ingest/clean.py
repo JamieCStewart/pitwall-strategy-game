@@ -190,7 +190,7 @@ def _laps(
                     "usable": False,
                 }
             )
-    _mark_outliers(rows, config)
+    mark_outliers(rows, config)
     for row in rows:
         row["usable"] = not row["exclusions"]
     return rows
@@ -235,7 +235,7 @@ def _line_gap(
     return (at - times[index]).total_seconds() if index >= 0 else float("inf")
 
 
-def _mark_outliers(rows: list[Row], config: CleanConfig) -> None:
+def mark_outliers(rows: list[Row], config: CleanConfig) -> None:
     """Flag very slow laps, and laps far from the trend of the same driver's stint."""
     typical = [row["lap_time_s"] for row in rows if not row["exclusions"]]
     if typical:
@@ -288,7 +288,7 @@ def _pit_stops(raw: RawRace, periods: list[StatusPeriod]) -> list[Row]:
                 "session_key": p["session_key"],
                 "driver_number": p["driver_number"],
                 "lap": p["lap_number"],
-                "entered_at": at,
+                "exited_at": at,
                 "lane_s": p["lane_duration"],
                 "stationary_s": p["stop_duration"],
                 "track_status": statuses_during(periods, at, at + timedelta(microseconds=1)),

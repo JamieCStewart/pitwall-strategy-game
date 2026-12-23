@@ -115,7 +115,7 @@ def generated() -> RaceData:
                                 "session_key": key,
                                 "driver_number": car,
                                 "lap": lap,
-                                "entered_at": clock,
+                                "exited_at": clock,
                                 "lane_s": 20.0,
                                 "stationary_s": 12.0 if car == 9 else 2.5 + 0.1 * (car % 3),
                                 "track_status": slow,
@@ -307,16 +307,20 @@ def test_overtaking_fit_recovers_the_curve() -> None:
     truth = {"a": -3.0, "b": -1.5, "c": -2.0}
     circuit = rng.choice(list(truth), 20_000)
     advantage = rng.normal(0.3, 0.7, len(circuit))
-    chance = 1 / (1 + np.exp(-(np.array([truth[c] for c in circuit]) + 2 * advantage)))
+    gap = rng.uniform(0, 1.5, len(circuit))
+    score = np.array([truth[c] for c in circuit]) + 2 * advantage - 3 * (gap - 1)
+    chance = 1 / (1 + np.exp(-score))
     pairs = pl.DataFrame(
         {
             "circuit": circuit,
             "advantage_s": advantage,
+            "gap_s": gap,
             "passed": rng.random(len(circuit)) < chance,
         }
     )
     model = fit_overtaking(pairs, config)
     assert near(model.slope_per_s, 2.0, 0.1)
+    assert near(model.gap_slope_per_s, -3.0, 0.2)
     assert near(model.track_intercept["a"], -3.0, 0.15)
     assert near(model.track_intercept["b"], -1.5, 0.15)
 

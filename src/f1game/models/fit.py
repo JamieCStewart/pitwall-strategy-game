@@ -19,6 +19,7 @@ from f1game.models.events import (
     fit_overtaking,
     fit_pit,
     fit_retirements,
+    fit_start,
     overtaking_chances,
 )
 from f1game.models.laptime import (
@@ -35,7 +36,7 @@ from f1game.models.laptime import (
     track_base,
 )
 
-VERSION = 1
+VERSION = 2
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,7 @@ class Models:
     cautions: dict[str, CautionModel]
     retirements: RetirementModel
     lap_1: dict[str, dict[str, int]]
+    start: tuple[Estimate, Estimate]
 
 
 def fit_all(data: RaceData, config: ModelConfig) -> Models:
@@ -89,6 +91,7 @@ def fit_all(data: RaceData, config: ModelConfig) -> Models:
         cautions={s: fit_caution(training, s, config) for s in CAUTIONS},
         retirements=fit_retirements(training),
         lap_1=fit_lap_1(training),
+        start=fit_start(training, races),
     )
 
 
@@ -165,6 +168,7 @@ def parameters(models: Models, config: ModelConfig) -> dict[str, Any]:
             "chance_per_lap": to_json(model.chance_per_lap),
             "mean_laps": to_json(model.mean_laps),
             "laps_quantiles": observed(model.laps_quantiles, model.mean_laps.n, "periods"),
+            "seconds_quantiles": observed(model.seconds_quantiles, model.mean_laps.n, "periods"),
             "lap_time_ratio": to_json(model.lap_time_ratio),
             "pit_loss_ratio": to_json(pit.caution_ratio[status]),
         }
@@ -182,6 +186,7 @@ def parameters(models: Models, config: ModelConfig) -> dict[str, Any]:
                 "base_lap_s": to_json(models.base_s[track]),
                 "tyres": to_json(models.tyres[track]),
                 "pit_loss_s": to_json(pit.green_loss_s[track]),
+                "pit_entry_fraction": to_json(pit.entry_fraction[track]),
                 "overtaking_intercept": to_json(models.overtaking.track_intercept[track]),
                 "caution_multiplier": {
                     s: to_json(m.track_multiplier[track]) for s, m in models.cautions.items()
@@ -200,7 +205,18 @@ def parameters(models: Models, config: ModelConfig) -> dict[str, Any]:
             for year, season in models.pace.items()
         },
         "traffic_s": to_json(models.traffic),
-        "variation": to_json(models.variation),
+        "variation": {
+            **to_json(models.variation),
+            "shape_quantiles": observed(
+                models.variation.shape_quantiles,
+                models.variation.typical_spread_pct.n,
+                "ordinary laps, in units of the driver's spread",
+            ),
+        },
+        "start": {
+            "lap_1_extra_s": to_json(models.start[0]),
+            "spacing_after_lap_1_s": to_json(models.start[1]),
+        },
         "pit_stops": {
             "stationary_s": to_json(pit.stationary_s),
             "stationary_quantiles_s": observed(
@@ -214,6 +230,7 @@ def parameters(models: Models, config: ModelConfig) -> dict[str, Any]:
             ),
         },
         "overtaking_slope_per_s": to_json(models.overtaking.slope_per_s),
+        "overtaking_gap_slope_per_s": to_json(models.overtaking.gap_slope_per_s),
         "cautions": cautions,
         "retirements": to_json(models.retirements),
         "lap_1_places_gained": lap_1,

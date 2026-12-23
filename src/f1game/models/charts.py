@@ -191,31 +191,36 @@ def residual_charts(models: Models, config: ModelConfig) -> Figure:
 
 def overtaking(models: Models, config: ModelConfig) -> Figure:
     figure, axes = _panels(len(config.tracks), 3.8, sharey=True)
-    slope = models.overtaking.slope_per_s.value
     advantage = np.linspace(-1, 2.5, 100)
     for axis, track in zip(axes, config.tracks, strict=True):
-        intercept = models.overtaking.track_intercept[track].value
-        axis.plot(advantage, 100 / (1 + np.exp(-(intercept + slope * advantage))), color=BLUE)
-        points = (
-            models.overtaking_pairs.filter(
-                (pl.col("circuit") == track) & pl.col("advantage_s").is_between(-1, 2.5)
+        for color, low, high in ((ORANGE, 0.0, 0.7), (BLUE, 0.7, 1.5)):
+            pairs = models.overtaking_pairs.filter(
+                (pl.col("circuit") == track)
+                & pl.col("advantage_s").is_between(-1, 2.5)
+                & (pl.col("gap_s") >= low)
+                & (pl.col("gap_s") < high)
             )
-            .group_by(bin=(pl.col("advantage_s") * 2).floor())
-            .agg(pl.col("advantage_s").mean(), pl.col("passed").mean(), pl.len())
-            .filter(pl.col("len") >= MIN_POINT_LAPS)
-        )
-        axis.scatter(
-            points["advantage_s"],
-            100 * points["passed"].to_numpy(),
-            s=40,
-            color=BLUE,
-            edgecolor="white",
-            zorder=3,
-        )
+            middle = float(pairs["gap_s"].to_numpy().mean())
+            chance = models.overtaking.chance(track, advantage, np.full(len(advantage), middle))
+            axis.plot(advantage, 100 * chance, color=color, label=f"{low:g}-{high:g} s behind")
+            points = (
+                pairs.group_by(bin=(pl.col("advantage_s") * 2).floor())
+                .agg(pl.col("advantage_s").mean(), pl.col("passed").mean(), pl.len())
+                .filter(pl.col("len") >= MIN_POINT_LAPS)
+            )
+            axis.scatter(
+                points["advantage_s"],
+                100 * points["passed"].to_numpy(),
+                s=40,
+                color=color,
+                edgecolor="white",
+                zorder=3,
+            )
         axis.set_title(NAMES.get(track, track))
         axis.set_xlabel("Pace advantage of the car behind (s per lap)")
         axis.set_ylim(-3, 103)
     axes[0].set_ylabel("Chance of passing in a lap (%)")
+    axes[0].legend(frameon=False, loc="upper left")
     figure.suptitle(
         "Overtaking when within 1.5 s: line is the model, dots are observed",
         x=0.01,

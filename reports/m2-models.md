@@ -75,11 +75,13 @@ Base lap: the fastest car on new mediums, with no fuel and a clear track, in 202
 
 ![Overtaking](m2/overtaking.png)
 
-| Track | Chance per lap at equal pace | 1 s a lap quicker | Laps nose to tail |
-|---|---|---|---|
-| Hungaroring | 2% | 18% | 534 |
-| Monza | 3% | 26% | 627 |
-| Barcelona | 6% | 44% | 592 |
+Chance per lap, by distance behind at the start of the lap and pace advantage.
+
+| Track | 0.5 s behind, equal pace | 0.5 s behind, 1 s quicker | 1 s behind, equal pace | 1 s behind, 1 s quicker | Laps nose to tail |
+|---|---|---|---|---|---|
+| Hungaroring | 4% | 29% | 0% | 5% | 534 |
+| Monza | 4% | 33% | 1% | 6% | 627 |
+| Barcelona | 14% | 65% | 2% | 19% | 592 |
 
 ## Race events
 

@@ -88,7 +88,7 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
             SESSION,
             DRIVER,
             Column("lap", INT, "The in-lap"),
-            Column("entered_at", TIME, "Time of the stop"),
+            Column("exited_at", TIME, "Approximate time of leaving the pit lane"),
             Column("lane_s", FLOAT, "Time in the pit lane"),
             Column("stationary_s", FLOAT, "Time stopped; exists from the 2024 US Grand Prix"),
             Column("track_status", pl.List(pl.String()), "Non-green statuses at that moment"),

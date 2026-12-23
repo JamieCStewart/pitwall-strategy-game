@@ -59,3 +59,31 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
 - **Stops with a pending time penalty are left out of stationary times.** All 33 lasted over 7.5 s.
 - **Base lap times come from 2024 only** (user decision, made before looking at 2025 lap times). Monza was
   about 2 s a lap quicker in 2024 than in 2023. Tyre wear still uses both years.
+
+## M3
+
+- **The race advances in steps of 0.5 s, not laps** (user decision). Each car has a position around the
+  lap, so a safety car can appear anywhere and a pit call counts only if the car has not passed the pit
+  entry. SPEC sections 6 and 8.3 were updated to match. Lap-based odds are drawn once per car per lap and
+  given a random point around it, so the step size does not change them.
+- **Safety cars start by the race clock**, from the seed alone. No car's stop can move one.
+- **Rivals pick from the six quickest plans** within 15 s of the best on an empty track, quicker ones more
+  often, and team-mates never share one (user decision: varied now, optimised later). They bring a stop
+  forward by 5 to 12 laps under a caution.
+- **Tyres, dirty air, overtaking and pit loss are validated directly** (user decision), with the same
+  measuring code run on real and simulated races. The limits in SPEC 7 were set before looking at 2025.
+- **Passing depends on distance as well as pace.** At the same pace advantage, cars 0.5 s behind pass far
+  more often than cars 1 s behind. Adding distance greatly improved the fit on training races.
+- **The time lost in dirty air is not added in the engine.** It comes out of cars being held up. Adding the
+  fitted loss as well gave 1.07 s a lap where real races show 0.43 s.
+- **DRS is not modelled separately.** All the data has it, so its effect is inside the passing chance. The
+  model describes 2023-2025 cars, not the 2026 rules.
+- **Following distances, and three small corrections to pit loss, are tuned** on 2023-2024 so that
+  simulated races reproduce the fitted values. They are in `config/race.toml`.
+- **The pit lane exit is assumed** to be 3% into the lap. The entry comes from pit lane times.
+- **How the section 7 checks are measured** was fixed before the 2025 run: real starting order; winning
+  times against simulated races without a safety car; rank correlation averaged over simulated races, not
+  taken from the average position; finishing positions of classified cars only; rates against all dry
+  2023-2025 races.
+- **Stop counts of the 2025 test races were seen earlier**, while planning (1, 1 and 3), as were their
+  approximate pit losses. Nothing was tuned towards them.
