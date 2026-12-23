@@ -92,6 +92,11 @@ TABLES: dict[str, tuple[str, tuple[Column, ...]]] = {
             Column("lane_s", FLOAT, "Time in the pit lane"),
             Column("stationary_s", FLOAT, "Time stopped; exists from the 2024 US Grand Prix"),
             Column("track_status", pl.List(pl.String()), "Non-green statuses at that moment"),
+            Column(
+                "pending_penalty_s",
+                FLOAT,
+                "Time penalties announced since the car's last stop, probably served at this one",
+            ),
         ),
     ),
     "results": (

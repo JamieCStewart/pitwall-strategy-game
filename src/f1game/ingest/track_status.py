@@ -4,12 +4,14 @@ OpenF1 has no track status per lap. Safety cars and VSCs run from "DEPLOYED" unt
 declared clear, not until "IN THIS LAP" or "ENDING", because cars are still held up until then.
 """
 
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
 
 from f1game.ingest.client import Row
 
+PENALTY = re.compile(r"(\d+) SECOND TIME PENALTY FOR CAR (\d+)")
 SAFETY_CAR, VSC, RED, YELLOW = "safety_car", "vsc", "red_flag", "yellow"
 
 
@@ -66,3 +68,12 @@ def status_periods(messages: Iterable[Row], session_end: datetime) -> list[Statu
 def statuses_during(periods: Iterable[StatusPeriod], start: datetime, end: datetime) -> list[str]:
     """Distinct statuses that overlap a time window. Empty means green throughout."""
     return sorted({p.status for p in periods if p.start < end and p.end > start})
+
+
+def time_penalties(messages: Iterable[Row]) -> list[tuple[datetime, int, int]]:
+    """When each time penalty was given, the car, and its seconds. Skips "served" notices."""
+    return [
+        (parse_time(m["date"]), int(found[2]), int(found[1]))
+        for m in messages
+        if "SERVED" not in m["message"] and (found := PENALTY.search(m["message"]))
+    ]

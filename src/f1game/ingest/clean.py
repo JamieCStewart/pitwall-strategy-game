@@ -19,6 +19,7 @@ from f1game.ingest.track_status import (
     session_time,
     status_periods,
     statuses_during,
+    time_penalties,
 )
 
 DRY = {"SOFT", "MEDIUM", "HARD"}
@@ -277,8 +278,11 @@ def _stints(raw: RawRace) -> list[Row]:
 
 def _pit_stops(raw: RawRace, periods: list[StatusPeriod]) -> list[Row]:
     rows = []
+    pending = time_penalties(raw.data["race_control"])
     for p in sorted(raw.data["pit"], key=lambda p: p["date"]):
         at = parse_time(p["date"])
+        mine = [x for x in pending if x[1] == p["driver_number"] and x[0] <= at]
+        pending = [x for x in pending if x not in mine]
         rows.append(
             {
                 "session_key": p["session_key"],
@@ -288,6 +292,7 @@ def _pit_stops(raw: RawRace, periods: list[StatusPeriod]) -> list[Row]:
                 "lane_s": p["lane_duration"],
                 "stationary_s": p["stop_duration"],
                 "track_status": statuses_during(periods, at, at + timedelta(microseconds=1)),
+                "pending_penalty_s": float(sum(x[2] for x in mine)),
             }
         )
     return rows

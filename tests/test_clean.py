@@ -191,3 +191,22 @@ def test_very_slow_laps_are_outliers_even_in_short_stints(raw: RawRace) -> None:
     strict = CleanConfig(2.0, 5.0, 0.4, 1000, 1.2)  # no stint is long enough for the trend test
     result = lap(clean_race(edited(raw, "laps", laps), strict), LEC, 35)
     assert result["exclusions"] == ["outlier"]
+
+
+def test_pending_time_penalty_is_attached_to_the_next_stop_only(raw: RawRace) -> None:
+    stop = next(p for p in raw.data["pit"] if p["driver_number"] == LEC)
+    later = {**stop, "lap_number": 40, "date": "2024-10-20T20:12:00+00:00"}
+    message = {
+        **raw.data["race_control"][-1],
+        "date": "2024-10-20T19:40:00+00:00",
+        "message": "FIA STEWARDS: 5 SECOND TIME PENALTY FOR CAR 16 (LEC) - SPEEDING",
+    }
+    served = {
+        **message,
+        "date": "2024-10-20T20:11:00+00:00",
+        "message": "FIA STEWARDS: PENALTY SERVED - 5 SECOND TIME PENALTY FOR CAR 16 (LEC)",
+    }
+    changed = edited(raw, "race_control", [*raw.data["race_control"], message, served])
+    tables = cleaned(edited(changed, "pit", [*raw.data["pit"], later]))
+    stops = tables["pit_stops"].filter(driver_number=LEC).sort("lap")
+    assert stops["pending_penalty_s"].to_list() == [5.0, 0.0]

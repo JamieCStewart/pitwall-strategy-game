@@ -1,6 +1,5 @@
 """Consistency checks on one cleaned race. Problems are reported, never repaired."""
 
-import re
 from dataclasses import dataclass
 from itertools import pairwise
 from statistics import median
@@ -10,12 +9,12 @@ import polars as pl
 from f1game.ingest.clean import Tables
 from f1game.ingest.client import Row
 from f1game.ingest.races import RawRace
+from f1game.ingest.track_status import time_penalties
 
 TOTAL_TIME_TOLERANCE_S = 1.0
 SECTOR_TOLERANCE_S = 0.01
 START_TOLERANCE_S = 1.0
 LANE_RANGE_S = (10.0, 60.0)
-PENALTY = re.compile(r"(\d+) SECOND TIME PENALTY FOR CAR (\d+)")
 
 
 @dataclass(frozen=True)
@@ -173,9 +172,8 @@ def _total_times(
     A larger difference is accepted only when it equals time penalties announced by race control.
     """
     announced: dict[int, list[int]] = {}
-    for m in raw.data["race_control"]:
-        if found := PENALTY.search(m["message"]):
-            announced.setdefault(int(found[2]), []).append(int(found[1]))
+    for _, car, seconds in time_penalties(raw.data["race_control"]):
+        announced.setdefault(car, []).append(seconds)
     differences = {}
     for r in results.drop_nulls("total_time_s").to_dicts():
         times = [row["lap_time_s"] for row in by_driver[r["driver_number"]]]

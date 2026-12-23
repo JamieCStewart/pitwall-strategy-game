@@ -74,6 +74,7 @@ One row per trip through the pit lane.
 | `lane_s` | Float64 | Time in the pit lane |
 | `stationary_s` | Float64 | Time stopped; exists from the 2024 US Grand Prix |
 | `track_status` | List(String) | Non-green statuses at that moment |
+| `pending_penalty_s` | Float64 | Time penalties announced since the car's last stop, probably served at this one |
 
 ## results
 
