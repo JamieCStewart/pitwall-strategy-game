@@ -25,13 +25,14 @@ BASE = {
     "Monza": 82.0,
     "Catalunya": 77.0,
     "Jeddah": 68.0,
-    "Lusail": 98.0,
+    "Austin": 98.0,
     "Baku": 105.0,
 }
 PIT_LOSS, LAPS, SPREAD = 22.0, 60, 0.2
 TEAM_GAP = [0.0, 0.4, 0.8, 1.2, 1.6]
 START = datetime(2023, 1, 1, tzinfo=UTC)
-CONFIG = load_model_config()
+# Three playable tracks keep this quick. Austin is held out but not playable, like the reserve.
+CONFIG = replace(load_model_config(), tracks=["Hungaroring", "Monza", "Catalunya"])
 
 
 def true_gap(driver: int) -> float:

@@ -8,6 +8,14 @@ laps = 70
 laps = 53
 [tracks.Catalunya]
 laps = 66
+[tracks.Spielberg]
+laps = 71
+[tracks.Singapore]
+laps = 62
+[tracks.Suzuka]
+laps = 53
+[tracks.Austin]
+laps = 56
 
 [pit]
 rejoin_traffic_s = 0.8          # tuned: part of the fitted pit loss is traffic met on rejoining, which

@@ -37,7 +37,7 @@ from f1game.models.laptime import (
 )
 from f1game.models.race_wear import race_factors, spread
 
-VERSION = 4
+VERSION = 5
 
 
 @dataclass(frozen=True)

@@ -20,7 +20,10 @@ from f1game.models.config import ROOT
 from f1game.models.race_params import load_parameters, race_params, regular_entries
 
 LAP_ON_SCREEN_S = 8.0
-TRACKS = {"Catalunya": "Barcelona", "Hungaroring": "Hungaroring", "Monza": "Monza"}
+TRACKS = {
+    "Catalunya": "Barcelona",
+    **{t: t for t in ("Hungaroring", "Monza", "Spielberg", "Singapore", "Suzuka", "Austin")},
+}
 SAVE_EVERY = 50
 DATABASE = ROOT / "data" / "races.sqlite"
 Compound = Annotated[int, Field(ge=0, le=2)]

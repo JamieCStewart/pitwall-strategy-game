@@ -10,11 +10,12 @@ from f1game.ai.strategies import NEVER, candidate_plans, choose_rivals
 from f1game.engine import start_race, visible
 from f1game.engine.params import SAFETY_CAR
 from f1game.engine.state import RaceState, Visible
+from f1game.models.config import load_model_config
 from f1game.models.race_params import race_params
 from f1game.race import Order, race
 from f1game.strategy_checks import simulated_data
 
-TRACKS = ["Hungaroring", "Monza", "Catalunya"]
+TRACKS = load_model_config().tracks
 HIDDEN = {
     "caution_at",
     "race_wear",

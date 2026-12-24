@@ -28,7 +28,7 @@ def save(values: dict[str, Any]) -> None:
 def everything(data: RaceData, config: ModelConfig) -> None:
     races, needed = (
         data.where(is_training(config)).races.height,
-        load_parameters()["training_races"],
+        load_parameters(VERSION - 1)["training_races"],
     )
     if races < needed:
         raise SystemExit(
@@ -38,8 +38,8 @@ def everything(data: RaceData, config: ModelConfig) -> None:
     models = fit_all(data, config)
     values = parameters(models, config)
     save(values)
-    draw_all(models, config, ROOT / "reports" / "m2")
-    report = ROOT / "reports" / "m2-models.md"
+    draw_all(models, config, ROOT / "reports" / "m5a")
+    report = ROOT / "reports" / "m5a-models.md"
     report.write_text(model_report(models, config))
     print(f"{len(values['flags'])} values flagged. Report: {report}")
 
