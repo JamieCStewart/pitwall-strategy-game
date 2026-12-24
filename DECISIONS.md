@@ -123,3 +123,9 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
 - **The assumed cliff starts where 80% of 2023-2024 stints had ended, not 95%** (user decision, on 2023-2024
   evidence). At 95%, one stop was the best plan at Barcelona, which no classified car used in those two years.
   The cost: rivals no longer try one stop at Hungaroring, though it was the most common choice there in 2025.
+- **Key moments come from lap times, stops and cautions after the race** (`api/moments.py`), for the winner and
+  the player's cars only. They name what happened and do not guess at what might have been.
+- **The gap chart highlights the player's two cars and greys the rest.** Team-mates share a team colour, so the
+  chart uses two colours checked for colour blindness, and its scale fits the player's cars.
+- **Keys:** Q W E pit the first car for soft, medium and hard, R cancels, A S D set its pace; U I O, P and J K L do
+  the same for the second. Every button shows its key.

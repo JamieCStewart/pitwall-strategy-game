@@ -64,6 +64,11 @@ export interface MyCar {
   compound_rule: Rule;
   lap_times: number[];
 }
+export interface Caution {
+  kind: "safety_car" | "vsc";
+  from_lap: number;
+  to_lap: number | null;
+}
 export interface RaceEvent {
   step: number;
   lap: number;
@@ -80,12 +85,15 @@ export interface View {
   cars: TowerCar[];
   mine: MyCar[];
   events: RaceEvent[];
+  cautions: Caution[];
 }
 export interface RaceStart {
   id: string;
   track: string;
   team: string;
   progress: number[];
+  /** Seconds behind the first car to finish each lap, by car and then lap. */
+  gaps: number[][];
   view: View;
 }
 export interface Order {
@@ -96,6 +104,8 @@ export interface Order {
 export interface Advanced {
   from_step: number;
   frames: number[][];
+  /** Laps finished in these frames: car, lap, seconds behind the first to finish it. */
+  gaps: [number, number, number][];
   stopped: "safety_car" | "vsc" | "compound" | "finished" | null;
   view: View;
 }
@@ -110,9 +120,18 @@ export interface ResultRow {
   stops: number;
   stints: { compound: number; from_lap: number; to_lap: number }[];
 }
+export interface Moment {
+  lap: number;
+  kind: string;
+  text: string;
+  car: number | null;
+}
 export interface Results {
   rows: ResultRow[];
   events: RaceEvent[];
+  moments: Moment[];
+  gaps: number[][];
+  cautions: Caution[];
 }
 
 async function call<T>(path: string, body?: unknown): Promise<T> {

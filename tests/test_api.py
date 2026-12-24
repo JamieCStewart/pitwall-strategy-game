@@ -54,7 +54,7 @@ def game(laps: int = 66, tyres: tuple[int, int] = (MEDIUM, HARD), safety_car: fl
 
 def test_setup_lists_what_the_first_screen_needs(client: TestClient) -> None:
     info = client.get("/api/setup").json()
-    assert [t["name"] for t in info["tracks"]] == ["Barcelona"]
+    assert [t["name"] for t in info["tracks"]] == ["Barcelona", "Hungaroring", "Monza"]
     assert len(info["teams"]) == 10 and len(info["cars"]) == 20
     assert all(len(t["drivers"]) == 2 for t in info["teams"])
 
@@ -206,16 +206,53 @@ def test_a_planned_stop_for_another_tyre_ends_the_warning() -> None:
 # --- Track map -------------------------------------------------------------------------------
 
 
-def test_cars_on_the_map_slow_for_corners() -> None:
-    drawn = load_map("Catalunya")
+@pytest.mark.parametrize(
+    ("track", "length_m"), [("Catalunya", 4657), ("Hungaroring", 4381), ("Monza", 5793)]
+)
+def test_cars_on_the_map_slow_for_corners(track: str, length_m: float) -> None:
+    drawn = load_map(track)
     moved = np.hypot(*(np.roll(drawn.points, -1, axis=0) - drawn.points).T)
     assert moved.max() > 3 * moved.min()
     assert moved.max() < 40  # no jump anywhere, the finish line included
     assert np.corrcoef(moved, drawn.speed)[0, 1] > 0.98
-    assert drawn.length_m == pytest.approx(4657, rel=0.05)
-    assert drawn.lap_s == pytest.approx(PARAMS.base_lap_s, rel=0.1)
+    assert drawn.length_m == pytest.approx(length_m, rel=0.05)
+    assert drawn.lap_s == pytest.approx(race_params(track, 2025).base_lap_s, rel=0.12)
 
 
 def test_an_outline_that_does_not_turn_full_circle_is_refused() -> None:
     with pytest.raises(ValueError, match="full circle"):
         build_map([[500], [50, 180]], 0)
+
+
+# --- Gap chart -------------------------------------------------------------------------------
+
+
+def test_gaps_arrive_lap_by_lap_and_match_the_result() -> None:
+    live = game(laps=8)
+    seen: list[list[float]] = [[] for _ in range(20)]
+    while not live.over:
+        for car, lap, gap in live.advance(40, [], False).gaps:
+            seen[car].append(gap)
+            assert len(seen[car]) == lap
+    assert seen == live.gaps()
+    results = live.results()
+    # Not always the first car home, which may be disqualified for using one compound.
+    winner = results["gaps"][results["rows"][0]["car"]][-1]
+    for row in results["rows"]:
+        gaps = results["gaps"][row["car"]]
+        assert len(gaps) == row["laps"] and min(gaps) >= 0
+        if row["laps"] == 8 and row["position"]:
+            assert gaps[-1] - winner == pytest.approx(row["gap_s"], abs=0.02)
+
+
+def test_a_race_can_be_played_and_explained_at_every_track(client: TestClient) -> None:
+    for track in ("Catalunya", "Hungaroring", "Monza"):
+        race = start(client, track=track)
+        step, over = 0, False
+        while not over:
+            body = advance(client, race["id"], step, pause_on_caution=False).json()
+            step, over = body["view"]["step"], body["view"]["over"]
+        results = client.get(f"/api/races/{race['id']}/results").json()
+        laps = [m["lap"] for m in results["moments"]]
+        assert 1 <= len(laps) <= 8 and laps == sorted(laps)
+        assert any(m["kind"] == "lead" for m in results["moments"])

@@ -1,11 +1,27 @@
-import { forwardRef, useImperativeHandle, useMemo, useRef } from "react";
+import { type CSSProperties, forwardRef, useImperativeHandle, useMemo, useRef } from "react";
 import type { SetupInfo, Status, Track, View } from "./api";
 
 export interface MapHandle {
   draw(progress: number[]): void;
 }
 
-const LANE = 34; // how far the drawn pit lane sits inside the track, in metres
+const MARGIN = 22;
+const LANE = 10; // how far the drawn pit lane sits inside the track
+const units = new WeakMap<Track, number>();
+
+/** Metres to a pixel when the panel is at its usual size, so that marks look alike on every track. */
+function unit(track: Track): number {
+  let u = units.get(track);
+  if (u === undefined) {
+    const [w, h] = [0, 1].map((i) => {
+      const along = track.points.map((p) => p[i]!);
+      return Math.max(...along) - Math.min(...along);
+    });
+    u = Math.max(w! / (540 - 2 * MARGIN), h! / (360 - 2 * MARGIN));
+    units.set(track, u);
+  }
+  return u;
+}
 
 /** A place on the outline. Points are equal times apart, so cars slow down where they bunch up. */
 export function place(track: Track, progress: number, inPit: boolean): [number, number] {
@@ -21,7 +37,7 @@ export function place(track: Track, progress: number, inPit: boolean): [number, 
   // Ease into the lane and out again.
   const since = lap >= track.pit_entry ? lap - track.pit_entry : lap + 1 - track.pit_entry;
   const left = 1 + track.pit_exit - track.pit_entry - since;
-  const aside = LANE * Math.min(1, Math.max(0, Math.min(since, left) / 0.012));
+  const aside = LANE * unit(track) * Math.min(1, Math.max(0, Math.min(since, left) / 0.012));
   const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
   return [x - ((b[1] - a[1]) / length) * aside, y + ((b[0] - a[0]) / length) * aside];
 }
@@ -45,7 +61,7 @@ export const TrackMap = forwardRef<MapHandle, Props>(function TrackMap(
   const { outline, lane, box, entry, line } = useMemo(() => {
     const xs = track.points.map((p) => p[0]);
     const ys = track.points.map((p) => p[1]);
-    const margin = 90;
+    const margin = MARGIN * unit(track);
     const [left, top] = [Math.min(...xs) - margin, Math.min(...ys) - margin];
     const length = 1 + track.pit_exit - track.pit_entry;
     const lanePoints = Array.from({ length: 41 }, (_, i) =>
@@ -77,21 +93,24 @@ export const TrackMap = forwardRef<MapHandle, Props>(function TrackMap(
 
   const mine = new Set(view.mine.map((m) => m.car));
   const leader = view.cars[0]?.car;
+  const u = unit(track);
   // My cars are drawn last, so that nothing hides them.
   const order = setup.cars.map((_, car) => car).sort((a, b) => +mine.has(a) - +mine.has(b));
+  // One name above its car and the other below, so that they never overlap.
+  const lower = view.mine[1]?.car;
   const out = new Set(view.cars.filter((c) => c.out).map((c) => c.car));
 
   return (
-    <svg className={`map ${status}`} viewBox={box} role="img" aria-label={`Track map of ${track.name}`}>
+    <svg className={`map ${status}`} viewBox={box} style={{ "--u": u } as CSSProperties} role="img" aria-label={`Track map of ${track.name}`}>
       <polygon className="kerb" points={outline} />
       <polygon className="road" points={outline} />
       <polyline className="lane" points={lane} />
-      <circle className="line" cx={line[0]} cy={line[1]} r={11} />
-      <text className="mark" x={line[0] - 26} y={line[1]} textAnchor="end">
+      <circle className="line" cx={line[0]} cy={line[1]} r={3 * u} />
+      <text className="mark" x={line[0] - 8 * u} y={line[1] + 12 * u} textAnchor="end">
         Finish
       </text>
-      <circle className="entry" cx={entry[0]} cy={entry[1]} r={13} />
-      <text className="mark entry-text" x={entry[0] - 26} y={entry[1] - 8} textAnchor="end">
+      <circle className="entry" cx={entry[0]} cy={entry[1]} r={3.5 * u} />
+      <text className="mark entry-text" x={entry[0] - 8 * u} y={entry[1] - 7 * u} textAnchor="end">
         Pit entry
       </text>
       {order.map((car) => {
@@ -108,9 +127,9 @@ export const TrackMap = forwardRef<MapHandle, Props>(function TrackMap(
             visibility={out.has(car) ? "hidden" : "visible"}
           >
             <title>{info.name}</title>
-            <circle r={own ? 21 : 13} fill={team?.colour} />
+            <circle r={(own ? 7 : 4.5) * u} fill={team?.colour} />
             {(own || car === leader) && (
-              <text y={own ? -32 : -22} textAnchor="middle">
+              <text y={(own && car === lower ? 19 : -10) * u} textAnchor="middle">
                 {info.name}
               </text>
             )}
@@ -118,8 +137,8 @@ export const TrackMap = forwardRef<MapHandle, Props>(function TrackMap(
         );
       })}
       <g ref={safetyCar} className="sc" visibility={status === "safety_car" ? "visible" : "hidden"}>
-        <rect x={-24} y={-15} width={48} height={30} rx={7} />
-        <text y={8} textAnchor="middle">
+        <rect x={-9 * u} y={-6 * u} width={18 * u} height={12 * u} rx={3 * u} />
+        <text y={3.5 * u} textAnchor="middle">
           SC
         </text>
       </g>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getResults, type Results as ResultsData, type SetupInfo } from "./api";
+import { GapChart } from "./GapChart";
 import { LETTERS } from "./format";
 
 interface Props {
@@ -21,10 +22,28 @@ export function Results({ id, setup, laps, mine, onAgain }: Props) {
     <main className="results">
       <header>
         <h1>Result</h1>
-        <button className="go" onClick={onAgain}>
+        <button className="go" autoFocus onClick={onAgain}>
           New race
         </button>
       </header>
+      <section>
+        <h2>What decided it</h2>
+        <ol className="moments">
+          {results.moments.map((m, i) => (
+            <li key={i} className={m.kind}>
+              <span>Lap {m.lap}</span> {m.text}
+            </li>
+          ))}
+        </ol>
+      </section>
+      <GapChart
+        setup={setup}
+        gaps={results.gaps}
+        laps={laps}
+        cautions={results.cautions}
+        mine={mine}
+        height={320}
+      />
       <table>
         <thead>
           <tr>
