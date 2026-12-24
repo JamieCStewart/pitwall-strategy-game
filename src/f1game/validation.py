@@ -26,7 +26,7 @@ from f1game.engine import classify
 from f1game.engine.params import COMPOUNDS, Bools, Floats, Ints, RaceParams
 from f1game.models.charts import NAMES
 from f1game.models.config import ROOT, ModelConfig, load_model_config
-from f1game.models.data import RaceData, load_dry_races
+from f1game.models.data import RaceData, forced_visits, load_dry_races
 from f1game.models.race_params import Entry, load_parameters, race_params
 from f1game.strategy_checks import (
     Measure,
@@ -92,7 +92,10 @@ def real_race(data: RaceData, parameters: dict[str, Any], track: str, year: int)
     params = params_for(track, year, entries, parameters)
     numbers = cars["driver_number"].to_list()
 
-    stops = race.stops.group_by("driver_number").len()
+    chosen = race.stops.join(
+        forced_visits(race.laps), on=["session_key", "driver_number", "lap"], how="anti"
+    )
+    stops = chosen.group_by("driver_number").len()
     count = dict(stops.iter_rows())
     laps = race.laps
     line_at = np.full((len(numbers), params.laps), np.nan)

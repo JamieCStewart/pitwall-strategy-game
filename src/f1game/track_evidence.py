@@ -13,17 +13,19 @@ import polars as pl
 
 from f1game.models.charts import NAMES
 from f1game.models.config import ROOT, ModelConfig, load_model_config
-from f1game.models.data import RaceData, is_training, load_dry_races
+from f1game.models.data import RaceData, forced_visits, is_training, load_dry_races
 from f1game.models.laptime import COMPOUNDS
 from f1game.strategy_checks import measure
 
 
 def stop_shares(data: RaceData, track: str, year: int) -> str:
-    """How many stops classified cars made. Tyres changed under a red flag are not stops."""
+    """How many stops classified cars chose to make."""
     here = (pl.col("circuit") == track) & (pl.col("year") == year)
     cars = data.results.filter(here & pl.col("finish").is_not_null())
     keys = ["session_key", "driver_number"]
-    made = data.stops.filter(here).group_by(keys).len()
+    forced = forced_visits(data.laps)
+    made = data.stops.filter(here).join(forced, on=[*keys, "lap"], how="anti")
+    made = made.group_by(keys).len()
     if cars.is_empty() or made.is_empty():
         return "no data"
     stops = cars.join(made, on=keys, how="left")["len"].fill_null(0).to_list()

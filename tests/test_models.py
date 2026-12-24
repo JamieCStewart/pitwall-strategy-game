@@ -12,10 +12,11 @@ import pytest
 from f1game.ingest.client import Row
 from f1game.ingest.schema import build
 from f1game.models.config import ModelConfig, load_model_config
-from f1game.models.data import RaceData, is_test, prepare
+from f1game.models.data import RaceData, forced_visits, is_test, prepare
 from f1game.models.estimate import Estimate, least_squares, pool
 from f1game.models.events import fit_overtaking, logistic
 from f1game.models.fit import Models, fit_all, parameters, plausibility_flags
+from f1game.models.laptime import cliff_age
 from f1game.models.race_wear import race_factors, spread
 
 OFFSET = {"SOFT": -0.6, "MEDIUM": 0.0, "HARD": 0.5}
@@ -381,3 +382,32 @@ def test_base_lap_uses_only_the_base_year(models: Models) -> None:
     changed = fit_all(replace(data, laps=resurfaced), CONFIG)
     for track in CONFIG.tracks:
         assert near(changed.base_s[track], BASE[track], 0.2)
+
+
+def test_visits_nobody_chose_are_not_stops() -> None:
+    laps = generated().laps.filter(pl.col("session_key") == 1)
+    assert forced_visits(laps).is_empty()
+    visit = pl.concat_list("exclusions", pl.lit("in_lap"))
+    led_through = laps.with_columns(
+        exclusions=pl.when(pl.col("lap") == 2).then(visit).otherwise(pl.col("exclusions"))
+    )
+    assert forced_visits(led_through)["lap"].to_list() == [2] * 10
+    one_car = (pl.col("lap") == 5) & (pl.col("driver_number") == 3)
+    red = laps.with_columns(
+        exclusions=pl.when(one_car).then(visit).otherwise(pl.col("exclusions")),
+        track_status=pl.when(one_car).then(pl.lit(["red_flag"])).otherwise(pl.col("track_status")),
+    )
+    assert forced_visits(red).rows() == [(1, 3, 5)]
+
+
+def test_a_stint_cut_short_by_a_forced_visit_does_not_bring_the_cliff_closer() -> None:
+    laps = generated().laps
+    before = cliff_age(laps, "SOFT", "Monza", CONFIG).value
+    first = (pl.col("lap") <= 2) & (pl.col("circuit") == "Monza")
+    split = laps.with_columns(
+        stint=pl.when(first).then(-1).otherwise(pl.col("stint")).cast(pl.Int64),
+        exclusions=pl.when(first & (pl.col("lap") == 2))
+        .then(pl.concat_list("exclusions", pl.lit("in_lap")))
+        .otherwise(pl.col("exclusions")),
+    )
+    assert cliff_age(split, "SOFT", "Monza", CONFIG).value == before

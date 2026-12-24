@@ -110,7 +110,7 @@ def test_the_command_line_race_follows_a_players_orders() -> None:
     params = race_params("Monza", 2025)
     car = params.cars.name.index("NOR")
     order = Order.parse("20.5:HARD")
-    lines = race(params, 3, car, [order])
+    lines = race(params, 4, car, [order])  # a race that NOR finishes
     assert len([line for line in lines if line[:3].strip().isdigit() and "NOR P" in line]) == 53
     assert any("NOR called in at 20.5" in line and "end of lap 21" in line for line in lines)
     assert any(line.startswith(" 1  ") for line in lines[lines.index("Result") :])
