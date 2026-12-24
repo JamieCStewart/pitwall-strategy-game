@@ -2,15 +2,25 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from typing import Protocol
 
 import numpy as np
 
-from f1game.ai.strategies import Rivals, choose_rivals
-from f1game.engine import RaceState, advance, rng, start_race, visible
+from f1game.ai.strategies import choose_rivals
+from f1game.engine import Decisions, RaceState, Visible, advance, rng, start_race, visible
 from f1game.engine.params import SAFETY_CAR, VSC, Bools, Floats, Ints, RaceParams
 from f1game.engine.state import ON_TRACK
 
 MAX_STEPS = 40_000
+
+
+class Strategist(Protocol):
+    """Anything that can run every car's strategy."""
+
+    @property
+    def starting(self) -> Ints: ...
+
+    def decide(self, view: Visible) -> Decisions: ...
 
 
 @dataclass
@@ -75,7 +85,7 @@ def run(
     params: RaceParams,
     seeds: Ints,
     grid: Ints,
-    rivals: Rivals | None = None,
+    rivals: Strategist | None = None,
     watch: Callable[[RaceState, RaceState], None] | None = None,
 ) -> RaceState:
     """Simulate to the finish. `watch` is called with the race before and after every step."""

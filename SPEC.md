@@ -156,11 +156,11 @@ There is no public data for this, so the numbers are design choices held in conf
 
 | Mode | Lap time | Tyre wear | Risk |
 |---|---|---|---|
-| Push | 0.4 s faster | 1.6x | Slightly more errors |
+| Push | 0.5 s faster | 3.0x | Slightly more errors |
 | Normal | Baseline | 1.0x | Baseline |
-| Conserve | 0.5 s slower | 0.6x | Slightly fewer errors |
+| Conserve | 0.6 s slower | 0.7x | Slightly fewer errors |
 
-Tune these in milestone 4 so that no single mode is best all race. Modes are a minor decision: push is for
+Tuned in milestone 4 so that no single mode is best all race. Modes are a minor decision: push is for
 a few critical laps, such as defending against an undercut. Which tyre to fit, and when, should matter most,
 and no strategy should be an obvious best.
 

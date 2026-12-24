@@ -114,3 +114,9 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
 - **Track outlines are typed in as straights and corner radii** (`config/maps.toml`) from general knowledge.
   Speeds follow from rough grip, braking and acceleration figures.
 - **ESLint and Prettier are not used.** TypeScript's strict checks and the tests cover the browser code.
+- **Push is 0.5 s a lap quicker at 3x wear; conserve is 0.6 s slower at 0.7x.** Pushing then pays for about
+  four laps before a stop. The best mix of modes is worth 1-3.5 s a race on paper, down from 5-8 s.
+- **Rivals order their stints as real cars did** in the 16 downloaded 2023-2024 races, usually but not always
+  softer first. Order costs nothing on an empty track, and the old tie-break put nearly everyone on hards last.
+- **Balance is measured on paired races** (`f1game.balance`): one car changes strategy and every seed stays the
+  same. Always-push and always-conserve are also tested with stops chosen to suit them.

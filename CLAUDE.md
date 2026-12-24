@@ -20,6 +20,7 @@ truth for scope, data, models, targets and milestones.
 | `uv run python -m f1game.race Monza --car NOR --pit SC:HARD` | Run one race and print it lap by lap |
 | `uv run python -m f1game.validation` | Compare simulated with 2024 races, for tuning |
 | `uv run python -m f1game.validation --test` | Compare with the 2025 test races; never tune on this |
+| `uv run python -m f1game.balance` | Check that strategies are balanced, with equal cars; about 25 minutes |
 | `uv run pytest tests/test_x.py -k name` | Run one test |
 
 ## Layout

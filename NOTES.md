@@ -15,10 +15,3 @@ Wear now varies between races by 17% ± 5% (one standard deviation), measured on
   all dry 2025 races it was 0.46 ± 0.21, against 0.58 in the model.
 
 When the full data is used again: refit the wear spread on every track with two dry training races.
-
-## For the M4 balance check
-
-- **Rivals nearly always finish on hards.** Stint order makes no difference on an empty track, and the
-  planner keeps the first of equal plans, which puts softer tyres first. Seen in the first full race.
-- **Always pushing is about 1 s quicker than never pushing at Barcelona**, and conserving early then pushing
-  late gains 5-8 s at every track. Both are estimates for an empty track. Modes should matter less.
