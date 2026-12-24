@@ -1,17 +1,17 @@
 # Open problems
 
-## Tyre wear in the 2025 test races (M3)
+## Tyre wear and stop counts in the 2025 test races (M3, revisited in M4)
 
-Results are in `reports/m3-validation.md`. The model has not been changed since that run.
+Wear now varies between races by 17% ± 5% (one standard deviation), measured on eight tracks in 2023 and
+2024. Rivals now try every number of stops within 15 s of the best. Results: `reports/m4-validation.md`.
 
-- Monza tyres wore less in 2025 than the model says: medium 0.028 against 0.063 s per lap, hard 0.017
-  against 0.065. Hungaroring hards point the same way (0.057 against 0.078) but one race cannot settle it.
-- The other dry 2025 races show no general drop from 2023-2024: medium -0.001 ± 0.007, hard
-  -0.006 ± 0.007, over 14 and 15 tracks. So this looks like races differing, not an outdated model.
-- The engine gives every race at a track the same wear, which makes strategy more predictable than it is.
-- Hungaroring: one stop was the most common in 2025, and no simulated rival tries it. The model puts it
-  13 s behind two stops on an empty track, or 5 s with the wear measured in 2025. It is also crowded out
-  because six two-stop plans are quicker and only six plans are kept.
+- **The 2025 stop counts did not improve:** still 1 of 3 tracks. Hungaroring one-stops went from 0% to 2%
+  of cars, because that plan is still 13 s slower than two stops at normal wear.
+- **Monza 2025 is still unusual.** Its wear was about 30-45% of the fitted value, which is three to four
+  standard deviations away. The model will hardly ever produce such a race.
+- Everything that passed before still passes, on training and test races. The lap time misses are unchanged.
+- **The 2025 races are no longer an independent check**, because their first results prompted this change.
+- The safety car pit loss in that report (-0.66) comes from one race, as only 19 races were downloaded. Over
+  all dry 2025 races it was 0.46 ± 0.21, against 0.58 in the model.
 
-Proposed, needing a user decision because it follows from the test result: draw a race-day wear factor from
-the spread between training races, and keep at least one plan for each stop count within 15 s of the best.
+When the full data is used again: refit the wear spread on every track with two dry training races.

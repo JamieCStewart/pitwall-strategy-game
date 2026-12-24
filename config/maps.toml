@@ -1,0 +1,22 @@
+# Simplified track outlines, drawn by hand from general knowledge of each circuit and not from location
+# data. They are for display only: the race itself runs in time and knows nothing of these shapes.
+#
+# Each section is [length in metres] for a straight, or [radius in metres, degrees] for a corner, with
+# right turns positive. Straights are stretched slightly so that the lap joins up. The lap starts at the
+# finish line and `heading` is the direction of travel there, in degrees clockwise from up.
+
+[Catalunya]
+heading = 215
+sections = [
+  [560], [65, 85], [15], [70, -65], [40], [140, 155],     # turns 1 to 3
+  [190], [65, 165],                                       # 4
+  [180], [30, -150],                                      # 5
+  [90], [230, -25],                                       # 6
+  [130], [65, -75], [30], [110, 35],                      # 7 and 8
+  [110], [120, 85],                                       # 9
+  [470], [35, -135], [40], [110, -25],                    # 10 and 11
+  [30], [55, 150],                                        # 12
+  [70], [60, 70],                                         # 13
+  [90], [140, 90],                                        # 14
+  [330],
+]

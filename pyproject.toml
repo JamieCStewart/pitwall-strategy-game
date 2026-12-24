@@ -7,11 +7,13 @@ license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "duckdb>=2.0.1",
+    "fastapi>=0.168.4",
     "httpx>=0.29.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "polars>=2.2.0",
     "scipy>=1.18.1",
+    "uvicorn>=0.58.0",
 ]
 
 [dependency-groups]
@@ -42,4 +44,8 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q --strict-markers"
-filterwarnings = ["error"]
+filterwarnings = [
+    "error",
+    # FastAPI's test client would rather use a newer library than the one this project downloads with.
+    "ignore:Using `httpx` with `starlette.testclient`",
+]

@@ -508,7 +508,9 @@ def report(
         " Simulated: the same measurement on simulated races, which shows whether the engine"
         " reproduces the value it was given.",
         "",
-        f"Real dirty air and caution values come from the {measured} suitable races downloaded.",
+        f"Real dirty air and caution values come from the {measured} suitable races downloaded."
+        " With few races these mean little, above all the caution ones. `m3-validation.md` and"
+        " `m3-training-check.md` have them for every race.",
         "",
         "| Check | What | Model | Real | | Simulated | | Limit |",
         "|---|---|---|---|---|---|---|---|",
