@@ -20,8 +20,9 @@ from f1game.models.config import ROOT
 from f1game.models.race_params import load_parameters, race_params, regular_entries
 
 LAP_ON_SCREEN_S = 8.0
-TRACKS = {"Catalunya": "Barcelona"}
+TRACKS = {"Catalunya": "Barcelona", "Hungaroring": "Hungaroring", "Monza": "Monza"}
 SAVE_EVERY = 50
+DATABASE = ROOT / "data" / "races.sqlite"
 Compound = Annotated[int, Field(ge=0, le=2)]
 
 
@@ -136,7 +137,7 @@ class Races:
         return game, done
 
 
-def create_app(database: Path | str = ROOT / "data" / "races.sqlite") -> FastAPI:
+def create_app(database: Path | str = DATABASE) -> FastAPI:
     app = FastAPI(title="Pit wall")
     races = Races(Store(database))
 
@@ -182,5 +183,6 @@ def describe(race_id: str, game: Game) -> dict[str, Any]:
         "track": game.setup.track,
         "team": game.setup.team,
         "progress": game.state.progress[0].tolist(),
+        "gaps": game.gaps(),
         "view": game.view(),
     }

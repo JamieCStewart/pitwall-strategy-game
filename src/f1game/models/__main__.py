@@ -1,8 +1,8 @@
 """Command line.
 
 `uv run python -m f1game.models` fits everything from the clean data of every race.
-`uv run python -m f1game.models --race-wear` measures only how wear varies between races, which a
-small download is enough for, and keeps every other value from the previous parameter file.
+`uv run python -m f1game.models --small` refits only what a small download is enough for: how wear
+varies between races, and the cliff ages. It keeps every other value from the previous file.
 """
 
 import argparse
@@ -13,6 +13,7 @@ from f1game.models.charts import draw_all
 from f1game.models.config import ROOT, ModelConfig, load_model_config
 from f1game.models.data import RaceData, is_training, load_dry_races
 from f1game.models.fit import VERSION, fit_all, parameters, to_json
+from f1game.models.laptime import COMPOUNDS, cliff_age
 from f1game.models.race_params import load_parameters
 from f1game.models.race_wear import race_factors, spread
 from f1game.models.report import model_report
@@ -43,20 +44,27 @@ def everything(data: RaceData, config: ModelConfig) -> None:
     print(f"{len(values['flags'])} values flagged. Report: {report}")
 
 
-def race_wear(data: RaceData, config: ModelConfig) -> None:
+def small(data: RaceData, config: ModelConfig) -> None:
     factors = race_factors(data.laps, config)
     for f in factors:
         print(f"{f.track:<20} {f.year}  {f.value:5.2f} ± {f.error:.2f} of the track's usual wear")
     estimate = spread(factors)
     print(f"Spread between races: {estimate.value:.2f} ± {estimate.uncertainty:.2f}")
-    save({**load_parameters(2), "version": VERSION, "race_wear_spread": to_json(estimate)})
+    values = load_parameters(VERSION - 1)
+    training = data.where(is_training(config)).laps
+    for track in config.tracks:
+        ages = {c: cliff_age(training, c, track, config) for c in COMPOUNDS}
+        for c, age in ages.items():
+            values["tracks"][track]["tyres"][c]["cliff_age"] = to_json(age)
+        print(f"{track:<20} cliff from lap", {c: round(a.value) for c, a in ages.items()})
+    save({**values, "version": VERSION, "race_wear_spread": to_json(estimate)})
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fit the model parameters.")
-    parser.add_argument("--race-wear", action="store_true", help="measure only race-to-race wear")
+    parser.add_argument("--small", action="store_true", help="refit only what few races allow")
     args = parser.parse_args()
-    fit = race_wear if args.race_wear else everything
+    fit = small if args.small else everything
     fit(load_dry_races(), load_model_config())
 
 

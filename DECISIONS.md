@@ -114,3 +114,18 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
 - **Track outlines are typed in as straights and corner radii** (`config/maps.toml`) from general knowledge.
   Speeds follow from rough grip, braking and acceleration figures.
 - **ESLint and Prettier are not used.** TypeScript's strict checks and the tests cover the browser code.
+- **Push is 0.5 s a lap quicker at 3x wear; conserve is 0.6 s slower at 0.7x.** Pushing then pays for about
+  four laps before a stop. The best mix of modes is worth 1-3.5 s a race on paper, down from 5-8 s.
+- **Rivals order their stints as real cars did** in the 16 downloaded 2023-2024 races, usually but not always
+  softer first. Order costs nothing on an empty track, and the old tie-break put nearly everyone on hards last.
+- **Balance is measured on paired races** (`f1game.balance`): one car changes strategy and every seed stays the
+  same. Always-push and always-conserve are also tested with stops chosen to suit them.
+- **The assumed cliff starts where 80% of 2023-2024 stints had ended, not 95%** (user decision, on 2023-2024
+  evidence). At 95%, one stop was the best plan at Barcelona, which no classified car used in those two years.
+  The cost: rivals no longer try one stop at Hungaroring, though it was the most common choice there in 2025.
+- **Key moments come from lap times, stops and cautions after the race** (`api/moments.py`), for the winner and
+  the player's cars only. They name what happened and do not guess at what might have been.
+- **The gap chart highlights the player's two cars and greys the rest.** Team-mates share a team colour, so the
+  chart uses two colours checked for colour blindness, and its scale fits the player's cars.
+- **Keys:** Q W E pit the first car for soft, medium and hard, R cancels, A S D set its pace; U I O, P and J K L do
+  the same for the second. Every button shows its key.

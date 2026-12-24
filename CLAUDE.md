@@ -11,15 +11,17 @@ truth for scope, data, models, targets and milestones.
 | `make check` | Run every check: format, lint, types, tests, browser code (needs Node.js) |
 | `uv run python -m f1game.play` | Build the screen if needed, start the server and open the game |
 | `cd web && npm run check` | Type-check and test the browser code alone |
+| `make race-test` | Play a full race in a real browser (Playwright), about 2 minutes |
 | `make fix` | Apply formatting and lint fixes |
 | `uv run python -m f1game.ingest` | Download (once), clean and report on every race |
 | `uv run python -m f1game.ingest 2024 9617` | Download, clean and report on one race |
 | `uv run python -m f1game.ingest --small` | Only the 19 races a prototype needs, in about 8 minutes |
-| `uv run python -m f1game.models --race-wear` | Measure only race-to-race wear; keeps all other parameters |
+| `uv run python -m f1game.models --small` | Refit only race-to-race wear and cliff ages; keeps all other parameters |
 | `uv run python -m f1game.models` | Fit all parameters (needs every race), and write charts and the model report |
 | `uv run python -m f1game.race Monza --car NOR --pit SC:HARD` | Run one race and print it lap by lap |
 | `uv run python -m f1game.validation` | Compare simulated with 2024 races, for tuning |
 | `uv run python -m f1game.validation --test` | Compare with the 2025 test races; never tune on this |
+| `uv run python -m f1game.balance` | Check that strategies are balanced, with equal cars; about 25 minutes |
 | `uv run pytest tests/test_x.py -k name` | Run one test |
 
 ## Layout

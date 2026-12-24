@@ -13,8 +13,9 @@ sensitivity_s_per_kg = [0.025, 0.035]
 [tyres]
 min_laps = 150                  # fewer clean-air laps than this: pooled with other tracks
 min_laps_to_fit = 30            # fewer than this: no own estimate at all
-cliff_s_per_lap = 0.3           # assumed extra loss per lap beyond the longest stints seen
-cliff_stint_quantile = 0.95
+cliff_s_per_lap = 0.3           # assumed extra loss per lap beyond the cliff
+cliff_stint_quantile = 0.8      # the cliff begins at the age by which this share of stints had ended.
+                                # 0.95 made one stop best at Barcelona, where nobody did it in 2023-2024
 
 [pace]
 min_laps = 10                   # usable laps for a car to count in a race

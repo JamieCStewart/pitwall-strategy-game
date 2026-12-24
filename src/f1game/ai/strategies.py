@@ -4,19 +4,27 @@ Rivals see only `Visible`. They know the tyre estimates, as a pit wall would.
 """
 
 from dataclasses import dataclass
-from itertools import product
+from itertools import permutations, product
 
 import numpy as np
 
 from f1game.engine import rng
-from f1game.engine.params import GREEN, Bools, Ints, RaceParams
+from f1game.engine.params import COMPOUNDS, GREEN, Bools, Floats, Ints, RaceParams
 from f1game.engine.state import NO_CHANGE, Decisions, Visible
 
 MAX_STOPS = 3
 MIN_STINT = 8
 NEVER = 10_000
 # Purposes for the shared random lookup, clear of the engine's own.
-PLAN, JITTER, NERVE = 101, 102, 103
+PLAN, JITTER, NERVE, ORDER = 101, 102, 103, 104
+# How often classified cars used each order of tyres: 285 cars in 16 dry races of 2023-2024.
+SEEN_ORDERS = {
+    "MH": 76, "HM": 23, "SH": 2, "MS": 2,
+    "MHH": 55, "HHM": 5, "HMH": 3, "MMH": 11, "MHM": 44, "HMM": 8,
+    "SHH": 5, "HSH": 1, "SMH": 16, "MHS": 6, "SHM": 6, "HMS": 1,
+    "SSH": 3, "SMS": 8, "MSS": 1, "SSMS": 1, "SMHS": 1, "SMHM": 2,
+    "MHHM": 2, "HMMM": 1, "MHHS": 1, "MHMS": 1,
+}  # fmt: skip
 
 
 @dataclass(frozen=True)
@@ -60,6 +68,20 @@ def candidate_plans(params: RaceParams, within_s: float = 15.0, most: int = 6) -
         if len(p.stop_laps) not in {len(k.stop_laps) for k in kept}:
             kept.append(p)
     return kept
+
+
+def stint_orders(plan: Plan, params: RaceParams) -> tuple[list[Plan], Floats]:
+    """The same tyres in every order, and how often each is used. An empty track does not care about
+    the order, so real habits decide it: usually softer first, but not always."""
+    costs = stint_costs(params)
+    orders = [
+        _best_timing(c, costs, params.laps, params.pit.loss_s)
+        for c in sorted(set(permutations(plan.compounds)))
+    ]
+    # One is added to each count, so that an order nobody happened to use is rare, not impossible.
+    names = ["".join(COMPOUNDS[c][0] for c in p.compounds) for p in orders]
+    share = np.array([SEEN_ORDERS.get(name, 0) + 1.0 for name in names])
+    return orders, share / share.sum()
 
 
 def _best_timing(
@@ -132,16 +154,20 @@ def choose_rivals(seeds: Ints, params: RaceParams, spread_s: float = 6.0) -> Riv
                 clash = chosen[:, c] == chosen[:, m]
                 chosen[clash, c] = ranking[clash, c, 1]
 
-    compounds = np.full((len(plans), MAX_STOPS + 1), 0)
-    stop_laps = np.full((len(plans), MAX_STOPS), NEVER)
+    compounds = np.zeros((*chosen.shape, MAX_STOPS + 1), dtype=np.int64)
+    laps = np.full((*chosen.shape, MAX_STOPS), NEVER)
+    roll = np.broadcast_to(rng.uniform(seed, ORDER, 0, car), chosen.shape)
     for i, plan in enumerate(plans):
-        compounds[i, : len(plan.compounds)] = plan.compounds
-        stop_laps[i, : len(plan.stop_laps)] = plan.stop_laps
-    laps = stop_laps[chosen]
+        orders, share = stint_orders(plan, params)
+        which = np.minimum(np.searchsorted(share.cumsum(), roll), len(orders) - 1)
+        for j, ordered in enumerate(orders):
+            here = (chosen == i) & (which == j)
+            compounds[here, : len(ordered.compounds)] = ordered.compounds
+            laps[here, : len(ordered.stop_laps)] = ordered.stop_laps
     jitter = np.stack([rng.uniform(seed, JITTER, s, car) for s in range(MAX_STOPS)], axis=2)
     shifted = np.clip(laps + np.floor(7 * jitter).astype(np.int64) - 3, 2, params.laps - 2)
     return Rivals(
-        compounds=compounds[chosen],
+        compounds=compounds,
         stop_laps=np.where(laps == NEVER, NEVER, shifted),
         nerve=5 + np.floor(8 * rng.uniform(seed, NERVE, 0, car)).astype(np.int64),
     )

@@ -288,10 +288,13 @@ def test_pace_modes_trade_time_for_wear() -> None:
         later = drive_to(advance(state, orders, params), params, 0, 3.01)
         laps[mode] = later.last_lap_s[0, 0]
         wear[mode] = later.tyre_wear[0, 0] - state.tyre_wear[0, 0]
-    assert laps[PUSH] - laps[1] == pytest.approx(-0.4, abs=0.05)
-    assert laps[CONSERVE] - laps[1] == pytest.approx(0.5, abs=0.05)
-    assert wear[PUSH] / wear[1] == pytest.approx(1.6, abs=0.02)
-    assert wear[CONSERVE] / wear[1] == pytest.approx(0.6, abs=0.02)
+    for mode in (PUSH, CONSERVE):
+        # Over the lap itself, the change in wear counts for half a lap on average.
+        extra_wear = (params.modes.tyre_wear[mode] - 1) / 2 * params.tyres.wear_s_per_lap[MEDIUM]
+        expected = params.modes.lap_time_s[mode] + extra_wear
+        assert laps[mode] - laps[1] == pytest.approx(expected, abs=0.02)
+    assert wear[PUSH] / wear[1] == pytest.approx(params.modes.tyre_wear[PUSH], abs=0.02)
+    assert wear[CONSERVE] / wear[1] == pytest.approx(params.modes.tyre_wear[CONSERVE], abs=0.02)
 
 
 def test_wear_differs_between_races_but_not_between_cars() -> None:

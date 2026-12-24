@@ -1,6 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { advance, type Advanced, type Order, type RaceStart, type SetupInfo, type View } from "./api";
 import { CarPanel } from "./CarPanel";
+import { addLaps } from "./chart";
+import { GapChart } from "./GapChart";
+import { KEYS, orderFor } from "./keys";
 import { chunk, Playback } from "./playback";
 import { Tower } from "./Tower";
 import { type MapHandle, TrackMap } from "./TrackMap";
@@ -29,9 +32,13 @@ export function Race({ setup, race, onFinish }: Props) {
   // What is on screen lags the server's last word by up to a fifth of a second. The tower and log
   // follow the screen; the car panels show the last word, since that is what an order would meet.
   const [shown, setShown] = useState<View>(race.view);
+  const [gaps, setGaps] = useState(race.gaps);
   const [latest, setLatest] = useState<View>(race.view);
 
   const map = useRef<MapHandle>(null);
+  const cars = useRef(latest.mine);
+  cars.current = latest.mine;
+  const mine = useMemo(() => race.view.mine.map((m) => m.car), [race]);
   const live = useRef({
     playback: new Playback(race.view.step, race.progress),
     waiting: [] as Advanced[],
@@ -99,8 +106,9 @@ export function Race({ setup, race, onFinish }: Props) {
       map.current?.draw(playback.progress());
 
       while (now.waiting[0] && now.waiting[0].view.step <= playback.at) {
-        const { view, stopped } = now.waiting.shift()!;
+        const { view, stopped, gaps: laps } = now.waiting.shift()!;
         setShown(view);
+        if (laps.length > 0) setGaps((old) => addLaps(old, laps));
         if (stopped) {
           setPlaying(false);
           if (stopped === "finished") {
@@ -128,6 +136,10 @@ export function Race({ setup, race, onFinish }: Props) {
         event.preventDefault();
         if (!live.current.over) play(!live.current.playing);
       } else if (["1", "2", "4"].includes(event.key)) changeSpeed(Number(event.key));
+      else if (!event.repeat && !live.current.over) {
+        const wanted = orderFor(event.key, cars.current);
+        if (wanted) live.current.orders.push(wanted);
+      }
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
@@ -151,12 +163,12 @@ export function Race({ setup, race, onFinish }: Props) {
         </b>
         <div className="row">
           {shown.over ? (
-            <button className="go" onClick={onFinish}>
+            <button key="result" className="go" autoFocus onClick={onFinish}>
               See the result
             </button>
           ) : (
             <button className="go" onClick={() => play(!playing)}>
-              {playing ? "Pause" : shown.step === 0 ? "Start" : "Resume"}
+              {playing ? "Pause" : shown.step === 0 ? "Start" : "Resume"} <kbd>Space</kbd>
             </button>
           )}
           {SPEEDS.map((s) => (
@@ -183,6 +195,7 @@ export function Race({ setup, race, onFinish }: Props) {
       <Tower setup={setup} view={shown} />
       <div className="middle">
         <TrackMap ref={map} track={track} setup={setup} view={shown} status={shown.status} />
+        <GapChart setup={setup} gaps={gaps} laps={track.laps} cautions={shown.cautions} mine={mine} />
         <ol className="log" aria-label="Event log" tabIndex={0}>
           {log.map((e, i) => (
             <li key={`${e.step}-${e.text}-${i}`} className={e.kind}>
@@ -192,11 +205,12 @@ export function Race({ setup, race, onFinish }: Props) {
         </ol>
       </div>
       <div className="panels">
-        {latest.mine.map((m) => (
+        {latest.mine.map((m, i) => (
           <CarPanel
             key={m.car}
             setup={setup}
             mine={m}
+            keys={KEYS[i]!}
             tower={latest.cars.find((c) => c.car === m.car)!}
             onOrder={order}
           />

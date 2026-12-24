@@ -59,6 +59,16 @@ def test_rivals_do_not_all_do_the_same_thing(track: str) -> None:
 
 
 @pytest.mark.parametrize("track", TRACKS)
+def test_rivals_do_not_all_finish_on_the_same_tyre(track: str) -> None:
+    rivals = choose_rivals(np.arange(500), race_params(track, 2025))
+    last = (rivals.stop_laps < NEVER).sum(axis=2)
+    finished_on = np.take_along_axis(rivals.compounds, last[:, :, None], axis=2)[:, :, 0]
+    share = np.bincount(finished_on.ravel(), minlength=3) / finished_on.size
+    assert share.max() < 0.85
+    assert np.mean([len(set(race)) > 1 for race in finished_on.tolist()]) > 0.95
+
+
+@pytest.mark.parametrize("track", TRACKS)
 def test_every_close_number_of_stops_is_tried(track: str) -> None:
     """SPEC 6.4: six similar plans must not crowd out a different number of stops."""
     params = race_params(track, 2025)

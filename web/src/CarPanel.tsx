@@ -1,11 +1,13 @@
 import type { MyCar, Order, SetupInfo, TowerCar } from "./api";
 import { lapTime, LETTERS, MODES } from "./format";
+import type { CarKeys } from "./keys";
 import { Tyre } from "./Tyre";
 
 interface Props {
   setup: SetupInfo;
   mine: MyCar;
   tower: TowerCar;
+  keys: CarKeys;
   onOrder: (order: Order) => void;
 }
 
@@ -53,7 +55,7 @@ function RuleWarning({ mine }: { mine: MyCar }) {
   }
 }
 
-export function CarPanel({ setup, mine, tower, onOrder }: Props) {
+export function CarPanel({ setup, mine, tower, keys, onOrder }: Props) {
   const name = (car: number | null) => (car === null ? "" : setup.cars[car]!.name);
   const colour = setup.teams.find((t) => t.id === setup.cars[mine.car]!.team)?.colour;
   const active = mine.pit.state === "open" || mine.pit.state === "missed";
@@ -82,14 +84,14 @@ export function CarPanel({ setup, mine, tower, onOrder }: Props) {
                 disabled={!active}
                 onClick={() => onOrder({ car: mine.car, pit: compound })}
               >
-                Pit <Tyre compound={compound} />
+                Pit <Tyre compound={compound} /> <kbd>{keys.pit[compound]}</kbd>
               </button>
             ))}
             <button
               disabled={!active || mine.order < 0}
               onClick={() => onOrder({ car: mine.car, pit: "cancel" })}
             >
-              Cancel
+              Cancel <kbd>{keys.cancel}</kbd>
             </button>
           </div>
           {sameAgain && <p className="rule urgent">That tyre won't satisfy the two-compound rule</p>}
@@ -129,7 +131,7 @@ export function CarPanel({ setup, mine, tower, onOrder }: Props) {
                 aria-pressed={mine.mode === i}
                 onClick={() => onOrder({ car: mine.car, mode: i })}
               >
-                {mode}
+                {mode} <kbd>{keys.mode[i]}</kbd>
               </button>
             ))}
           </div>

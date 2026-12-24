@@ -1,4 +1,4 @@
-.PHONY: check fix
+.PHONY: check race-test fix
 
 check:  ## Run every check
 	uv run ruff format --check .
@@ -6,6 +6,9 @@ check:  ## Run every check
 	uv run mypy
 	uv run pytest
 	cd web && npm ci --silent && npm run check
+
+race-test:  ## Play a full race in a real browser
+	cd web && npm run build && npx playwright test --trace off
 
 fix:  ## Apply automatic formatting and lint fixes
 	uv run ruff format .
