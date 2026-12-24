@@ -8,7 +8,9 @@ truth for scope, data, models, targets and milestones.
 | Command | Purpose |
 |---|---|
 | `uv sync` | Install Python and dependencies |
-| `make check` | Run every check: format, lint, types, tests |
+| `make check` | Run every check: format, lint, types, tests, browser code (needs Node.js) |
+| `uv run python -m f1game.play` | Build the screen if needed, start the server and open the game |
+| `cd web && npm run check` | Type-check and test the browser code alone |
 | `make fix` | Apply formatting and lint fixes |
 | `uv run python -m f1game.ingest` | Download (once), clean and report on every race |
 | `uv run python -m f1game.ingest 2024 9617` | Download, clean and report on one race |
@@ -26,7 +28,7 @@ truth for scope, data, models, targets and milestones.
 - `config/`: thresholds and race rules; `params/`: fitted parameters, committed
 - `data/`: git-ignored; `raw/` holds untouched API responses, `clean/` holds Parquet
 - `reports/`: data quality, model fit and validation reports
-- `web/`: React app, added in M4
+- `web/`: React app. It paces and draws the race; the server decides everything
 
 `engine/` imports nothing from the rest of `f1game`, nor any I/O, web or database library.
 `tests/test_engine_boundary.py` enforces this.

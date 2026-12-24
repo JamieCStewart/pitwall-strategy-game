@@ -22,6 +22,7 @@ class PitCall:
     """open: it stops at the end of this lap. missed: it has passed the entry, so the next lap.
     in_pit, over: no order can be carried out."""
     lap: int
+    laps_to_entry: float
     seconds_to_entry: float
     chances: int
     """Laps still left at whose end the car could stop, this one included."""
@@ -56,7 +57,7 @@ def pit_call(view: Visible, car: int, params: RaceParams) -> PitCall:
     # A car cannot stop at the end of its last lap.
     chances = max(0, last_lap(view, car, params) - stops_on)
     entry = stops_on - 1 + params.pit.entry_fraction
-    seconds = (entry - progress) * lap_seconds(view, params)
+    left = entry - progress
     if not view.running[0, car]:
         state, chances = "over", 0
     elif view.in_pit[0, car]:
@@ -65,7 +66,7 @@ def pit_call(view: Visible, car: int, params: RaceParams) -> PitCall:
         state = "over"
     else:
         state = "open" if stops_on == lap else "missed"
-    return PitCall(state, stops_on, seconds, chances)
+    return PitCall(state, stops_on, left, left * lap_seconds(view, params), chances)
 
 
 def rejoin(view: Visible, car: int, params: RaceParams) -> Rejoin:

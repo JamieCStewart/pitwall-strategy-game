@@ -102,3 +102,15 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   timing should dominate, and no strategy should be an obvious best.
 - **The track map shows approximate corner and straight speeds** (user decision). This is for display: the
   engine still works in time, so gaps and order are unaffected.
+- **The browser asks for about a tenth of a second of race at a time** and draws between the server's steps.
+  An order therefore takes effect within about 0.2 s on screen. The car panels use the server's latest step,
+  not the one on screen, so they never offer a pit entry that has already been missed.
+- **The race stops on the exact step a caution appears**, so nothing later has been decided when the player
+  reacts. Orders given while paused run one step (0.5 s of race time) so that they show as accepted.
+- **A saved race replays only on the same parameters, race rules, engine and rivals.** Otherwise it is refused
+  rather than turning into a different race.
+- **The two-compound countdown allows for being lapped**, as a lapped car stops racing when the winner
+  finishes. The race pauses once with five chances left and once at the last.
+- **Track outlines are typed in as straights and corner radii** (`config/maps.toml`) from general knowledge.
+  Speeds follow from rough grip, braking and acceleration figures.
+- **ESLint and Prettier are not used.** TypeScript's strict checks and the tests cover the browser code.

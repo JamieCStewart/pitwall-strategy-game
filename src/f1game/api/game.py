@@ -212,19 +212,25 @@ class Game:
         order = np.argsort(seen.position[0])
         pace = pitwall.lap_seconds(seen, params)
         leader = float(seen.progress[0, order[0]])
+        racing = int(state.status[0]) == GREEN
         cars, ahead = [], None
         for c in order.tolist():
             running = bool(seen.running[0, c]) or bool(np.isfinite(state.finished_at[0, c]))
             behind = leader - float(seen.progress[0, c])
+            # Once cars have finished, what separates them is time and not distance.
+            done = bool(np.isfinite(state.finished_at[0, c]))
+            gap_leader_s = behind * pace
+            if done:
+                gap_leader_s = float(state.finished_at[0, c] - state.chequered_at[0])
             on_track = bool(seen.running[0, c]) and not bool(seen.in_pit[0, c])
             gap_s = None
-            if ahead is not None:
+            if ahead is not None and not done:
                 gap_s = float(seen.progress[0, ahead] - seen.progress[0, c]) * pace
             cars.append(
                 {
                     "car": c,
                     "position": int(seen.position[0, c]),
-                    "gap_s": behind * pace,
+                    "gap_s": gap_leader_s,
                     "laps_down": int(behind),
                     "interval_s": gap_s,
                     "compound": int(seen.compound[0, c]),
@@ -232,7 +238,7 @@ class Game:
                     "stops": int(seen.stops[0, c]),
                     "in_pit": bool(seen.in_pit[0, c]) and running,
                     "out": not running,
-                    "dirty_air": on_track and gap_s is not None and gap_s < 2,
+                    "dirty_air": racing and on_track and gap_s is not None and gap_s < 2,
                 }
             )
             if running:

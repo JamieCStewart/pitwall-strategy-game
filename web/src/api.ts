@@ -1,0 +1,141 @@
+// What the server sends (see src/f1game/api). The browser shows it and never works out a result.
+
+export type Status = "green" | "safety_car" | "vsc";
+
+export interface Track {
+  id: string;
+  name: string;
+  laps: number;
+  points: [number, number][];
+  pit_entry: number;
+  pit_exit: number;
+  steps_per_second: number;
+}
+export interface Team {
+  id: string;
+  name: string;
+  colour: string;
+  drivers: string[];
+}
+export interface SetupInfo {
+  tracks: Track[];
+  teams: Team[];
+  compounds: string[];
+  cars: { name: string; team: string }[];
+}
+export interface TowerCar {
+  car: number;
+  position: number;
+  gap_s: number;
+  laps_down: number;
+  interval_s: number | null;
+  compound: number;
+  tyre_age: number;
+  stops: number;
+  in_pit: boolean;
+  out: boolean;
+  dirty_air: boolean;
+}
+export interface Rejoin {
+  position: number;
+  ahead: number | null;
+  gap_ahead_s: number | null;
+  behind: number | null;
+  gap_behind_s: number | null;
+  loss_s: number;
+}
+export type Rule = "met" | "planned" | "note" | "warn" | "urgent" | "last" | "broken";
+export interface MyCar {
+  car: number;
+  mode: number;
+  order: number;
+  used: number[];
+  pit: {
+    state: "open" | "missed" | "in_pit" | "over";
+    lap: number;
+    laps_to_entry: number;
+    seconds_to_entry: number;
+    chances: number;
+  };
+  rejoin: Rejoin | null;
+  queue_s: number;
+  wear_s: number;
+  wear_error_s: number;
+  compound_rule: Rule;
+  lap_times: number[];
+}
+export interface RaceEvent {
+  step: number;
+  lap: number;
+  kind: string;
+  text: string;
+  car: number | null;
+}
+export interface View {
+  step: number;
+  clock_s: number;
+  lap: number;
+  status: Status;
+  over: boolean;
+  cars: TowerCar[];
+  mine: MyCar[];
+  events: RaceEvent[];
+}
+export interface RaceStart {
+  id: string;
+  track: string;
+  team: string;
+  progress: number[];
+  view: View;
+}
+export interface Order {
+  car: number;
+  pit?: number | "cancel";
+  mode?: number;
+}
+export interface Advanced {
+  from_step: number;
+  frames: number[][];
+  stopped: "safety_car" | "vsc" | "compound" | "finished" | null;
+  view: View;
+}
+export interface ResultRow {
+  car: number;
+  position: number | null;
+  grid: number;
+  laps: number;
+  gap_s: number | null;
+  retired: boolean;
+  disqualified: boolean;
+  stops: number;
+  stints: { compound: number; from_lap: number; to_lap: number }[];
+}
+export interface Results {
+  rows: ResultRow[];
+  events: RaceEvent[];
+}
+
+async function call<T>(path: string, body?: unknown): Promise<T> {
+  const answer = await fetch(`/api${path}`, {
+    method: body === undefined ? "GET" : "POST",
+    headers: { "Content-Type": "application/json" },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (!answer.ok) {
+    const problem = (await answer.json().catch(() => null)) as { detail?: unknown } | null;
+    throw new Error(
+      typeof problem?.detail === "string" ? problem.detail : `The server answered ${answer.status}.`,
+    );
+  }
+  return (await answer.json()) as T;
+}
+
+export const getSetup = () => call<SetupInfo>("/setup");
+export const getRace = (id: string) => call<RaceStart>(`/races/${id}`);
+export const getResults = (id: string) => call<Results>(`/races/${id}/results`);
+export const createRace = (race: { track: string; team: string; tyres: number[] }) =>
+  call<RaceStart>("/races", race);
+export const advance = (
+  id: string,
+  request: { expected_step: number; steps: number; orders: Order[]; pause_on_caution: boolean },
+) => call<Advanced>(`/races/${id}/advance`, request);

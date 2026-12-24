@@ -224,3 +224,7 @@ __marimo__/
 
 # Project data (SPEC section 3)
 /data/
+
+# Web app
+web/node_modules/
+web/dist/
