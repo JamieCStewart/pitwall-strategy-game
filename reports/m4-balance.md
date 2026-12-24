@@ -8,21 +8,21 @@ Pace modes: push -0.5 s a lap, 3x wear; conserve +0.6 s a lap, 0.7x wear.
 
 | Track | Strategy | Places lost | Seconds lost | |
 |---|---|---|---|---|
-| Hungaroring | Always push, AI's stops | +7.37 ± 0.17 | usually lapped | loses |
-| Hungaroring | Always push, stops to suit | +7.36 ± 0.17 | +63.3 ± 4.5 | loses |
-| Hungaroring | Always conserve, AI's stops | +2.47 ± 0.09 | +14.1 ± 0.5 | loses |
-| Hungaroring | Always conserve, stops to suit | +2.24 ± 0.10 | +13.1 ± 0.5 | loses |
-| Hungaroring | Random stops, tyres and modes | +7.14 ± 0.17 | +37.8 ± 2.2 | loses |
-| Monza | Always push, AI's stops | +7.82 ± 0.17 | usually lapped | loses |
-| Monza | Always push, stops to suit | +7.65 ± 0.17 | +44.5 ± 1.1 | loses |
+| Hungaroring | Always push, AI's stops | +7.35 ± 0.17 | usually lapped | loses |
+| Hungaroring | Always push, stops to suit | +7.35 ± 0.17 | usually lapped | loses |
+| Hungaroring | Always conserve, AI's stops | +2.33 ± 0.09 | +12.4 ± 0.5 | loses |
+| Hungaroring | Always conserve, stops to suit | +2.19 ± 0.10 | +11.9 ± 0.5 | loses |
+| Hungaroring | Random stops, tyres and modes | +7.27 ± 0.17 | +45.7 ± 2.9 | loses |
+| Monza | Always push, AI's stops | +7.75 ± 0.17 | usually lapped | loses |
+| Monza | Always push, stops to suit | +7.71 ± 0.17 | +52.8 ± 1.4 | loses |
 | Monza | Always conserve, AI's stops | +2.39 ± 0.09 | +10.2 ± 0.4 | loses |
-| Monza | Always conserve, stops to suit | +2.12 ± 0.10 | +9.1 ± 0.4 | loses |
-| Monza | Random stops, tyres and modes | +7.27 ± 0.16 | +34.4 ± 1.1 | loses |
-| Barcelona | Always push, AI's stops | +7.31 ± 0.17 | usually lapped | loses |
-| Barcelona | Always push, stops to suit | +7.30 ± 0.17 | +57.5 ± 2.9 | loses |
-| Barcelona | Always conserve, AI's stops | +3.60 ± 0.11 | +18.2 ± 0.5 | loses |
-| Barcelona | Always conserve, stops to suit | +2.83 ± 0.10 | +14.9 ± 0.5 | loses |
-| Barcelona | Random stops, tyres and modes | +7.03 ± 0.17 | +40.7 ± 2.1 | loses |
+| Monza | Always conserve, stops to suit | +1.68 ± 0.11 | +7.6 ± 0.4 | loses |
+| Monza | Random stops, tyres and modes | +7.40 ± 0.17 | +37.1 ± 1.3 | loses |
+| Barcelona | Always push, AI's stops | +7.34 ± 0.17 | usually lapped | loses |
+| Barcelona | Always push, stops to suit | +7.34 ± 0.17 | usually lapped | loses |
+| Barcelona | Always conserve, AI's stops | +3.55 ± 0.10 | +18.1 ± 0.5 | loses |
+| Barcelona | Always conserve, stops to suit | +2.58 ± 0.10 | +13.1 ± 0.5 | loses |
+| Barcelona | Random stops, tyres and modes | +7.14 ± 0.17 | +41.9 ± 2.3 | loses |
 
 ## How much modes are worth
 
@@ -30,9 +30,9 @@ The best mix conserves early in a stint and pushes at its end, as worked out for
 
 | Track | Strategy | Places lost | Seconds lost | On paper |
 |---|---|---|---|---|
-| Hungaroring | Best mix of modes on paper | -0.38 ± 0.05 | -1.8 ± 0.2 | -3.5 s |
-| Monza | Best mix of modes on paper | -0.37 ± 0.05 | -1.7 ± 0.2 | -1.7 s |
-| Barcelona | Best mix of modes on paper | -0.20 ± 0.05 | -1.4 ± 0.2 | -1.1 s |
+| Hungaroring | Best mix of modes on paper | -0.24 ± 0.06 | -1.8 ± 0.3 | -2.0 s |
+| Monza | Best mix of modes on paper | -0.05 ± 0.06 | +0.0 ± 0.2 | -1.5 s |
+| Barcelona | Best mix of modes on paper | -0.19 ± 0.05 | -1.2 ± 0.2 | -3.7 s |
 
 ## Is there an obvious best plan?
 
@@ -40,27 +40,27 @@ Each quick plan, followed whatever happens (stops still come forward under a cau
 
 | Track | Plan | Places against AI plans | Seconds | Best in |
 |---|---|---|---|---|
-| Hungaroring | M-S-M | -0.55 ± 0.10 | -2.9 ± 0.5 | 20% |
-| Hungaroring | M-S-S | -0.18 ± 0.11 | -1.6 ± 0.5 | 12% |
-| Hungaroring | M-M-H | -0.01 ± 0.12 | -1.2 ± 0.5 | 11% |
-| Hungaroring | M-S-H | +0.06 ± 0.11 | -0.6 ± 0.5 | 8% |
-| Hungaroring | S-S-H | -0.05 ± 0.11 | -0.2 ± 0.5 | 14% |
-| Hungaroring | M-H-H | +0.14 ± 0.11 | +0.0 ± 0.5 | 9% |
-| Hungaroring | M-S-S-S | +1.52 ± 0.16 | +6.4 ± 0.8 | 9% |
-| Hungaroring | M-H | +0.49 ± 0.16 | +6.3 ± 0.8 | 18% |
-| Monza | M-H | -1.11 ± 0.14 | -4.8 ± 0.5 | 35% |
-| Monza | S-H | -0.95 ± 0.14 | -4.0 ± 0.5 | 29% |
-| Monza | M-S | +0.18 ± 0.16 | +0.7 ± 0.6 | 14% |
-| Monza | S-H-H | +1.66 ± 0.17 | +5.9 ± 0.7 | 8% |
-| Monza | M-H-H | +1.56 ± 0.17 | +5.6 ± 0.7 | 8% |
-| Monza | S-S-H | +1.82 ± 0.17 | +6.4 ± 0.7 | 6% |
-| Barcelona | M-H | -0.62 ± 0.15 | -3.5 ± 0.6 | 35% |
-| Barcelona | S-H-H | -0.28 ± 0.12 | -1.5 ± 0.6 | 16% |
-| Barcelona | M-H-H | -0.14 ± 0.11 | -1.4 ± 0.5 | 12% |
-| Barcelona | S-S-H | -0.04 ± 0.11 | -0.4 ± 0.6 | 11% |
-| Barcelona | M-S-H | +0.07 ± 0.10 | +0.1 ± 0.5 | 11% |
-| Barcelona | M-M-H | +0.04 ± 0.11 | -0.7 ± 0.5 | 9% |
-| Barcelona | S-S-S-H | +1.91 ± 0.15 | +9.7 ± 0.8 | 5% |
+| Hungaroring | S-M-M | -0.66 ± 0.12 | -3.0 ± 0.6 | 17% |
+| Hungaroring | S-M-S | -0.30 ± 0.13 | -1.7 ± 0.7 | 14% |
+| Hungaroring | M-H-M | -0.48 ± 0.13 | -1.7 ± 0.6 | 18% |
+| Hungaroring | S-M-H | -0.35 ± 0.12 | -1.6 ± 0.6 | 10% |
+| Hungaroring | S-S-H | -0.48 ± 0.12 | -0.8 ± 0.6 | 16% |
+| Hungaroring | M-H-H | +0.03 ± 0.12 | -0.4 ± 0.6 | 12% |
+| Hungaroring | S-S-M-S | +1.41 ± 0.17 | +6.4 ± 0.9 | 13% |
+| Monza | S-H | -1.38 ± 0.17 | -4.8 ± 0.6 | 36% |
+| Monza | M-H | -1.39 ± 0.17 | -4.6 ± 0.7 | 38% |
+| Monza | S-H-H | +1.27 ± 0.16 | +5.0 ± 0.7 | 6% |
+| Monza | M-H-H | +1.21 ± 0.16 | +4.9 ± 0.7 | 8% |
+| Monza | S-S-H | +1.60 ± 0.16 | +6.7 ± 0.7 | 5% |
+| Monza | S-M-H | +1.58 ± 0.16 | +6.5 ± 0.7 | 5% |
+| Barcelona | S-H-H | -0.32 ± 0.10 | -1.7 ± 0.5 | 15% |
+| Barcelona | M-H-H | -0.25 ± 0.10 | -1.3 ± 0.5 | 15% |
+| Barcelona | S-S-H | -0.06 ± 0.11 | -0.1 ± 0.5 | 13% |
+| Barcelona | S-M-H | -0.21 ± 0.10 | -0.9 ± 0.5 | 13% |
+| Barcelona | M-H-M | -0.08 ± 0.10 | -0.3 ± 0.5 | 11% |
+| Barcelona | S-M-S | +0.23 ± 0.10 | +1.1 ± 0.5 | 8% |
+| Barcelona | M-H | +0.43 ± 0.14 | +3.2 ± 0.7 | 19% |
+| Barcelona | S-S-S-H | +1.62 ± 0.14 | +8.9 ± 0.8 | 6% |
 
 ## Medium or hard?
 
@@ -68,15 +68,15 @@ The same stops after a first stint on softs, with hards in place of mediums. Neg
 
 | Track | Stops | Cliff | Places | Seconds | Hards finish higher |
 |---|---|---|---|---|---|
-| Hungaroring | 1 | as fitted | -1.29 ± 0.10 | -9.0 ± 0.4 | 75% |
-| Hungaroring | 2 | as fitted | +0.47 ± 0.05 | +3.4 ± 0.2 | 36% |
-| Hungaroring | 1 | same cliff | +0.87 ± 0.07 | +7.2 ± 0.3 | 31% |
-| Hungaroring | 2 | same cliff | +0.53 ± 0.05 | +3.5 ± 0.2 | 34% |
-| Monza | 1 | as fitted | -1.50 ± 0.11 | -7.3 ± 0.4 | 79% |
-| Monza | 2 | as fitted | -0.52 ± 0.06 | -2.3 ± 0.2 | 62% |
-| Monza | 1 | same cliff | -0.28 ± 0.05 | -1.2 ± 0.1 | 57% |
-| Monza | 2 | same cliff | -0.38 ± 0.05 | -1.7 ± 0.2 | 60% |
-| Barcelona | 1 | as fitted | -2.60 ± 0.11 | -16.4 ± 0.3 | 88% |
-| Barcelona | 2 | as fitted | -0.44 ± 0.05 | -2.4 ± 0.2 | 63% |
-| Barcelona | 1 | same cliff | -0.55 ± 0.05 | -3.5 ± 0.1 | 66% |
-| Barcelona | 2 | same cliff | -0.39 ± 0.05 | -2.0 ± 0.2 | 61% |
+| Hungaroring | 1 | as fitted | -1.98 ± 0.12 | -19.0 ± 0.5 | 78% |
+| Hungaroring | 2 | as fitted | +0.35 ± 0.05 | +2.3 ± 0.3 | 38% |
+| Hungaroring | 1 | same cliff | +0.51 ± 0.05 | +6.5 ± 0.3 | 37% |
+| Hungaroring | 2 | same cliff | +0.50 ± 0.05 | +3.3 ± 0.3 | 35% |
+| Monza | 1 | as fitted | -4.24 ± 0.17 | -20.5 ± 0.4 | 91% |
+| Monza | 2 | as fitted | -0.70 ± 0.07 | -3.2 ± 0.3 | 64% |
+| Monza | 1 | same cliff | -0.25 ± 0.04 | -1.4 ± 0.1 | 56% |
+| Monza | 2 | same cliff | -0.34 ± 0.04 | -1.8 ± 0.2 | 59% |
+| Barcelona | 1 | as fitted | -1.62 ± 0.09 | -11.1 ± 0.2 | 80% |
+| Barcelona | 2 | as fitted | -0.46 ± 0.06 | -2.6 ± 0.3 | 62% |
+| Barcelona | 1 | same cliff | -0.46 ± 0.05 | -3.0 ± 0.1 | 64% |
+| Barcelona | 2 | same cliff | -0.37 ± 0.05 | -2.3 ± 0.2 | 60% |

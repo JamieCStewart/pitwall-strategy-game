@@ -10,28 +10,28 @@ Real dirty air and caution values come from the 16 suitable races downloaded. Wi
 
 | Check | What | Model | Real | | Simulated | | Limit |
 |---|---|---|---|---|---|---|---|
-| Wear | Hungaroring soft | 0.081 |  | no data | 0.083 ± 0.001 (n=15,811) | agrees | 0.02 |
-| Offset | Hungaroring soft | -0.16 |  | no data | -0.20 ± 0.02 (n=15,811) | agrees | 0.3 |
-| Wear | Hungaroring medium | 0.065 | 0.065 ± 0.012 (n=420) | agrees | 0.063 ± 0.001 (n=17,443) | agrees | 0.02 |
-| Wear | Hungaroring hard | 0.078 | 0.078 ± 0.011 (n=895) | agrees | 0.077 ± 0.001 (n=10,965) | agrees | 0.02 |
-| Offset | Hungaroring hard | -0.07 | -0.07 ± 0.21 (n=895) | agrees | -0.12 ± 0.02 (n=10,965) | agrees | 0.3 |
-| Pit loss | Hungaroring | 21.43 | 21.43 ± 0.54 (n=76) | agrees | 21.25 ± 0.04 (n=2,374) | agrees | 1.5 |
-| Wear | Monza soft | 0.082 |  | no data | 0.089 ± 0.002 (n=8,498) | agrees | 0.02 |
-| Offset | Monza soft | -0.17 |  | no data | -0.13 ± 0.04 (n=8,498) | agrees | 0.3 |
-| Wear | Monza medium | 0.063 | 0.063 ± 0.018 (n=251) | agrees | 0.073 ± 0.002 (n=7,345) | agrees | 0.02 |
-| Wear | Monza hard | 0.065 | 0.065 ± 0.020 (n=586) | agrees | 0.064 ± 0.001 (n=17,567) | agrees | 0.02 |
-| Offset | Monza hard | -0.08 | -0.08 ± 0.28 (n=586) | agrees | -0.01 ± 0.03 (n=17,567) | agrees | 0.3 |
-| Pit loss | Monza | 25.62 | 25.62 ± 0.38 (n=54) | agrees | 25.60 ± 0.05 (n=1,490) | agrees | 1.5 |
-| Wear | Barcelona soft | 0.078 | 0.078 ± 0.019 (n=348) | agrees | 0.079 ± 0.001 (n=8,101) | agrees | 0.02 |
-| Offset | Barcelona soft | -0.18 | -0.18 ± 0.23 (n=348) | agrees | -0.14 ± 0.03 (n=8,101) | agrees | 0.3 |
-| Wear | Barcelona medium | 0.061 | 0.061 ± 0.013 (n=451) | agrees | 0.064 ± 0.001 (n=10,220) | agrees | 0.02 |
-| Wear | Barcelona hard | 0.055 | 0.055 ± 0.013 (n=481) | agrees | 0.056 ± 0.001 (n=23,734) | agrees | 0.02 |
-| Offset | Barcelona hard | 0.03 | 0.03 ± 0.16 (n=481) | agrees | 0.03 ± 0.02 (n=23,734) | agrees | 0.3 |
-| Pit loss | Barcelona | 23.38 | 23.38 ± 0.46 (n=84) | agrees | 23.22 ± 0.04 (n=2,225) | agrees | 1.5 |
-| Dirty air | within 1 s | 0.43 | 0.38 ± 0.07 (n=19,016) | agrees | 0.46 ± 0.01 (n=276,944) | agrees | 0.15 |
-| Dirty air | 1-2 s behind | 0.20 | 0.22 ± 0.04 (n=19,016) | agrees | 0.24 ± 0.01 (n=276,944) | agrees | 0.15 |
-| Caution | safety car | 0.58 | 0.57 ± 0.11 (n=15) | agrees | 0.54 ± 0.03 (n=608) | agrees | 0.1 |
-| Caution | VSC | 0.64 | 0.70 ± 0.19 (n=18) | agrees | 0.67 ± 0.03 (n=322) | agrees | 0.1 |
+| Wear | Hungaroring soft | 0.081 |  | no data | 0.097 ± 0.002 (n=14,605) | agrees | 0.02 |
+| Offset | Hungaroring soft | -0.16 |  | no data | -0.21 ± 0.03 (n=14,605) | agrees | 0.3 |
+| Wear | Hungaroring medium | 0.065 | 0.065 ± 0.012 (n=420) | agrees | 0.074 ± 0.001 (n=18,809) | agrees | 0.02 |
+| Wear | Hungaroring hard | 0.078 | 0.078 ± 0.011 (n=895) | agrees | 0.076 ± 0.001 (n=10,692) | agrees | 0.02 |
+| Offset | Hungaroring hard | -0.07 | -0.07 ± 0.21 (n=895) | agrees | 0.04 ± 0.02 (n=10,692) | agrees | 0.3 |
+| Pit loss | Hungaroring | 21.43 | 21.43 ± 0.54 (n=76) | agrees | 21.38 ± 0.04 (n=2,407) | agrees | 1.5 |
+| Wear | Monza soft | 0.082 |  | no data | 0.086 ± 0.002 (n=6,680) | agrees | 0.02 |
+| Offset | Monza soft | -0.17 |  | no data | -0.04 ± 0.05 (n=6,680) | agrees | 0.3 |
+| Wear | Monza medium | 0.063 | 0.063 ± 0.018 (n=251) | agrees | 0.080 ± 0.003 (n=4,861) | agrees | 0.02 |
+| Wear | Monza hard | 0.065 | 0.065 ± 0.020 (n=586) | agrees | 0.066 ± 0.001 (n=21,591) | agrees | 0.02 |
+| Offset | Monza hard | -0.08 | -0.08 ± 0.28 (n=586) | agrees | 0.01 ± 0.04 (n=21,591) | agrees | 0.3 |
+| Pit loss | Monza | 25.62 | 25.62 ± 0.38 (n=54) | agrees | 25.55 ± 0.04 (n=1,681) | agrees | 1.5 |
+| Wear | Barcelona soft | 0.078 | 0.078 ± 0.019 (n=348) | agrees | 0.089 ± 0.002 (n=10,874) | agrees | 0.02 |
+| Offset | Barcelona soft | -0.18 | -0.18 ± 0.23 (n=348) | agrees | -0.20 ± 0.02 (n=10,874) | agrees | 0.3 |
+| Wear | Barcelona medium | 0.061 | 0.061 ± 0.013 (n=451) | agrees | 0.067 ± 0.001 (n=10,366) | agrees | 0.02 |
+| Wear | Barcelona hard | 0.055 | 0.055 ± 0.013 (n=481) | agrees | 0.060 ± 0.001 (n=20,801) | agrees | 0.02 |
+| Offset | Barcelona hard | 0.03 | 0.03 ± 0.16 (n=481) | agrees | 0.01 ± 0.02 (n=20,801) | agrees | 0.3 |
+| Pit loss | Barcelona | 23.38 | 23.38 ± 0.46 (n=84) | agrees | 23.22 ± 0.03 (n=2,391) | agrees | 1.5 |
+| Dirty air | within 1 s | 0.43 | 0.38 ± 0.07 (n=19,016) | agrees | 0.48 ± 0.01 (n=276,881) | agrees | 0.15 |
+| Dirty air | 1-2 s behind | 0.20 | 0.22 ± 0.04 (n=19,016) | agrees | 0.25 ± 0.01 (n=276,881) | agrees | 0.15 |
+| Caution | safety car | 0.58 | 0.57 ± 0.11 (n=15) | agrees | 0.54 ± 0.02 (n=582) | agrees | 0.1 |
+| Caution | VSC | 0.64 | 0.70 ± 0.19 (n=18) | agrees | 0.61 ± 0.02 (n=297) | agrees | 0.1 |
 
 ### Overtaking
 
@@ -39,37 +39,37 @@ Chance of a pass per lap, for cars within 1.5 s at the start of it. Predicted: t
 
 | Group | Real chances | Seen | Predicted | | Simulated |
 |---|---|---|---|---|---|
-| Hungaroring | 534 | 8.6% | 8.9% | agrees | 12.3% |
-| Monza | 627 | 8.5% | 8.6% | agrees | 11.6% |
-| Barcelona | 592 | 16.2% | 15.8% | agrees | 18.1% |
-| Under 0.6 s behind | 473 | 34.9% | 31.2% | agrees | 28.7% |
-| 0.6-1.0 s behind | 665 | 3.8% | 5.4% | unclear | 5.2% |
+| Hungaroring | 534 | 8.6% | 8.9% | agrees | 12.5% |
+| Monza | 627 | 8.5% | 8.6% | agrees | 13.0% |
+| Barcelona | 592 | 16.2% | 15.8% | agrees | 17.0% |
+| Under 0.6 s behind | 473 | 34.9% | 31.2% | agrees | 29.1% |
+| 0.6-1.0 s behind | 665 | 3.8% | 5.4% | unclear | 5.0% |
 | 1.0-1.5 s behind | 615 | 0.8% | 1.9% | unclear | 1.1% |
 | Slower than the car ahead | 690 | 1.7% | 1.5% | agrees | 1.4% |
-| Up to 0.5 s a lap quicker | 595 | 5.0% | 6.4% | unclear | 9.7% |
-| Over 0.5 s a lap quicker | 468 | 32.7% | 31.4% | agrees | 40.3% |
+| Up to 0.5 s a lap quicker | 595 | 5.0% | 6.4% | unclear | 10.1% |
+| Over 0.5 s a lap quicker | 468 | 32.7% | 31.4% | agrees | 39.1% |
 
 ## Section 7 targets
 
 | Race | Lap time error | Bias | Without bias | Winning time | Real | Error |
 |---|---|---|---|---|---|---|
-| Hungaroring 2024 | 0.54% pass | -0.10% | 0.55% | 5869 s | 5882 s | -0.22% pass |
-| Monza 2024 | 0.54% pass | +0.02% | 0.54% | 4486 s | 4481 s | +0.12% pass |
-| Barcelona 2024 | 0.56% pass | -0.00% | 0.56% | 5304 s | 5300 s | +0.07% pass |
+| Hungaroring 2024 | 0.57% pass | -0.06% | 0.57% | 5869 s | 5882 s | -0.23% pass |
+| Monza 2024 | 0.57% pass | +0.06% | 0.57% | 4488 s | 4481 s | +0.16% pass |
+| Barcelona 2024 | 0.57% pass | +0.01% | 0.57% | 5307 s | 5300 s | +0.13% pass |
 
 | Race | Stops: simulated | Real | Share by stops | Rank correlation | In range |
 |---|---|---|---|---|---|
-| Hungaroring 2024 | 2 | 2 | 1: 2%, 2: 90%, 3: 8% | 0.83 | 19 of 19 |
-| Monza 2024 | 1 | 1 | 1: 75%, 2: 25% | 0.79 | 17 of 19 |
-| Barcelona 2024 | 2 | 2 | 1: 18%, 2: 78%, 3: 3% | 0.80 | 18 of 20 |
+| Hungaroring 2024 | 2 | 2 | 2: 92%, 3: 8% | 0.83 | 19 of 19 |
+| Monza 2024 | 1 | 1 | 1: 59%, 2: 41% | 0.78 | 17 of 19 |
+| Barcelona 2024 | 2 | 2 | 1: 6%, 2: 91%, 3: 3% | 0.80 | 18 of 20 |
 
 | Target | Result | |
 |---|---|---|
 | Stop count matches at two thirds of races | 3 of 3 | pass |
 | Rank correlation at least 0.6 | 0.81 | pass |
 | 80-97% of finishes in the 5th-95th percentile range | 93% | pass |
-| Safety cars per race within 25% of 0.58 | 0.60 (+2%) | pass |
+| Safety cars per race within 25% of 0.58 | 0.60 (+3%) | pass |
 | VSCs per race within 25% of 0.45 | 0.43 (-6%) | pass |
 | Retirements, % of starters within 25% of 11.12 | 12.23 (+10%) | pass |
 
-Finishes outside the range: Monza: HUL (P17, simulated P6-P15), STR (P19, simulated P8-P18); Catalunya: TSU (P19, simulated P9-P19), SAR (P20, simulated P10-P19).
+Finishes outside the range: Monza: HUL (P17, simulated P6-P16), STR (P19, simulated P8-P18); Catalunya: TSU (P19, simulated P9-P18), SAR (P20, simulated P10-P19).

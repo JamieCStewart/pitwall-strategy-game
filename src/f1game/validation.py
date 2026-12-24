@@ -366,9 +366,9 @@ SIMULATED_RACES_MEASURED = 80
 CAVEATS = [
     "Three test races are a sanity check, not proof, and **no longer a fully independent one**. The"
     " first run, in `m3-validation.md`, prompted two changes: wear now varies between races, and"
-    " rivals try every close number of stops. The size of the wear variation comes from 2023-2024"
-    " races alone, nothing was tuned to the 2025 results, and the model was committed before this"
-    " was run.",
+    " rivals try every close number of stops. The assumed tyre cliff was then moved earlier, on"
+    " 2023-2024 evidence but with the 2025 results known. Nothing was fitted to the 2025 races, and"
+    " the model was committed before this was run.",
     "",
 ]
 
