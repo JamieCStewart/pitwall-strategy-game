@@ -16,6 +16,7 @@ RETIRE, RETIRE_AT, PASS, PASS_AT = 8, 9, 10, 11
 STOP_TIME, SLOW_STOP, SLOW_STOP_TIME = 12, 13, 14
 CAUTION, CAUTION_AT, CAUTION_LENGTH = 15, 17, 19  # each uses two, for safety car and VSC
 SETTLE = 21
+RACE_WEAR_A, RACE_WEAR_B = 22, 23
 
 
 def _mix(x: NDArray[np.uint64]) -> NDArray[np.uint64]:

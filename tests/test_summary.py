@@ -5,7 +5,7 @@ import httpx
 from f1game.ingest.checks import Check, run_checks
 from f1game.ingest.clean import Tables
 from f1game.ingest.client import DownloadError, OpenF1Client, RawStore
-from f1game.ingest.config import ReportConfig, load_config, load_report_config
+from f1game.ingest.config import ReportConfig, load_config, load_report_config, load_small_config
 from f1game.ingest.download import fetch_all
 from f1game.ingest.races import RawRace
 from f1game.ingest.summary import RaceSummary, combined_report, summarise, track_verdict
@@ -109,3 +109,15 @@ def test_one_failed_race_is_reported_and_does_not_stop_the_rest() -> None:
     found = list(fetch_all(client, (2024,), log=lambda _: None))
     assert [f.error for f in found] == ["boom", None]
     assert found[1].race is not None
+
+
+def test_the_small_download_takes_only_what_it_lists() -> None:
+    small = load_small_config()
+
+    def wants(track: str, year: int) -> bool:
+        return small.wants({"circuit_short_name": track, "year": year})
+
+    assert wants("Monza", 2023) and wants("Monza", 2025) and wants("Austin", 2024)
+    assert not wants("Austin", 2025) and not wants("Baku", 2024)
+    client = OpenF1Client(RawStore(FIXTURES), load_config()[0], httpx.MockTransport(refuse))
+    assert list(fetch_all(client, (2024,), wanted=lambda session: False)) == []

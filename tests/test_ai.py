@@ -17,6 +17,7 @@ from f1game.strategy_checks import simulated_data
 TRACKS = ["Hungaroring", "Monza", "Catalunya"]
 HIDDEN = {
     "caution_at",
+    "race_wear",
     "race_day_pct",
     "lap_1_s",
     "lap_noise_pct",
@@ -55,6 +56,18 @@ def test_rivals_do_not_all_do_the_same_thing(track: str) -> None:
         for team in np.unique(params.cars.team):
             a, b = np.flatnonzero(params.cars.team == team)
             assert kinds[a] != kinds[b]
+
+
+@pytest.mark.parametrize("track", TRACKS)
+def test_every_close_number_of_stops_is_tried(track: str) -> None:
+    """SPEC 6.4: six similar plans must not crowd out a different number of stops."""
+    params = race_params(track, 2025)
+    every = candidate_plans(params, most=1000)
+    close = {len(p.stop_laps) for p in every}
+    assert {len(p.stop_laps) for p in candidate_plans(params)} == close
+    rivals = choose_rivals(np.arange(1000), params)
+    used = set(np.unique((rivals.stop_laps < NEVER).sum(axis=2)).tolist())
+    assert used == close
 
 
 def test_rivals_bring_stops_forward_under_a_safety_car() -> None:

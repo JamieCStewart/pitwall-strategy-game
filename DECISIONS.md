@@ -87,3 +87,18 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   2023-2025 races.
 - **Stop counts of the 2025 test races were seen earlier**, while planning (1, 1 and 3), as were their
   approximate pit losses. Nothing was tuned towards them.
+
+## M4
+
+- **The prototype downloads 19 races, not 70** (user decision: use as little data as possible). They are
+  listed under `[small]` in `config/ingest.toml`: eight tracks in 2023 and 2024, plus the 2025 test races.
+  A full refit refuses to run on fewer races than the current parameters used. Caution and retirement
+  rates are still checked against all 62 dry races, as recorded in M3.
+- **Tyre wear varies between races by one factor shared by all cars and compounds.** Its spread comes from
+  2023-2024 pairs at the same track, less measurement noise. It averages 1, so fitted wear still holds.
+- **The wear factor does not move the cliff.** The cliff is assumed, so there is no evidence for it moving.
+- **Rivals keep the best plan for each number of stops within 15 s**, on top of the six quickest.
+- **Pace modes stay a minor decision** (user decision): push is for a few critical laps. Tyre choice and
+  timing should dominate, and no strategy should be an obvious best.
+- **The track map shows approximate corner and straight speeds** (user decision). This is for display: the
+  engine still works in time, so gaps and order are unaffected.

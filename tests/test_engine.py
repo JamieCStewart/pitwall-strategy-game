@@ -29,7 +29,8 @@ from f1game.engine.params import (
     RaceParams,
     Table,
 )
-from f1game.engine.state import CANCEL, IN_BOX, ON_TRACK, TO_BOX
+from f1game.engine.state import CANCEL, IN_BOX, ON_TRACK, TO_BOX, draw_race_wear
+from f1game.engine.step import tyre_loss
 from f1game.models.race_params import race_params
 
 MONZA = race_params("Monza", 2024)
@@ -53,6 +54,7 @@ def quiet(gaps_pct: list[float], teams: list[int] | None = None, laps: int = 10)
         pit=replace(MONZA.pit, slow_chance=0.0, stop_s=stop),
         cautions=replace(MONZA.cautions, lap_1_chance=NEVER, chance_per_lap=NEVER),
         variation=replace(MONZA.variation, race_day_sd_pct=0.0, slow_chance=0.0),
+        tyres=replace(MONZA.tyres, race_spread=0.0),
         start=replace(MONZA.start, gained=(still,) * n),
         retire_lap_1=0.0,
         retire_per_lap=0.0,
@@ -290,6 +292,23 @@ def test_pace_modes_trade_time_for_wear() -> None:
     assert laps[CONSERVE] - laps[1] == pytest.approx(0.5, abs=0.05)
     assert wear[PUSH] / wear[1] == pytest.approx(1.6, abs=0.02)
     assert wear[CONSERVE] / wear[1] == pytest.approx(0.6, abs=0.02)
+
+
+def test_wear_differs_between_races_but_not_between_cars() -> None:
+    params = replace(MONZA, tyres=replace(MONZA.tyres, race_spread=0.3))
+    seeds = np.arange(4000)
+    factor = draw_race_wear(seeds, params)
+    assert factor.min() > 0
+    assert factor.mean() == pytest.approx(1, abs=0.02)
+    assert factor.std() == pytest.approx(0.3, abs=0.02)
+    assert np.array_equal(factor[7:8], draw_race_wear(seeds[7:8], params))
+
+    # Worn tyres lose time in proportion; new ones, and the assumed cliff, are left alone.
+    age, tyre = np.array([[0.5, 20.5], [0.5, 20.5]]), np.full((2, 2), HARD)
+    loss = tyre_loss(tyre, age, np.array([1.0, 1.5]), params)
+    assert loss[0, 0] == loss[1, 0]
+    worn = loss[:, 1] - loss[:, 0]
+    assert worn[1] == pytest.approx(1.5 * worn[0])
 
 
 def test_a_much_quicker_car_gets_past() -> None:

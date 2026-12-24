@@ -26,3 +26,12 @@ min_usable_laps = 800          # per track, over the training years
 min_clean_air_laps = 300       # per track, over the training years
 min_compound_laps = 150        # a compound counts as covered with this many usable laps
 min_compounds = 2              # covered compounds needed to fit wear and compare tyres
+
+[small]
+# Enough to measure how tyre wear varies between races, and to validate. Training tracks are ours plus
+# the five others with most clean-air laps in M1 that were dry in both seasons and used mediums and
+# hards in each.
+training_tracks = ["Hungaroring", "Monza", "Catalunya", "Spielberg", "Austin", "Yas Marina Circuit", "Mexico City", "Singapore"]
+training_years = [2023, 2024]
+test_tracks = ["Hungaroring", "Monza", "Catalunya"]
+test_years = [2025]

@@ -3,6 +3,7 @@
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).parents[3]
 RAW_DIR = ROOT / "data" / "raw"
@@ -36,6 +37,26 @@ class ReportConfig:
     min_clean_air_laps: int
     min_compound_laps: int
     min_compounds: int
+
+
+@dataclass(frozen=True)
+class SmallConfig:
+    """The few races a prototype needs, to save downloading them all."""
+
+    training_tracks: list[str]
+    training_years: list[int]
+    test_tracks: list[str]
+    test_years: list[int]
+
+    def wants(self, session: dict[str, Any]) -> bool:
+        track, year = session["circuit_short_name"], session["year"]
+        return (track in self.training_tracks and year in self.training_years) or (
+            track in self.test_tracks and year in self.test_years
+        )
+
+
+def load_small_config(path: Path = ROOT / "config" / "ingest.toml") -> SmallConfig:
+    return SmallConfig(**tomllib.loads(path.read_text())["small"])
 
 
 def load_report_config(path: Path = ROOT / "config" / "ingest.toml") -> ReportConfig:

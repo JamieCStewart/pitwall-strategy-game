@@ -101,6 +101,7 @@ def race_params(
             tyres("wear_s_per_lap"),
             tyres("cliff_age"),
             tyres("cliff_s_per_lap"),
+            fitted["race_wear_spread"]["value"],
         ),
         cars=CarParams(
             name=tuple(d for d, _ in entries),
