@@ -80,9 +80,8 @@ def key_moments(story: Story) -> list[Moment]:
     lead, told = _lead(story, table)
     found = [lead, *_cautions(story, table)]
     for car in story.mine:
-        found += (
-            _start(story, table, car) + _stops(story, table, car) + _passes(story, table, car, told)
-        )
+        found += _start(story, table, car) + _stops(story, table, car)
+        found += _passes(story, table, car, told)
         if car in story.retired:
             lap = len(story.crossed[car]) + 1
             found.append(Moment(lap, "retired", f"{story.names[car]} retires", car, 20))
@@ -189,12 +188,12 @@ def _stops(story: Story, table: Floats, car: int) -> list[Moment]:
 
 
 def _passes(story: Story, table: Floats, car: int, told: set[int]) -> list[Moment]:
-    """Places won or lost for good on track, gathered by stint, but for the pass already `told`."""
+    """Places won or lost for good on track, gathered by stint, unless already `told`."""
     groups: dict[tuple[int, bool], list[tuple[int, int]]] = {}
     own = [s for s in story.stops if s.car == car]
     end = len(story.crossed[car])
     for rival in range(len(story.names)):
-        if rival == car or rival in story.retired or {car, rival} == told:
+        if rival == car or rival in story.retired:
             continue
         laps = min(end, len(story.crossed[rival]))
         ahead = table[rival, 1 : laps + 1] < table[car, 1 : laps + 1]
@@ -209,6 +208,8 @@ def _passes(story: Story, table: Floats, car: int, told: set[int]) -> list[Momen
         groups.setdefault((stint, bool(ahead[-1])), []).append((lap, rival))
     out = []
     for (stint, lost), passes in groups.items():
+        if len(passes) == 1 and {car, passes[0][1]} == told:
+            continue
         passes.sort()
         lap = passes[0][0]
         age = passes[-1][0] - (own[stint - 1].lap if stint else 0)

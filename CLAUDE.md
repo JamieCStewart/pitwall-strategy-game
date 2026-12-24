@@ -11,6 +11,7 @@ truth for scope, data, models, targets and milestones.
 | `make check` | Run every check: format, lint, types, tests, browser code (needs Node.js) |
 | `uv run python -m f1game.play` | Build the screen if needed, start the server and open the game |
 | `cd web && npm run check` | Type-check and test the browser code alone |
+| `make race-test` | Play a full race in a real browser (Playwright), about 2 minutes |
 | `make fix` | Apply formatting and lint fixes |
 | `uv run python -m f1game.ingest` | Download (once), clean and report on every race |
 | `uv run python -m f1game.ingest 2024 9617` | Download, clean and report on one race |

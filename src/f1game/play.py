@@ -8,10 +8,11 @@ import shutil
 import subprocess
 import threading
 import webbrowser
+from pathlib import Path
 
 import uvicorn
 
-from f1game.api.app import create_app
+from f1game.api.app import DATABASE, create_app
 from f1game.models.config import ROOT
 
 WEB = ROOT / "web"
@@ -42,6 +43,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Play the game in your browser.")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--no-browser", action="store_true", help="do not open a browser")
+    parser.add_argument("--saves", type=Path, default=DATABASE, help="where races are saved")
     args = parser.parse_args()
     if out_of_date():
         build()
@@ -49,7 +51,7 @@ def main() -> None:
     print(f"Playing at {address}. Press Ctrl+C here to stop.")
     if not args.no_browser:
         threading.Timer(1.0, webbrowser.open, [address]).start()
-    uvicorn.run(create_app(), host="127.0.0.1", port=args.port, log_level="warning")
+    uvicorn.run(create_app(args.saves), host="127.0.0.1", port=args.port, log_level="warning")
 
 
 if __name__ == "__main__":
