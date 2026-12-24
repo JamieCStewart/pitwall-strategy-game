@@ -174,7 +174,7 @@ def fit_tyres(
                 wear_s_per_lap=_tyre_estimate(
                     "wear", c, track, fits, seasons, typical, rows, config
                 ),
-                cliff_age=_cliff_age(laps, c, track, config),
+                cliff_age=cliff_age(laps, c, track, config),
                 cliff_s_per_lap=assumed(
                     config.tyres.cliff_s_per_lap, "extra seconds per lap beyond the cliff age"
                 ),
@@ -226,7 +226,7 @@ def _tyre_estimate(
     return Estimate(value * scale, error * scale, n, "pooled", note)
 
 
-def _cliff_age(laps: pl.DataFrame, compound: str, track: str, config: ModelConfig) -> Estimate:
+def cliff_age(laps: pl.DataFrame, compound: str, track: str, config: ModelConfig) -> Estimate:
     stints = (
         laps.filter(pl.col("compound") == compound)
         .group_by("circuit", "session_key", "driver_number", "stint")

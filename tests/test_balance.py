@@ -19,7 +19,7 @@ from f1game.balance import (
     mode_costs,
     random_plan,
 )
-from f1game.engine.params import CONSERVE, MEDIUM, NORMAL, PUSH
+from f1game.engine.params import CONSERVE, HARD, MEDIUM, NORMAL, PUSH
 from f1game.models.race_params import race_params
 
 TRACKS = ["Hungaroring", "Monza", "Catalunya"]
@@ -36,7 +36,8 @@ def test_no_mode_is_best_all_race_and_the_best_mix_is_a_small_gain(track: str) -
 
 @pytest.mark.parametrize("track", TRACKS)
 def test_pushing_pays_for_a_few_laps_before_a_stop(track: str) -> None:
-    chosen = best_modes(race_params(track, 2025), MEDIUM, 20)[1]
+    # On hards, since close to the cliff even a short push costs more than it gains.
+    chosen = best_modes(race_params(track, 2025), HARD, 20)[1]
     pushed = chosen.count(PUSH)
     assert 2 <= pushed <= 6
     assert chosen[-pushed:] == [PUSH] * pushed

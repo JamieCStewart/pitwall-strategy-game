@@ -120,3 +120,6 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   softer first. Order costs nothing on an empty track, and the old tie-break put nearly everyone on hards last.
 - **Balance is measured on paired races** (`f1game.balance`): one car changes strategy and every seed stays the
   same. Always-push and always-conserve are also tested with stops chosen to suit them.
+- **The assumed cliff starts where 80% of 2023-2024 stints had ended, not 95%** (user decision, on 2023-2024
+  evidence). At 95%, one stop was the best plan at Barcelona, which no classified car used in those two years.
+  The cost: rivals no longer try one stop at Hungaroring, though it was the most common choice there in 2025.

@@ -9,7 +9,7 @@ from itertools import permutations, product
 import numpy as np
 
 from f1game.engine import rng
-from f1game.engine.params import GREEN, Bools, Floats, Ints, RaceParams
+from f1game.engine.params import COMPOUNDS, GREEN, Bools, Floats, Ints, RaceParams
 from f1game.engine.state import NO_CHANGE, Decisions, Visible
 
 MAX_STOPS = 3
@@ -17,9 +17,14 @@ MIN_STINT = 8
 NEVER = 10_000
 # Purposes for the shared random lookup, clear of the engine's own.
 PLAN, JITTER, NERVE, ORDER = 101, 102, 103, 104
-# How often cars started and finished on each compound: 285 finishers in 16 dry races of 2023-2024.
-STARTED_ON = np.array([0.15, 0.70, 0.15])
-FINISHED_ON = np.array([0.08, 0.32, 0.60])
+# How often classified cars used each order of tyres: 285 cars in 16 dry races of 2023-2024.
+SEEN_ORDERS = {
+    "MH": 76, "HM": 23, "SH": 2, "MS": 2,
+    "MHH": 55, "HHM": 5, "HMH": 3, "MMH": 11, "MHM": 44, "HMM": 8,
+    "SHH": 5, "HSH": 1, "SMH": 16, "MHS": 6, "SHM": 6, "HMS": 1,
+    "SSH": 3, "SMS": 8, "MSS": 1, "SSMS": 1, "SMHS": 1, "SMHM": 2,
+    "MHHM": 2, "HMMM": 1, "MHHS": 1, "MHMS": 1,
+}  # fmt: skip
 
 
 @dataclass(frozen=True)
@@ -73,7 +78,9 @@ def stint_orders(plan: Plan, params: RaceParams) -> tuple[list[Plan], Floats]:
         _best_timing(c, costs, params.laps, params.pit.loss_s)
         for c in sorted(set(permutations(plan.compounds)))
     ]
-    share = np.array([STARTED_ON[p.compounds[0]] * FINISHED_ON[p.compounds[-1]] for p in orders])
+    # One is added to each count, so that an order nobody happened to use is rare, not impossible.
+    names = ["".join(COMPOUNDS[c][0] for c in p.compounds) for p in orders]
+    share = np.array([SEEN_ORDERS.get(name, 0) + 1.0 for name in names])
     return orders, share / share.sum()
 
 
