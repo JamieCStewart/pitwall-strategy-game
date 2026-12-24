@@ -1,24 +1,63 @@
-"""Command line: `uv run python -m f1game.models` fits everything from the clean data."""
+"""Command line.
 
+`uv run python -m f1game.models` fits everything from the clean data of every race.
+`uv run python -m f1game.models --race-wear` measures only how wear varies between races, which a
+small download is enough for, and keeps every other value from the previous parameter file.
+"""
+
+import argparse
 import json
+from typing import Any
 
 from f1game.models.charts import draw_all
-from f1game.models.config import ROOT, load_model_config
-from f1game.models.data import load_dry_races
-from f1game.models.fit import VERSION, fit_all, parameters
+from f1game.models.config import ROOT, ModelConfig, load_model_config
+from f1game.models.data import RaceData, is_training, load_dry_races
+from f1game.models.fit import VERSION, fit_all, parameters, to_json
+from f1game.models.race_params import load_parameters
+from f1game.models.race_wear import race_factors, spread
 from f1game.models.report import model_report
 
 
-def main() -> None:
-    config = load_model_config()
-    models = fit_all(load_dry_races(), config)
-    values = parameters(models, config)
+def save(values: dict[str, Any]) -> None:
     path = ROOT / "params" / f"v{VERSION}.json"
     path.write_text(json.dumps(values, indent=1) + "\n")
+    print(f"Parameters: {path}")
+
+
+def everything(data: RaceData, config: ModelConfig) -> None:
+    races, needed = (
+        data.where(is_training(config)).races.height,
+        load_parameters()["training_races"],
+    )
+    if races < needed:
+        raise SystemExit(
+            f"Only {races} training races are downloaded; the current values used {needed}."
+            " Run `uv run python -m f1game.ingest` first."
+        )
+    models = fit_all(data, config)
+    values = parameters(models, config)
+    save(values)
     draw_all(models, config, ROOT / "reports" / "m2")
     report = ROOT / "reports" / "m2-models.md"
     report.write_text(model_report(models, config))
-    print(f"{len(values['flags'])} values flagged. Parameters: {path}. Report: {report}")
+    print(f"{len(values['flags'])} values flagged. Report: {report}")
+
+
+def race_wear(data: RaceData, config: ModelConfig) -> None:
+    factors = race_factors(data.laps, config)
+    for f in factors:
+        print(f"{f.track:<20} {f.year}  {f.value:5.2f} ± {f.error:.2f} of the track's usual wear")
+    estimate = spread(factors)
+    print(f"Spread between races: {estimate.value:.2f} ± {estimate.uncertainty:.2f}")
+    save({**load_parameters(2), "version": VERSION, "race_wear_spread": to_json(estimate)})
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Fit the model parameters.")
+    parser.add_argument("--race-wear", action="store_true", help="measure only race-to-race wear")
+    args = parser.parse_args()
+    fit = race_wear if args.race_wear else everything
+    fit(load_dry_races(), load_model_config())
 
 
 if __name__ == "__main__":

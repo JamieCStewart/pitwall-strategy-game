@@ -47,6 +47,8 @@ class ModelConfig:
     overtake_max_gap_s: float
     slow_stop_s: float
     plausible: dict[str, list[float]]
+    all_races: dict[str, float]
+    """Rates measured on every dry race, for checks made with a small download."""
 
 
 def load_model_config(path: Path = ROOT / "config" / "models.toml") -> ModelConfig:
@@ -63,4 +65,5 @@ def load_model_config(path: Path = ROOT / "config" / "models.toml") -> ModelConf
         overtake_max_gap_s=raw["overtaking"]["max_gap_s"],
         slow_stop_s=raw["pit"]["slow_stop_s"],
         plausible=raw["plausible"],
+        all_races=raw["all_races"],
     )

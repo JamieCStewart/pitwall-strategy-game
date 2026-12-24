@@ -1,6 +1,7 @@
 """Command line.
 
 `uv run python -m f1game.ingest` downloads, cleans and reports on every race.
+`uv run python -m f1game.ingest --small` does only the races listed under `[small]` in the config.
 `uv run python -m f1game.ingest YEAR SESSION_KEY` does one race.
 """
 
@@ -15,8 +16,10 @@ from f1game.ingest.config import (
     RAW_DIR,
     REPORTS_DIR,
     CleanConfig,
+    SmallConfig,
     load_config,
     load_report_config,
+    load_small_config,
 )
 from f1game.ingest.download import fetch_all
 from f1game.ingest.races import get_race
@@ -34,10 +37,11 @@ def one_race(client: OpenF1Client, config: CleanConfig, year: int, session_key: 
     print(f"{client.requests_made} requests made. Report: {report}")
 
 
-def all_races(client: OpenF1Client, config: CleanConfig) -> int:
+def all_races(client: OpenF1Client, config: CleanConfig, small: SmallConfig | None = None) -> int:
+    """Every race, or the small set. Only a full run rewrites the combined report."""
     summaries: list[RaceSummary] = []
     failures: list[tuple[str, str]] = []
-    for fetched in fetch_all(client):
+    for fetched in fetch_all(client, wanted=small.wants if small else lambda session: True):
         label = f"{fetched.session['year']} {fetched.session['circuit_short_name']}"
         if fetched.race is None:
             failures.append((label, fetched.error or "unknown error"))
@@ -51,12 +55,12 @@ def all_races(client: OpenF1Client, config: CleanConfig) -> int:
             continue
         write_tables(tables, fetched.session["session_key"], CLEAN_DIR)
         summaries.append(summarise(fetched.race, tables, checks))
-    report = REPORTS_DIR / "data-quality.md"
-    report.write_text(combined_report(summaries, failures, load_report_config()))
-    print(
-        f"{client.requests_made} requests made. {len(summaries)} races cleaned, "
-        f"{len(failures)} failed. Report: {report}"
-    )
+    done = f"{len(summaries)} races cleaned, {len(failures)} failed."
+    if small is None:
+        report = REPORTS_DIR / "data-quality.md"
+        report.write_text(combined_report(summaries, failures, load_report_config()))
+        done += f" Report: {report}"
+    print(f"{client.requests_made} requests made. {done}")
     return 1 if failures else 0
 
 
@@ -64,16 +68,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Download, clean and check race data.")
     parser.add_argument("year", type=int, nargs="?")
     parser.add_argument("session_key", type=int, nargs="?")
+    parser.add_argument("--small", action="store_true", help="only the races a prototype needs")
     args = parser.parse_args()
     if (args.year is None) != (args.session_key is None):
         parser.error("give both YEAR and SESSION_KEY, or neither")
+    if args.small and args.year is not None:
+        parser.error("--small does not go with a single race")
 
     download_config, clean_config = load_config()
     client = OpenF1Client(RawStore(RAW_DIR), download_config)
     REPORTS_DIR.mkdir(exist_ok=True)
     (REPORTS_DIR / "clean-table-columns.md").write_text(markdown())
     if args.year is None:
-        sys.exit(all_races(client, clean_config))
+        sys.exit(all_races(client, clean_config, load_small_config() if args.small else None))
     one_race(client, clean_config, args.year, args.session_key)
 
 

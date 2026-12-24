@@ -42,3 +42,10 @@ caution_pit_ratio = [0.2, 0.9]
 traffic_s = [0.0, 1.5]
 overtake_slope = [0.0, 5.0]
 driver_gap_pct = [0.0, 4.0]
+
+[all_races]                     # measured in M3 on all 62 dry races of 2023-2025, so that a small
+                                # download can still be checked against them
+races = 62
+safety_cars_per_race = 0.5806
+vscs_per_race = 0.4516
+retirements_pct = 11.12

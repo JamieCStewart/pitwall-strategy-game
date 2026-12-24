@@ -35,8 +35,9 @@ from f1game.models.laptime import (
     residuals,
     track_base,
 )
+from f1game.models.race_wear import race_factors, spread
 
-VERSION = 2
+VERSION = 3
 
 
 @dataclass(frozen=True)
@@ -44,6 +45,7 @@ class Models:
     training: RaceData
     base_s: dict[str, Estimate]
     tyres: dict[str, dict[str, TyreModel]]
+    race_wear_spread: Estimate
     track_fits: dict[str, LapFit]
     fuel_sensitivity: dict[float, dict[str, dict[str, TyreModel]]]
     traffic: dict[str, Estimate]
@@ -74,6 +76,7 @@ def fit_all(data: RaceData, config: ModelConfig) -> Models:
             t: track_base(track_fits[t], t, training.laps, pace, config) for t in config.tracks
         },
         tyres=tyres,
+        race_wear_spread=spread(race_factors(training.laps, config)),
         track_fits=track_fits,
         fuel_sensitivity={
             rate: fit_tyres(training.laps, config, rate)[1]
@@ -204,6 +207,7 @@ def parameters(models: Models, config: ModelConfig) -> dict[str, Any]:
             }
             for year, season in models.pace.items()
         },
+        "race_wear_spread": to_json(models.race_wear_spread),
         "traffic_s": to_json(models.traffic),
         "variation": {
             **to_json(models.variation),

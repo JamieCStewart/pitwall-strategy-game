@@ -130,7 +130,7 @@ lap time = track base
 | Track base | Per track, from clean-air laps |
 | Car and driver pace | Percentage gap to the fastest car, per season, using dry races at all tracks. Shrink small samples towards the team average |
 | Fuel | **Assumed**, not fitted: it cannot be reliably separated from tyre wear. Start at 0.03 s per kg and 110 kg at the start, burned evenly |
-| Tyre | Per track and compound: initial offset plus wear that increases with age. Pool across tracks where data is thin |
+| Tyre | Per track and compound: initial offset plus wear that increases with age. Pool across tracks where data is thin. Each race draws one hidden factor that scales wear for every car, with its spread taken from how 2023 and 2024 races at the same track differ |
 | Pace mode | **Designed**, see 5.3 |
 | Traffic | Time lost when close behind another car |
 | Variation | Per driver, with occasional slow laps. Do not assume it is normally distributed |
@@ -160,7 +160,9 @@ There is no public data for this, so the numbers are design choices held in conf
 | Normal | Baseline | 1.0x | Baseline |
 | Conserve | 0.5 s slower | 0.6x | Slightly fewer errors |
 
-Tune these in milestone 4 so that no single mode is best all race.
+Tune these in milestone 4 so that no single mode is best all race. Modes are a minor decision: push is for
+a few critical laps, such as defending against an undercut. Which tyre to fit, and when, should matter most,
+and no strategy should be an obvious best.
 
 ## 6. Simulation engine
 
@@ -202,6 +204,7 @@ Events are found by comparing the race before and after a step.
 
 - For version 1, each picks from a small set of varied, sensible strategies for that track. Cars must not
   all do the same thing, and team-mates start on different plans.
+- Every number of stops whose best plan is within 15 s of the quickest is tried by some cars.
 - Each may bring a stop forward under a safety car or VSC.
 - AI sees only what the player could see. It must never read future random events.
 - Later: react to undercuts, traffic and unusually worn tyres.
@@ -234,6 +237,9 @@ measured the same way in 2025 races and in simulated ones, and compared with the
 One race can be too noisy to tell. A difference beyond the limit but within two standard errors is
 reported as unclear, not as a pass.
 
+The 2025 results prompted two changes in milestone 4 (wear varying between races, and rivals trying every
+close number of stops), so later runs are no longer fully independent and must say so.
+
 Use 1,000 simulated races per track. With only three test races this is a sanity check, not proof, and the report must say so.
 
 **These targets are starting estimates. Claude must not loosen a target, drop a race or change the data split to get a pass.** If a target looks wrong, stop, explain why, and ask.
@@ -253,6 +259,8 @@ Use 1,000 simulated races per track. With only three test races this is a sanity
 - **Timing tower:** position, driver, gap, interval, compound, tyre age, stops made
 - **Two car panels:** tyre condition, recent lap times, pace mode, pit order with compound choice and cancel
 - **Pit prediction:** where each car would rejoin if it pitted now
+- **Track map:** a simplified outline, drawn without location data, on which cars visibly slow for corners
+  and speed up on straights. Approximate speeds are fine; gaps and order stay exact
 - **Track status and event log**
 - **Gap chart** over the race
 - Works from 1280 px wide; usable by keyboard; tyre compounds identified by letter as well as colour

@@ -16,6 +16,7 @@ from f1game.models.data import RaceData, is_test, prepare
 from f1game.models.estimate import Estimate, least_squares, pool
 from f1game.models.events import fit_overtaking, logistic
 from f1game.models.fit import Models, fit_all, parameters, plausibility_flags
+from f1game.models.race_wear import race_factors, spread
 
 OFFSET = {"SOFT": -0.6, "MEDIUM": 0.0, "HARD": 0.5}
 WEAR = {"SOFT": 0.12, "MEDIUM": 0.08, "HARD": 0.04}
@@ -256,6 +257,25 @@ def test_the_test_races_change_nothing(models: Models) -> None:
         ),
     )
     assert parameters(fit_all(wrecked, CONFIG), CONFIG) == parameters(models, CONFIG)
+
+
+def test_wear_spread_between_races_is_recovered(models: Models) -> None:
+    """Identical races show almost no spread; races that differ show how much."""
+    assert models.race_wear_spread.value < 0.06
+    data = generated()
+    factor = {
+        (t, y): 1 + (0.3 if i % 2 else -0.3) * (1 if y == 2023 else -1)
+        for i, t in enumerate(BASE)
+        for y in (2023, 2024)
+    }
+    extra = [
+        (factor.get((t, y), 1) - 1) * WEAR[c] * a
+        for t, y, c, a in data.laps.select("circuit", "year", "compound", "tyre_age").iter_rows()
+    ]
+    laps = data.laps.with_columns(lap_time_s=pl.col("lap_time_s") + pl.Series(extra))
+    found = spread(race_factors(laps, CONFIG))
+    # Factors of 0.7 and 1.3 are 0.6 apart, as races with a deviation of 0.6 / sqrt(2) would be.
+    assert near(found, 0.6 / 2**0.5, 0.06)
 
 
 def test_thin_compounds_are_pooled() -> None:

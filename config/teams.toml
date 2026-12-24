@@ -1,0 +1,26 @@
+# How teams are shown. Change a name or colour here to use fictional ones; the keys match params/.
+# The colours are approximate and unofficial.
+
+[Alpine]
+colour = "#2f9be8"
+["Aston Martin"]
+colour = "#2f9a7c"
+[Ferrari]
+colour = "#e5383b"
+["Haas F1 Team"]
+name = "Haas"
+colour = "#b8bcc2"
+["Kick Sauber"]
+name = "Sauber"
+colour = "#4fd04a"
+[McLaren]
+colour = "#ff8a1f"
+[Mercedes]
+colour = "#35d6c0"
+["Racing Bulls"]
+colour = "#7d9bff"
+["Red Bull Racing"]
+name = "Red Bull"
+colour = "#4667d8"
+[Williams]
+colour = "#3f7fe0"

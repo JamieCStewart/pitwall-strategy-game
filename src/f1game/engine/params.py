@@ -34,6 +34,8 @@ class TyreParams:
     wear_s_per_lap: Floats
     cliff_age: Floats
     cliff_s_per_lap: Floats
+    race_spread: float
+    """How much wear differs between races, as a share of the usual wear."""
 
 
 @dataclass(frozen=True)

@@ -69,6 +69,8 @@ class RaceState:
     # Hidden: the future or the car's true pace. Never shown to players or AI.
     caution_at: Floats
     """When each kind of caution begins in the current nominal lap, indexed [race, kind]."""
+    race_wear: Floats
+    """Today's tyre wear as a multiple of the usual, the same for every car. Indexed [race]."""
     race_day_pct: Floats
     lap_1_s: Floats
     lap_noise_pct: Floats
@@ -183,6 +185,13 @@ def draw_lap(seed: Ints, lap: Ints, car: Ints, params: RaceParams) -> tuple[Floa
     )
 
 
+def draw_race_wear(seeds: Ints, params: RaceParams) -> Floats:
+    """Never negative, and 1 on average, so that fitted wear still holds over many races."""
+    sd = np.sqrt(np.log1p(params.tyres.race_spread**2))
+    luck = rng.normal(seeds, (rng.RACE_WEAR_A, rng.RACE_WEAR_B), 0, 0)
+    return np.asarray(np.exp(sd * luck - sd**2 / 2))
+
+
 def start_race(seeds: Ints, grid: Ints, compounds: Ints, params: RaceParams) -> RaceState:
     """Cars on the grid. `grid` (from 1) and `compounds` are indexed [race, car]."""
     races, cars = grid.shape
@@ -245,6 +254,7 @@ def start_race(seeds: Ints, grid: Ints, compounds: Ints, params: RaceParams) -> 
         retired=np.zeros((races, cars), dtype=bool),
         finished_at=np.full((races, cars), np.inf),
         caution_at=np.full((races, 2), np.inf),
+        race_wear=draw_race_wear(np.asarray(seeds), params),
         race_day_pct=race_day,
         lap_1_s=ends / (1 - progress),
         lap_noise_pct=noise,

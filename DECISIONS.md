@@ -87,3 +87,30 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   2023-2025 races.
 - **Stop counts of the 2025 test races were seen earlier**, while planning (1, 1 and 3), as were their
   approximate pit losses. Nothing was tuned towards them.
+
+## M4
+
+- **The prototype downloads 19 races, not 70** (user decision: use as little data as possible). They are
+  listed under `[small]` in `config/ingest.toml`: eight tracks in 2023 and 2024, plus the 2025 test races.
+  A full refit refuses to run on fewer races than the current parameters used. Caution and retirement
+  rates are still checked against all 62 dry races, as recorded in M3.
+- **Tyre wear varies between races by one factor shared by all cars and compounds.** Its spread comes from
+  2023-2024 pairs at the same track, less measurement noise. It averages 1, so fitted wear still holds.
+- **The wear factor does not move the cliff.** The cliff is assumed, so there is no evidence for it moving.
+- **Rivals keep the best plan for each number of stops within 15 s**, on top of the six quickest.
+- **Pace modes stay a minor decision** (user decision): push is for a few critical laps. Tyre choice and
+  timing should dominate, and no strategy should be an obvious best.
+- **The track map shows approximate corner and straight speeds** (user decision). This is for display: the
+  engine still works in time, so gaps and order are unaffected.
+- **The browser asks for about a tenth of a second of race at a time** and draws between the server's steps.
+  An order therefore takes effect within about 0.2 s on screen. The car panels use the server's latest step,
+  not the one on screen, so they never offer a pit entry that has already been missed.
+- **The race stops on the exact step a caution appears**, so nothing later has been decided when the player
+  reacts. Orders given while paused run one step (0.5 s of race time) so that they show as accepted.
+- **A saved race replays only on the same parameters, race rules, engine and rivals.** Otherwise it is refused
+  rather than turning into a different race.
+- **The two-compound countdown allows for being lapped**, as a lapped car stops racing when the winner
+  finishes. The race pauses once with five chances left and once at the last.
+- **Track outlines are typed in as straights and corner radii** (`config/maps.toml`) from general knowledge.
+  Speeds follow from rough grip, braking and acceleration figures.
+- **ESLint and Prettier are not used.** TypeScript's strict checks and the tests cover the browser code.

@@ -39,7 +39,8 @@ def stint_costs(params: RaceParams) -> np.ndarray[tuple[int, int], np.dtype[np.f
 
 
 def candidate_plans(params: RaceParams, within_s: float = 15.0, most: int = 6) -> list[Plan]:
-    """The best timing for each choice of tyres, then the quickest few that differ."""
+    """The best timing for each choice of tyres, then the quickest few that differ, and at least one
+    for every number of stops that comes close."""
     costs, laps = stint_costs(params), params.laps
     # best[c][n]: cheapest way to cover n laps ending a given sequence, built stint by stint.
     plans: dict[tuple[int, ...], Plan] = {}
@@ -53,7 +54,12 @@ def candidate_plans(params: RaceParams, within_s: float = 15.0, most: int = 6) -
             if kind not in plans or plan.cost_s < plans[kind].cost_s - 1e-9:
                 plans[kind] = plan
     ranked = sorted(plans.values(), key=lambda p: p.cost_s)
-    return [p for p in ranked if p.cost_s <= ranked[0].cost_s + within_s][:most]
+    close = [p for p in ranked if p.cost_s <= ranked[0].cost_s + within_s]
+    kept, spare = close[:most], close[most:]
+    for p in spare:
+        if len(p.stop_laps) not in {len(k.stop_laps) for k in kept}:
+            kept.append(p)
+    return kept
 
 
 def _best_timing(

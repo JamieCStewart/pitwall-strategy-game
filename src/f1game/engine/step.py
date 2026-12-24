@@ -105,15 +105,19 @@ def _update_status(state: RaceState, params: RaceParams) -> RaceState:
 # --- Pace ------------------------------------------------------------------------------------
 
 
-def tyre_loss(compound: Ints, wear: Floats, params: RaceParams) -> Floats:
+def tyre_loss(compound: Ints, wear: Floats, race_wear: Floats, params: RaceParams) -> Floats:
     """Seconds per lap against a new medium. The fits use wear at the start of a lap, which is
-    half a lap less than the average over it."""
+    half a lap less than the average over it.
+
+    The day's wear factor scales the fitted slope alone. The cliff is assumed, so there is no
+    evidence that it moves.
+    """
     tyres = params.tyres
     worn = wear - 0.5
     beyond = np.maximum(worn - tyres.cliff_age[compound], 0)
     return np.asarray(
         tyres.offset_s[compound]
-        + tyres.wear_s_per_lap[compound] * worn
+        + tyres.wear_s_per_lap[compound] * race_wear[:, None] * worn
         + tyres.cliff_s_per_lap[compound] * beyond
     )
 
@@ -123,7 +127,7 @@ def lap_times(state: RaceState, params: RaceParams) -> tuple[Floats, Floats]:
     as it really is now."""
     level = params.base_lap_s * (1 + (params.cars.pace_pct + state.race_day_pct) / 100)
     fuel = params.fuel_s * np.clip(1 - (state.progress - 0.5) / params.laps, 0, None)
-    clean = level + fuel + tyre_loss(state.compound, state.tyre_wear, params)
+    clean = level + fuel + tyre_loss(state.compound, state.tyre_wear, state.race_wear, params)
     clean = clean + params.modes.lap_time_s[state.mode]
 
     slow = state.slow_roll < params.variation.slow_chance * params.modes.slow_chance[state.mode]

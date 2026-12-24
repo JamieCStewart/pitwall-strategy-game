@@ -8,11 +8,15 @@ truth for scope, data, models, targets and milestones.
 | Command | Purpose |
 |---|---|
 | `uv sync` | Install Python and dependencies |
-| `make check` | Run every check: format, lint, types, tests |
+| `make check` | Run every check: format, lint, types, tests, browser code (needs Node.js) |
+| `uv run python -m f1game.play` | Build the screen if needed, start the server and open the game |
+| `cd web && npm run check` | Type-check and test the browser code alone |
 | `make fix` | Apply formatting and lint fixes |
 | `uv run python -m f1game.ingest` | Download (once), clean and report on every race |
 | `uv run python -m f1game.ingest 2024 9617` | Download, clean and report on one race |
-| `uv run python -m f1game.models` | Fit all parameters, and write charts and the model report |
+| `uv run python -m f1game.ingest --small` | Only the 19 races a prototype needs, in about 8 minutes |
+| `uv run python -m f1game.models --race-wear` | Measure only race-to-race wear; keeps all other parameters |
+| `uv run python -m f1game.models` | Fit all parameters (needs every race), and write charts and the model report |
 | `uv run python -m f1game.race Monza --car NOR --pit SC:HARD` | Run one race and print it lap by lap |
 | `uv run python -m f1game.validation` | Compare simulated with 2024 races, for tuning |
 | `uv run python -m f1game.validation --test` | Compare with the 2025 test races; never tune on this |
@@ -24,7 +28,7 @@ truth for scope, data, models, targets and milestones.
 - `config/`: thresholds and race rules; `params/`: fitted parameters, committed
 - `data/`: git-ignored; `raw/` holds untouched API responses, `clean/` holds Parquet
 - `reports/`: data quality, model fit and validation reports
-- `web/`: React app, added in M4
+- `web/`: React app. It paces and draws the race; the server decides everything
 
 `engine/` imports nothing from the rest of `f1game`, nor any I/O, web or database library.
 `tests/test_engine_boundary.py` enforces this.
