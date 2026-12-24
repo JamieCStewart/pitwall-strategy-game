@@ -55,6 +55,21 @@ class SmallConfig:
         )
 
 
+@dataclass(frozen=True)
+class HeldBack:
+    """Test races that stay undownloaded until the model is final."""
+
+    tracks: list[str]
+    years: list[int]
+
+    def holds(self, session: dict[str, Any]) -> bool:
+        return session["circuit_short_name"] in self.tracks and session["year"] in self.years
+
+
+def load_held_back(path: Path = ROOT / "config" / "ingest.toml") -> HeldBack:
+    return HeldBack(**tomllib.loads(path.read_text())["held_back"])
+
+
 def load_small_config(path: Path = ROOT / "config" / "ingest.toml") -> SmallConfig:
     return SmallConfig(**tomllib.loads(path.read_text())["small"])
 

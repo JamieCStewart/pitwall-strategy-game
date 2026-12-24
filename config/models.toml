@@ -2,6 +2,8 @@
 
 tracks = ["Hungaroring", "Monza", "Catalunya"]
 training_years = [2023, 2024]   # SPEC 7. Test races are 2025 at the tracks above.
+# 2025 at these tracks is never fitted either, playable or not. Matches [held_back] in ingest.toml.
+held_out = ["Spielberg", "Singapore", "Suzuka", "Austin", "Mexico City"]
 
 base_lap_year = 2024            # base lap times come from this season only (approved after M2)
 

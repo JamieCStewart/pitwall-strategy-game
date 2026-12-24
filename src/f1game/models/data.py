@@ -72,4 +72,4 @@ def is_training(config: ModelConfig) -> pl.Expr:
 
 
 def is_test(config: ModelConfig) -> pl.Expr:
-    return ~is_training(config) & pl.col("circuit").is_in(config.tracks)
+    return ~is_training(config) & pl.col("circuit").is_in([*config.tracks, *config.held_out])

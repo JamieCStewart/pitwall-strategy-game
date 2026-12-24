@@ -35,3 +35,9 @@ training_tracks = ["Hungaroring", "Monza", "Catalunya", "Spielberg", "Austin", "
 training_years = [2023, 2024]
 test_tracks = ["Hungaroring", "Monza", "Catalunya"]
 test_years = [2025]
+
+[held_back]
+# Fresh test races (SPEC 7). No ordinary run downloads them, so nothing can be fitted or tuned to them.
+# `--final-test` fetches them, once the model is committed. Mexico City is the reserve track.
+tracks = ["Spielberg", "Singapore", "Suzuka", "Austin", "Mexico City"]
+years = [2025]

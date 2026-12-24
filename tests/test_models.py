@@ -24,8 +24,8 @@ BASE = {
     "Hungaroring": 80.0,
     "Monza": 82.0,
     "Catalunya": 77.0,
-    "Spielberg": 68.0,
-    "Austin": 98.0,
+    "Jeddah": 68.0,
+    "Lusail": 98.0,
     "Baku": 105.0,
 }
 PIT_LOSS, LAPS, SPREAD = 22.0, 60, 0.2
