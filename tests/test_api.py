@@ -163,6 +163,63 @@ def test_rejoin_is_close_to_what_happens() -> None:
     assert np.mean(off) <= 2
 
 
+def test_the_rejoin_says_how_far_back_and_whether_it_is_in_traffic() -> None:
+    live = game()
+    while live.state.progress[0].max() < 12:
+        live.advance(1, [], False)
+    view = live.view()
+    for mine in view["mine"]:
+        back = mine["rejoin"]
+        assert back["loss_laps"] * view["lap_s"] == pytest.approx(back["loss_s"])
+        assert back["traffic"] == (back["ahead"] is not None and back["gap_ahead_s"] < 2)
+
+
+# --- Pace ------------------------------------------------------------------------------------
+
+
+def test_pace_is_measured_against_the_middle_of_the_field_on_the_same_laps() -> None:
+    # Every lap is slower than the one before, for everyone, which must not show as anyone's pace.
+    times = [[80.0 + lap + 0.1 * c for lap in range(6)] for c in range(5)]
+    normal = [[True] * 6 for _ in range(5)]
+    assert pitwall.recent_pace(times, normal) == pytest.approx([-0.2, -0.1, 0, 0.1, 0.2])
+
+
+def test_pace_waits_for_half_the_field_and_for_two_laps_on_new_tyres() -> None:
+    times = [[80.0 + 0.1 * c] * 6 for c in range(10)]
+    normal = [[True] * 6 for _ in range(10)]
+    times[0].append(70.0)  # only the leader has finished this lap
+    normal[0].append(True)
+    normal[9] = [False] * 5 + [True]
+    pace = pitwall.recent_pace(times, normal)
+    assert pace[0] is not None and pace[0] > -1
+    assert pace[9] is None
+    assert pitwall.recent_pace([[], []], [[], []]) == [None, None]
+
+
+def test_laps_with_a_stop_or_a_caution_do_not_count_as_pace() -> None:
+    live = game()
+    car = live.mine[0]
+    while live.state.progress[0, car] < 8.5:
+        live.advance(1, [], False)
+    assert next(c for c in live.view()["cars"] if c["car"] == car)["pace_s"] is not None
+    live.advance(1, [(car, HARD, NO_CHANGE)], False)
+    while live.state.progress[0, car] < 10.5:
+        live.advance(1, [], False)
+    assert next(c for c in live.view()["cars"] if c["car"] == car)["pace_s"] is None
+    while live.state.progress[0, car] < 13:
+        live.advance(1, [], False)
+    pace = next(c for c in live.view()["cars"] if c["car"] == car)["pace_s"]
+    assert pace is not None and abs(pace) < 5
+
+    slow = game(safety_car=1.0)
+    while slow.state.progress[0].max() < 6:
+        slow.advance(1, [], False)
+    assert len(slow.caution_times) == len(slow.cautions) > 0
+    assert all(a < b for a, b in slow.caution_times)
+    slow.caution_times = [[0.0, np.inf]]
+    assert all(c["pace_s"] is None for c in slow.view()["cars"])
+
+
 # --- The two-compound rule -------------------------------------------------------------------
 
 
@@ -272,6 +329,13 @@ def test_gaps_arrive_lap_by_lap_and_match_the_result() -> None:
     results = live.results()
     # Not always the first car home, which may be disqualified for using one compound.
     winner = results["gaps"][results["rows"][0]["car"]][-1]
+    for row in results["rows"]:
+        places = results["places"][row["car"]]
+        assert places[0] == row["grid"] and len(places) == row["laps"] + 1
+        assert row["best_lap_s"] == pytest.approx(min(live.lap_times[row["car"]]), abs=0.001)
+    for lap in range(1, 9):
+        here = [p[lap] for p in results["places"] if len(p) > lap]
+        assert sorted(here) == list(range(1, len(here) + 1))
     for row in results["rows"]:
         gaps = results["gaps"][row["car"]]
         assert len(gaps) == row["laps"] and min(gaps) >= 0

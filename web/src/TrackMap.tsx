@@ -1,5 +1,6 @@
 import { type CSSProperties, forwardRef, useImperativeHandle, useMemo, useRef } from "react";
 import type { SetupInfo, Status, Track, View } from "./api";
+import { CAR_COLOURS } from "./format";
 
 export interface MapHandle {
   draw(progress: number[]): void;
@@ -54,6 +55,7 @@ export const TrackMap = forwardRef<MapHandle, Props>(function TrackMap(
   ref,
 ) {
   const dots = useRef<(SVGGElement | null)[]>([]);
+  const ghosts = useRef<(SVGGElement | null)[]>([]);
   const safetyCar = useRef<SVGGElement | null>(null);
   const now = useRef(view);
   now.current = view;
@@ -86,18 +88,26 @@ export const TrackMap = forwardRef<MapHandle, Props>(function TrackMap(
         dots.current[c.car]?.setAttribute("transform", `translate(${x} ${y})`);
         if (!c.out && !c.in_pit) front = Math.max(front, p);
       }
+      // The higher car has its name above and the other below, so that they never overlap.
+      const heights = now.current.mine.map((m) => place(track, progress[m.car]!, m.pit.state === "in_pit")[1]);
+      now.current.mine.forEach((m, i) => {
+        const upper = heights[i]! < heights[1 - i]! || (heights[i] === heights[1 - i] && i === 0);
+        dots.current[m.car]?.querySelector("text")?.setAttribute("y", String((upper ? -11 : 20) * unit(track)));
+        if (!m.rejoin) return;
+        const [gx, gy] = place(track, progress[m.car]! - m.rejoin.loss_laps, false);
+        ghosts.current[i]?.setAttribute("transform", `translate(${gx} ${gy})`);
+      });
       const [x, y] = place(track, front + 0.012, false);
       safetyCar.current?.setAttribute("transform", `translate(${x} ${y})`);
     },
   }));
 
-  const mine = new Set(view.mine.map((m) => m.car));
+  const index = new Map(view.mine.map((m, i) => [m.car, i]));
+  const mine = new Set(index.keys());
   const leader = view.cars[0]?.car;
   const u = unit(track);
   // My cars are drawn last, so that nothing hides them.
   const order = setup.cars.map((_, car) => car).sort((a, b) => +mine.has(a) - +mine.has(b));
-  // One name above its car and the other below, so that they never overlap.
-  const lower = view.mine[1]?.car;
   const out = new Set(view.cars.filter((c) => c.out).map((c) => c.car));
 
   return (
@@ -127,15 +137,32 @@ export const TrackMap = forwardRef<MapHandle, Props>(function TrackMap(
             visibility={out.has(car) ? "hidden" : "visible"}
           >
             <title>{info.name}</title>
-            <circle r={(own ? 7 : 4.5) * u} fill={team?.colour} />
+            <circle r={(own ? 7 : 4.5) * u} fill={CAR_COLOURS[index.get(car) ?? -1] ?? team?.colour} />
             {(own || car === leader) && (
-              <text y={(own && car === lower ? 19 : -10) * u} textAnchor="middle">
+              <text y={-10 * u} textAnchor="middle">
                 {info.name}
               </text>
             )}
           </g>
         );
       })}
+      {view.mine.map((m, i) => (
+        <g
+          key={m.car}
+          ref={(g) => {
+            ghosts.current[i] = g;
+          }}
+          className="ghost"
+          stroke={CAR_COLOURS[i]}
+          visibility={m.rejoin ? "visible" : "hidden"}
+        >
+          <title>{`Where ${setup.cars[m.car]!.name} would be after a stop`}</title>
+          <circle r={9 * u} />
+          <text y={3.5 * u} textAnchor="middle">
+            {m.rejoin && `P${m.rejoin.position}`}
+          </text>
+        </g>
+      ))}
       <g ref={safetyCar} className="sc" visibility={status === "safety_car" ? "visible" : "hidden"}>
         <rect x={-9 * u} y={-6 * u} width={18 * u} height={12 * u} rx={3 * u} />
         <text y={3.5 * u} textAnchor="middle">

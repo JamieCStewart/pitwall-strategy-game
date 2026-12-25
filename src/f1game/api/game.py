@@ -11,7 +11,7 @@ import numpy as np
 from f1game.ai.simulate import pace_grid
 from f1game.ai.strategies import Rivals, choose_rivals
 from f1game.api import pitwall
-from f1game.api.moments import Caution, Moment, Stop, Story, key_moments, lap_table
+from f1game.api.moments import Caution, Moment, Stop, Story, key_moments, lap_table, place
 from f1game.engine import RaceState, advance, classify, positions, start_race, visible
 from f1game.engine.params import COMPOUNDS, GREEN, SAFETY_CAR, VSC, RaceParams
 from f1game.engine.state import NO_CHANGE, ON_TRACK, Decisions
@@ -100,6 +100,7 @@ class Game:
         self.crossed: list[list[float]] = [[] for _ in range(cars)]
         self.stops: list[Stop] = []
         self.cautions: list[Caution] = []
+        self.caution_times: list[list[float]] = []
         self.stints = [[Stint(int(starting[0, c]), 1)] for c in range(cars)]
         self.warned: set[tuple[int, str]] = set()
         self.last: Advanced | None = None
@@ -183,10 +184,13 @@ class Game:
             titles = {GREEN: "Track clear", SAFETY_CAR: "Safety car", VSC: "Virtual safety car"}
             note(STATUS[new], titles[new])
             lap = min(int(after.lap[0].max()), self.params.laps)
+            now = after.step * self.params.step_s
             if old != GREEN:
                 self.cautions[-1].to_lap = lap
+                self.caution_times[-1][1] = now
             if new != GREEN:
                 self.cautions.append(Caution(STATUS[new], lap))
+                self.caution_times.append([now, np.inf])
         finished = np.isfinite(after.finished_at[0]) & np.isinf(before.finished_at[0])
         for c in np.flatnonzero((after.lap[0] > before.lap[0]) | finished).tolist():
             self.lap_times[c].append(float(after.last_lap_s[0, c]))
@@ -241,6 +245,7 @@ class Game:
         pace = pitwall.lap_seconds(seen, params)
         leader = float(seen.progress[0, order[0]])
         racing = int(state.status[0]) == GREEN
+        paces = self._paces()
         cars, ahead = [], None
         for c in order.tolist():
             running = bool(seen.running[0, c]) or bool(np.isfinite(state.finished_at[0, c]))
@@ -266,7 +271,12 @@ class Game:
                     "stops": int(seen.stops[0, c]),
                     "in_pit": bool(seen.in_pit[0, c]) and running,
                     "out": not running,
-                    "dirty_air": racing and on_track and gap_s is not None and gap_s < 2,
+                    "dirty_air": racing
+                    and on_track
+                    and gap_s is not None
+                    and gap_s < pitwall.DIRTY_AIR_S,
+                    "pace_s": paces[c] if on_track else None,
+                    "last_lap_s": round(self.lap_times[c][-1], 3) if self.lap_times[c] else None,
                 }
             )
             if running:
@@ -274,6 +284,7 @@ class Game:
         return {
             "step": state.step,
             "clock_s": seen.clock_s,
+            "lap_s": pace,
             "lap": min(int(seen.lap[0].max()), params.laps),
             "status": STATUS[int(state.status[0])],
             "over": self.over,
@@ -282,6 +293,27 @@ class Game:
             "cautions": [vars(c) for c in self.cautions],
             "events": [vars(e) for e in self.events[-40:]],
         }
+
+    def _paces(self) -> list[float | None]:
+        """Recent pace from laps run at racing speed: green throughout, and no start or stop."""
+        normal = []
+        for c, crossed in enumerate(self.crossed):
+            stopped = max((s.lap for s in self.stops if s.car == c), default=0)
+            row = []
+            for lap, end in enumerate(crossed, 1):
+                start = crossed[lap - 2] if lap > 1 else 0.0
+                slowed = any(a < end and b > start for a, b in self.caution_times)
+                row.append(lap > max(1, stopped + 1) and not slowed)
+            normal.append(row)
+        return pitwall.recent_pace(self.lap_times, normal)
+
+    def _places(self) -> list[list[int]]:
+        """Each car's place on the grid and at the end of every lap it finished."""
+        table = lap_table(self.crossed)
+        return [
+            [int(self.grid[0, c]), *(place(table, c, lap) for lap in range(1, len(times) + 1))]
+            for c, times in enumerate(self.crossed)
+        ]
 
     def _my_car(self, seen: Any, car: int) -> dict[str, Any]:  # noqa: ANN401
         params = self.params
@@ -322,6 +354,7 @@ class Game:
                     "disqualified": bool(result.disqualified[0, c]),
                     "stops": int(state.stops[0, c]),
                     "stints": stints,
+                    "best_lap_s": round(min(self.lap_times[c]), 3) if self.lap_times[c] else None,
                 }
             )
         story = Story(
@@ -340,6 +373,7 @@ class Game:
             "events": [vars(e) for e in self.events],
             "moments": [_shown(m) for m in key_moments(story)],
             "gaps": self.gaps(),
+            "places": self._places(),
             "cautions": [vars(c) for c in self.cautions],
         }
 

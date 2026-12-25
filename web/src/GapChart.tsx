@@ -1,10 +1,8 @@
 import { memo, type KeyboardEvent, type PointerEvent, useEffect, useId, useRef, useState } from "react";
 import type { Caution, SetupInfo } from "./api";
 import { scale } from "./chart";
+import { CAR_COLOURS } from "./format";
 
-// Checked for colour-blind separation and contrast on the panel. Team colours would not do: both cars
-// have the same one.
-const COLOURS = ["#3987e5", "#d95926"];
 const LEFT = 34;
 const RIGHT = 44;
 const TOP = 8;
@@ -81,7 +79,7 @@ export const GapChart = memo(function GapChart({ setup, gaps, laps, cautions, mi
         <b>Seconds behind the leader</b>
         {mine.map((car, i) => (
           <span key={car}>
-            <i style={{ background: COLOURS[i] }} />
+            <i style={{ background: CAR_COLOURS[i] }} />
             {name(car)}
           </span>
         ))}
@@ -132,13 +130,13 @@ export const GapChart = memo(function GapChart({ setup, gaps, laps, cautions, mi
         <g clipPath={`url(#${clip})`}>
           {gaps.map((_, car) => !mine.includes(car) && <path key={car} className="other" d={line(car)} />)}
           {mine.map((car, i) => (
-            <path key={car} d={line(car)} stroke={COLOURS[i]} />
+            <path key={car} d={line(car)} stroke={CAR_COLOURS[i]} />
           ))}
         </g>
         {lap && <line className="cross" x1={x(lap)} x2={x(lap)} y1={TOP} y2={height - BOTTOM} />}
         {ends.map((e) => (
           <g key={e.car}>
-            <circle className="end" cx={x(e.l)} cy={e.at} r={4} fill={COLOURS[mine.indexOf(e.car)]} />
+            <circle className="end" cx={x(e.l)} cy={e.at} r={4} fill={CAR_COLOURS[mine.indexOf(e.car)]} />
             <text className="name" x={x(e.l) + 8} y={e.at + 4 + nudge(e.car)}>
               {name(e.car)}
             </text>
@@ -153,7 +151,7 @@ export const GapChart = memo(function GapChart({ setup, gaps, laps, cautions, mi
           <span>End of lap {lap}</span>
           {near.map((c) => (
             <div key={c.car}>
-              <i style={{ background: COLOURS[mine.indexOf(c.car)] ?? "#56626e" }} />
+              <i style={{ background: CAR_COLOURS[mine.indexOf(c.car)] ?? "#56626e" }} />
               <b>{c.place === 1 ? "Leader" : `+${c.gap.toFixed(1)}`}</b>{" "}
               <span>
                 P{c.place} {name(c.car)}

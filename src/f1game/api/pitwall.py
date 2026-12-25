@@ -12,6 +12,9 @@ from f1game.engine import Visible, next_stop_lap
 from f1game.engine.params import GREEN, RaceParams
 
 WARN_LAPS, URGENT_LAPS = 15, 5
+DIRTY_AIR_S = 2.0
+PACE_LAPS = 4
+"""Recent pace is the average of up to this many laps."""
 
 
 @dataclass(frozen=True)
@@ -36,6 +39,10 @@ class Rejoin:
     behind: int | None
     gap_behind_s: float | None
     loss_s: float
+    loss_laps: float
+    """The same loss as a share of a lap, which is how far back the car would drop."""
+    traffic: bool
+    """Whether it would come out close enough to the car ahead to lose time."""
 
 
 def lap_seconds(view: Visible, params: RaceParams) -> float:
@@ -85,7 +92,33 @@ def rejoin(view: Visible, car: int, params: RaceParams) -> Rejoin:
         behind=back,
         gap_behind_s=None if back is None else float(-gap[back]),
         loss_s=loss,
+        loss_laps=loss / pace,
+        traffic=front is not None and float(gap[front]) < DIRTY_AIR_S,
     )
+
+
+def recent_pace(lap_times: list[list[float]], normal: list[list[bool]]) -> list[float | None]:
+    """Each car's recent pace: seconds a lap against the middle of the field on the same laps.
+
+    Only laps that are `normal` count, and only those since the car's last stop, so that old tyres
+    say nothing about new ones. A lap counts once half the field has finished it: before that, the
+    middle of the field would be the middle of the leaders. None until there are two such laps.
+    """
+    longest = max((len(times) for times in lap_times), default=0)
+    middle: dict[int, float] = {}
+    for lap in range(max(0, longest - 2 * PACE_LAPS), longest):
+        if 2 * sum(len(times) > lap for times in lap_times) < len(lap_times):
+            continue
+        field = [
+            t[lap] for t, ok in zip(lap_times, normal, strict=True) if len(t) > lap and ok[lap]
+        ]
+        if len(field) >= 5:
+            middle[lap] = float(np.median(field))
+    out: list[float | None] = []
+    for times, ok in zip(lap_times, normal, strict=True):
+        off = [times[lap] - m for lap, m in middle.items() if len(times) > lap and ok[lap]]
+        out.append(float(np.mean(off[-PACE_LAPS:])) if len(off) >= 2 else None)
+    return out
 
 
 def queue_seconds(view: Visible, car: int, mate: int, params: RaceParams) -> float:
