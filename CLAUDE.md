@@ -11,7 +11,9 @@ truth for scope, data, models, targets and milestones.
 | `make check` | Run every check: format, lint, types, tests, browser code (needs Node.js) |
 | `uv run python -m f1game.play` | Build the screen if needed, start the server and open the game |
 | `cd web && npm run check` | Type-check and test the browser code alone |
-| `make race-test` | Play a full race in a real browser (Playwright), about 2 minutes |
+| `make race-test` | Play a full race in a real browser (Playwright), on the server and in the hosted build |
+| `uv run python -m f1game.export` | Update the hosted game's data and recorded races. Run after changing the engine, rivals, rules or parameters |
+| `cd web && npm run build:static` | Build the hosted game into `web/dist-static/` |
 | `make fix` | Apply formatting and lint fixes |
 | `uv run python -m f1game.ingest` | Download (once) and clean every race except the fresh test races, in about 26 minutes |
 | `uv run python -m f1game.ingest 2024 9617` | Download, clean and report on one race |
@@ -33,9 +35,14 @@ truth for scope, data, models, targets and milestones.
 - `data/`: git-ignored; `raw/` holds untouched API responses, `clean/` holds Parquet
 - `reports/`: data quality, model fit and validation reports
 - `web/`: React app. It paces and draws the race; the server decides everything
+- `web/src/game/`: the hosted game's engine (SPEC 8.4), a TypeScript copy of `engine/`, `ai/` and `api/`
 
 `engine/` imports nothing from the rest of `f1game`, nor any I/O, web or database library.
 `tests/test_engine_boundary.py` enforces this.
+
+**Python is the reference.** After changing `engine/`, `ai/`, `api/game.py`, `api/moments.py`, `api/pitwall.py`,
+`params/` or `config/`, run the export and change `web/src/game/` until `npm run check` passes. Never edit
+`data.json` or `recorded/` by hand.
 
 ## Working rules (SPEC section 10)
 

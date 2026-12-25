@@ -171,3 +171,20 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
 - **No font is bundled.** The screen uses IBM Plex Sans or Inter if installed, and otherwise the system font.
 - **The background is a neutral graphite, lighter than near-black** (user decision, from four rendered options after
   rejecting petrol blue). With no tint, tyre, team and warning colours stand out.
+
+## Hosted game
+
+- **The race engine is rewritten in TypeScript for the hosted game** (user decision), over running the Python in the
+  browser with Pyodide (a download of about 10 MB) or hosting a server. The cost is a second copy to keep in step.
+- **Python stays the reference and the local game still uses it.** Fitting, validation and balance all run on it.
+- **Only what happens during a race is copied.** Parameters, outlines and rival plans are exported from Python, and
+  are committed so that Cloudflare needs only Node.js to build.
+- **Recorded races keep the copies the same:** one per track, replayed by the browser tests. They compare numbers
+  to 0.0001, because the last digits of logarithms and cosines differ. A Python test compares a hash of the source,
+  so even a changed comment there means running the export again. When first written, 60 further races with
+  random orders also matched (`reports/m5d.md`).
+- **One race at a time, and cars as objects.** The Python runs thousands of races at once in arrays, which the page
+  does not need. A step takes about 0.03 ms, so there is no web worker.
+- **The two builds have separate folders** (`dist/`, `dist-static/`), so one is never served in place of the other.
+- **The hosted game saves after every request**, not every 50 steps, since writing to the browser's storage is cheap.
+- **`@types/node` was added** for type-checking `vite.config.ts` only.

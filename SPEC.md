@@ -20,13 +20,13 @@ When realism and fun conflict, keep the fitted baseline realistic and tune the g
 - Dry races at seven tracks: Hungaroring, Monza, Barcelona, Spielberg, Singapore, Suzuka, Austin
 - Decisions: when to pit, which compound to fit, pace mode
 - Safety cars, virtual safety cars, retirements, variable pit stops
-- Runs locally
+- Runs locally, and as a static web page with no server (section 8.4)
 
 ### Out of scope (version 1)
 
 Do not build these, or add abstractions for them, unless this spec changes:
 
-- Multiplayer, accounts, matchmaking, hosting
+- Multiplayer, accounts, matchmaking, hosting that needs a server
 - Rain, intermediate and wet tyres
 - Red flags, sprints, qualifying, practice, car setup, seasons, budgets
 - Car telemetry (`/car_data`, `/location`), team radio, 3D graphics
@@ -44,6 +44,7 @@ Do not build these, or add abstractions for them, unless this spec changes:
 | API | FastAPI |
 | Saved races | SQLite |
 | Front end | React, TypeScript, Vite; `vitest` and Playwright |
+| Hosted game | The same front end, with the race engine in TypeScript; Cloudflare Pages |
 
 Ask before adding any other significant dependency or service.
 
@@ -62,11 +63,16 @@ src/f1game/
   ai/            # rival strategy
   api/           # FastAPI
 web/             # React app
+  src/game/      # the hosted game's engine, in TypeScript, and its data from Python
+  public/        # response headers for the hosted game
 tests/
 reports/         # data quality, model fit and validation reports
 ```
 
 **Dependency rule:** `engine/` imports nothing from `ingest/`, `models/`, `api/` or any web or database library. It receives parameters as plain typed objects.
+
+**One source of truth:** the Python is the reference, and models are fitted and validated on it alone. `web/src/game/`
+is a copy of what a race needs, and must give the same race (section 8.4).
 
 ## 4. Data
 
@@ -178,7 +184,8 @@ def advance(state: RaceState, decisions: Decisions, params: RaceParams) -> RaceS
 - **Deterministic:** the same seed, parameters and decisions give an identical race.
 - **Stable randomness:** derive each random draw from seed, lap, car and purpose, never from the step count. A player's pit stop must not change when the safety car appears or how other cars' random draws fall.
 - **Fast:** 1,000 full races without AI search in under 60 seconds on a laptop.
-- **Server decides everything:** the browser never calculates results.
+- **The engine decides everything:** the screen never calculates results. Locally the engine is on the server; in
+  the hosted game it is a separate module in the page, which answers the screen in the same form.
 
 ### 6.2 Order of a step
 
@@ -281,6 +288,24 @@ Show the player estimates, as a real pit wall would have. Never show exact hidde
 
 `advance` includes the expected step number, so a repeated request cannot simulate a step twice. SQLite stores the seed, parameter version and decision log (with step numbers), which is enough to replay any race.
 
+### 8.4 Hosted game
+
+A static build of the same game for Cloudflare Pages, with no server, account, database or tracking.
+
+- `web/src/game/` runs the race in the player's browser, in place of the API. The screen is the same code.
+- **It must play the same race as the Python** for the same track, team, tyres, seed and orders: the same
+  events, results and moments, and the same numbers to within 0.0001.
+- Whatever Python can work out beforehand is not written twice. `python -m f1game.export` writes the fitted
+  parameters, track outlines and rival plans to `data.json`.
+- The same command records a whole race at each track, and `web/` tests replay them. Python tests fail if the
+  data or recordings are older than the code. So a change to the engine, rivals, rules or parameters is not
+  finished until the export has been run and the TypeScript changed to match.
+- The latest five races are saved in the player's browser, as their set-up and orders. A new version of the
+  game refuses to continue an older race, as the server does.
+- The page loads nothing from other sites, and its headers (`web/public/_headers`) enforce that.
+- Hidden values stay out of what the screen is given, but a determined player could find them in their own
+  browser. That is acceptable for one player, and not for multiplayer.
+
 ## 9. Milestones
 
 Work on one at a time, in order. Each ends with passing tests, a short report in `reports/`, a commit, and a stop for the user.
@@ -329,8 +354,15 @@ Write a spec update before starting.
 ### M5c: Red flags (later)
 Write a spec update before starting.
 
+### M5d: Hosted game
+- [ ] The TypeScript engine reproduces a recorded Python race at every track
+- [ ] `make check` fails if the two versions could differ
+- [ ] Playwright test completes a full race in the static build, with its real headers
+- [ ] README says how to deploy it
+- [ ] **User deploys it and plays a race**
+
 ### M6: Multiplayer (later)
-Private rooms, with the server running the clock instead of the browser. Write a spec update before starting.
+Private rooms, with the server running the clock instead of the browser. The hosted game cannot be used for this. Write a spec update before starting.
 
 ## 10. Working rules for Claude
 
@@ -351,3 +383,5 @@ Private rooms, with the server running the clock instead of the browser. Write a
 - Keep names and colours in `config/` so fictional ones can replace them.
 - State in the README that the project is unofficial, not associated with Formula 1, and credits OpenF1.
 - Check the licence of any outside code before reusing it.
+- The hosted game publishes derived data (fitted parameters) and real driver codes and team names. It must stay
+  non-commercial and credit OpenF1 on its first screen, as OpenF1's CC BY-NC-SA 4.0 licence requires.
