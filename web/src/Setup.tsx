@@ -10,7 +10,7 @@ import { Tyre } from "./Tyre";
 const GAPS = [0, 2, 5, 7, 8.5, 12, 14, 18, 22.5, 24.6, 30, 31.5, 33, 34.2, 36, 38, 40, 42, 44, 47];
 const LAP_S = 80;
 
-function Example({ setup, team }: { setup: SetupInfo; team: string }) {
+function Example({ setup, team, track }: { setup: SetupInfo; team: string; track: Track }) {
   const ring = useRef<MapHandle>(null);
   const { view, progress } = useMemo(() => {
     const all = setup.cars.map((_, car) => car);
@@ -43,14 +43,30 @@ function Example({ setup, team }: { setup: SetupInfo; team: string }) {
     };
   }, [setup, team]);
   useLayoutEffect(() => ring.current?.draw(progress), [progress]);
+  const name = (car: number) => setup.cars[car]!.name;
+  const { car, rejoin } = view.mine[0]!;
   return (
-    <figure className="example">
-      <PitWindow ref={ring} setup={setup} view={view} label="Example of the pit window" />
-      <figcaption>
-        <b>The pit window.</b> The circle is one lap. The hollow ring is where your car would come out if it
-        stopped now. (Example)
-      </figcaption>
-    </figure>
+    <section className="how">
+      <h2>How it works</h2>
+      <p>
+        A stop costs about {track.pit_loss_s.toFixed(0)} seconds at {track.name}. You want to win that back on
+        fresher tyres, and you won’t if you come out stuck behind someone slower.
+      </p>
+      <p>
+        That’s what the circle is for. It’s one lap, with the leader at the top. Dots are cars, and the ring is
+        where {name(car)} would come out after stopping now. In this example that’s a gap between{" "}
+        {name(rejoin.ahead)} and {name(rejoin.behind)}, so it isn’t a bad time to stop.
+      </p>
+      <PitWindow ref={ring} setup={setup} view={view} label="Example of the pit window" caption={false} />
+      <p>
+        Each car has to use two different compounds or it’s disqualified. Stops are much cheaper under a safety
+        car, so be ready to change your plan. You can also tell a driver to push, but it wrecks the tyres if you
+        leave it on.
+      </p>
+      <p className="quiet">
+        Space pauses, and 1, 2 and 4 set the speed. The other keys are on the buttons.
+      </p>
+    </section>
   );
 }
 
@@ -73,7 +89,7 @@ export function Setup({ setup, onStart }: { setup: SetupInfo; onStart: (race: Ra
   const [tyres, setTyres] = useState([1, 1]);
   const [problem, setProblem] = useState("");
   const [busy, setBusy] = useState(false);
-  const { drivers, name: teamName } = setup.teams.find((t) => t.id === team)!;
+  const { drivers } = setup.teams.find((t) => t.id === team)!;
   const chosen = setup.tracks.find((t) => t.id === track)!;
 
   async function start() {
@@ -88,112 +104,67 @@ export function Setup({ setup, onStart }: { setup: SetupInfo; onStart: (race: Ra
 
   return (
     <main className="setup">
-      <div className="intro">
-        <div>
-          <h1>
-            You make the calls. They drive the cars.
-          </h1>
-          <p className="lede">
-            Run race strategy for one team: two cars against 18 rivals. Tyres, overtaking and safety cars are
-            modelled on real races from 2023 to 2025.
-          </p>
-          <dl className="brief">
-            <div>
-              <dt>Choose when to stop</dt>
-              <dd>Tyres get slower every lap, but a stop costs about 20 seconds. Decide when fresh tyres are worth it.</dd>
-            </div>
-            <div>
-              <dt>Come out in clear air</dt>
-              <dd>Rejoin just behind a slower car and you lose the time you hoped to gain. Look for a gap.</dd>
-            </div>
-            <div>
-              <dt>Use two compounds</dt>
-              <dd>Each car must race on at least two of soft, medium and hard. Use only one and it is disqualified.</dd>
-            </div>
-            <div>
-              <dt>Pounce on a safety car</dt>
-              <dd>Everyone slows down, so a stop costs far less. The race pauses so that you can react.</dd>
-            </div>
-            <div>
-              <dt>Watch the pace</dt>
-              <dd>The running order shows who is quick now. A rival fading on old tyres is about to stop.</dd>
-            </div>
-            <div>
-              <dt>Push only when it counts</dt>
-              <dd>Pushing is quicker but wears tyres much faster. Save it for a few laps around a stop.</dd>
-            </div>
-          </dl>
-        </div>
-        <Example setup={setup} team={team} />
-      </div>
-
+      <header>
+        <h1>Pit wall</h1>
+        <p>
+          You’re running strategy for both cars at one team. Decide when they stop and what tyres they get. The
+          other 18 cars have plans of their own.
+        </p>
+      </header>
       <fieldset className="tracks">
         <legend>Track</legend>
+        <p className="columns" aria-hidden="true">
+          <span>Laps</span>
+          <span>Pit loss</span>
+        </p>
         {setup.tracks.map((t) => (
           <button key={t.id} aria-pressed={t.id === track} onClick={() => setTrack(t.id)}>
-            <Outline track={t} />
             <b>{t.name}</b>
-            <small>
-              {t.laps} laps, {t.pit_loss_s.toFixed(0)} s to stop
-            </small>
+            <span>{t.laps}</span>
+            <span>{t.pit_loss_s.toFixed(0)} s</span>
           </button>
         ))}
+        <Outline track={chosen} />
       </fieldset>
-      <div className="choices">
+      <div>
         <fieldset className="teams">
           <legend>Team</legend>
           {setup.teams.map((t) => (
             <button key={t.id} aria-pressed={t.id === team} onClick={() => setTeam(t.id)}>
               <i style={{ background: t.colour }} />
-              <span>
-                <b>{t.name}</b> <small>{t.drivers.join(", ")}</small>
-              </span>
+              <b>{t.name}</b>
+              <span>{t.drivers.join(", ")}</span>
             </button>
           ))}
         </fieldset>
-        <div>
-          {drivers.map((driver, i) => (
-            <fieldset key={driver} className="start-tyres">
-              <legend>
-                <i style={{ background: CAR_COLOURS[i] }} />
-                {driver} starts on
-              </legend>
-              {setup.compounds.map((compound, c) => (
-                <button
-                  key={compound}
-                  aria-pressed={tyres[i] === c}
-                  onClick={() => setTyres(tyres.map((old, j) => (j === i ? c : old)))}
-                >
-                  <Tyre compound={c} /> {compound}
-                </button>
-              ))}
-            </fieldset>
-          ))}
-          <p className="quiet">Softer is usually quicker, but wears out sooner.</p>
-        </div>
-      </div>
-      <div className="launch">
+        <h2>Starting tyres</h2>
+        {drivers.map((driver, i) => (
+          <div key={driver} className="start-tyres" role="group" aria-label={`${driver} starts on`}>
+            <b>
+              <i style={{ background: CAR_COLOURS[i] }} />
+              {driver}
+            </b>
+            {setup.compounds.map((compound, c) => (
+              <button
+                key={compound}
+                aria-pressed={tyres[i] === c}
+                onClick={() => setTyres(tyres.map((old, j) => (j === i ? c : old)))}
+              >
+                <Tyre compound={c} /> {compound}
+              </button>
+            ))}
+          </div>
+        ))}
         <button className="go" disabled={busy} onClick={start}>
           Start race
         </button>
-        <p>
-          <b>
-            {teamName} at {chosen.name}
-          </b>{" "}
-          <span className="quiet">
-            {chosen.laps} laps, about {Math.round((chosen.laps * 8) / 60)} minutes at normal speed
-          </span>
-        </p>
-        {problem ? (
-          <p className="problem">{problem}</p>
-        ) : (
-          <p className="quiet hint">
-            <kbd>Space</kbd> pauses. Every button in the race shows its key.
-            <br />
-            Unofficial and not associated with Formula 1. Race data from <a href="https://openf1.org">OpenF1</a>.
-          </p>
-        )}
+        {problem && <p className="problem">{problem}</p>}
       </div>
+      <Example setup={setup} team={team} track={chosen} />
+      <footer>
+        Tyre wear, pit stops and overtaking are based on real races from 2023 to 2025, using data from{" "}
+        <a href="https://openf1.org">OpenF1</a>. Unofficial, and nothing to do with Formula 1.
+      </footer>
     </main>
   );
 }

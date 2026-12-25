@@ -94,7 +94,7 @@ export function CarPanel({ setup, mine, tower, index, keys, onOrder }: Props) {
               Cancel <kbd>{keys.cancel}</kbd>
             </button>
           </div>
-          {sameAgain && <p className="rule urgent">That tyre won't satisfy the two-compound rule</p>}
+          {sameAgain && <p className="rule urgent">Same compound again, so it won’t count as your second</p>}
           <RuleWarning mine={mine} />
           <dl>
             <dt>If pitting now</dt>
@@ -116,12 +116,12 @@ export function CarPanel({ setup, mine, tower, index, keys, onOrder }: Props) {
             {mine.queue_s > 0 && (
               <>
                 <dt>Double stop</dt>
-                <dd className="amber">would wait {mine.queue_s.toFixed(1)} s for the other car</dd>
+                <dd className="amber">{mine.queue_s.toFixed(1)} s wait behind the other car</dd>
               </>
             )}
             <dt>Tyre wear</dt>
             <dd>
-              +{mine.wear_s.toFixed(1)} s a lap <small>expected, give or take {mine.wear_error_s.toFixed(1)}</small>
+              +{mine.wear_s.toFixed(1)} s a lap <small>estimate, ±{mine.wear_error_s.toFixed(1)}</small>
             </dd>
             <dt>Last laps</dt>
             <dd className="laps">{mine.lap_times.slice(-4).map(lapTime).join("  ") || "–"}</dd>

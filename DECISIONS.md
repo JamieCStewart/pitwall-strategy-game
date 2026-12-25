@@ -157,3 +157,5 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   finished it. It uses only lap times, which every real team can see.
 - **The player's two cars have their own colours everywhere**, since team-mates share a team colour.
 - **No font is bundled.** The screen uses IBM Plex Sans or Inter if installed, and otherwise the system font.
+- **The background is a deep petrol blue, not near-black** (user decision), with greys tinted to match. The car
+  colours and small text were checked again for contrast on it.

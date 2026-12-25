@@ -33,7 +33,7 @@ export function PlacesChart({ setup, places, rows, laps, cautions, mine, picked,
   const y = (place: number) => TOP + ((height - TOP - BOTTOM) * (place - 1)) / (places.length - 1);
   const line = (car: number) => places[car]!.map((p, lap) => `${lap ? "L" : "M"}${x(lap)} ${y(p)}`).join("");
   const name = (car: number) => setup.cars[car]!.name;
-  const colour = (car: number) => CAR_COLOURS[mine.indexOf(car)] ?? (car === picked ? "#eef2f5" : "#56636f");
+  const colour = (car: number) => CAR_COLOURS[mine.indexOf(car)] ?? (car === picked ? "#eef4f4" : "#587580");
   const rank = (car: number) => (car === picked ? 2 : mine.includes(car) ? 1 : 0);
   const order = places.map((_, car) => car).sort((a, b) => rank(a) - rank(b));
   const last = (car: number) => places[car]!.length - 1;
@@ -113,7 +113,7 @@ export function PlacesChart({ setup, places, rows, laps, cautions, mine, picked,
                 ? `lap${told.stints.length > 2 ? "s" : ""} ${told.stints.slice(1).map((s) => s.from_lap - 1).join(", ")}`
                 : "no lap"
             }`
-          : "Circles are your stops. Point at any line, or a row below, to pick out that car."}
+          : "Your stops are circled. Hover over a driver to follow their race."}
       </p>
     </div>
   );

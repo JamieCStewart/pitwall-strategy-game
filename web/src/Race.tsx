@@ -13,9 +13,9 @@ import { type MapHandle, TrackMap } from "./TrackMap";
 const SPEEDS = [1, 2, 4];
 const TITLES = { green: "Track clear", safety_car: "SAFETY CAR", vsc: "VIRTUAL SAFETY CAR" };
 const PAUSES = {
-  safety_car: "Safety car. Paused so that you can react: stops cost less now.",
-  vsc: "Virtual safety car. Paused so that you can react: stops cost less now.",
-  compound: "Paused: a car still needs a second compound.",
+  safety_car: "Stops are cheaper while it’s out.",
+  vsc: "Stops are cheaper until it ends.",
+  compound: "One of your cars still hasn’t used a second compound.",
 };
 
 interface Props {
@@ -32,7 +32,7 @@ export function Race({ setup, race, onFinish }: Props) {
   const [strip, setStrip] = useState<"gaps" | "log">("gaps");
   const [autoPause, setAutoPause] = useState(true);
   const [notice, setNotice] = useState(
-    race.view.step === 0 ? "Ready. Press Start, or give orders first." : "",
+    race.view.step === 0 ? "On the grid." : "",
   );
   const [problem, setProblem] = useState("");
   // What is on screen lags the server's last word by up to a fifth of a second. The tower and log
@@ -173,7 +173,7 @@ export function Race({ setup, race, onFinish }: Props) {
           {TITLES[shown.status]}
         </b>
         <p className={problem ? "notice problem" : "notice"} aria-live="polite">
-          {problem || notice || (playing ? "" : "Paused. Orders you give now take effect at once.")}
+          {problem || notice || (playing ? "" : "Paused. You can still give orders.")}
         </p>
         <div className="row">
           {shown.over ? (
@@ -218,7 +218,7 @@ export function Race({ setup, race, onFinish }: Props) {
               hint={VIEW_KEYS.map}
             />
             <span className="quiet">
-              Hollow rings: your cars after a stop
+              Rings show where you’d rejoin
             </span>
           </div>
           {main === "window" ? (
@@ -249,7 +249,7 @@ export function Race({ setup, race, onFinish }: Props) {
             <GapChart setup={setup} gaps={gaps} laps={track.laps} cautions={shown.cautions} mine={mine} height={148} />
           ) : (
             <ol className="log" aria-label="Event log" tabIndex={0}>
-              {log.length === 0 && <li className="quiet">Stops, retirements and safety cars will appear here.</li>}
+              {log.length === 0 && <li className="quiet">Nothing yet.</li>}
               {log.map((e, i) => (
                 <li key={`${e.step}-${e.text}-${i}`} className={e.kind}>
                   <span>Lap {e.lap}</span> {e.text}

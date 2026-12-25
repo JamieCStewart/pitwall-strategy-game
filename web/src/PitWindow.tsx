@@ -40,8 +40,8 @@ function Call({ setup, mine, index, y }: { setup: SetupInfo; mine: Seen["mine"][
  * Every car on one lap, as a circle of time, with a ghost where each of the player's cars would come
  * out. The leader stays at the top, so that nothing moves unless a gap changes.
  */
-export const PitWindow = forwardRef<MapHandle, { setup: SetupInfo; view: Seen; label?: string }>(
-  function PitWindow({ setup, view, label = "Pit window" }, ref) {
+export const PitWindow = forwardRef<MapHandle, { setup: SetupInfo; view: Seen; label?: string; caption?: boolean }>(
+  function PitWindow({ setup, view, label = "Pit window", caption = true }, ref) {
     const dots = useRef<(SVGGElement | null)[]>([]);
     const names = useRef<(SVGTextElement | null)[]>([]);
     const links = useRef<(SVGLineElement | null)[]>([]);
@@ -110,7 +110,7 @@ export const PitWindow = forwardRef<MapHandle, { setup: SetupInfo; view: Seen; l
     const lines = view.mine.map((m) => 1 + (m.rejoin ? +(m.rejoin.ahead !== null) + +(m.rejoin.behind !== null) : 0));
     const height = lines.reduce((sum, n) => sum + 15 + 14 * (n - 1), 0) + 12 * (lines.length - 1) + 20;
     let y = CENTRE.y - height / 2 + 12;
-    const caption = y;
+    const captionY = y;
     y += 22;
 
     return (
@@ -179,8 +179,8 @@ export const PitWindow = forwardRef<MapHandle, { setup: SetupInfo; view: Seen; l
             </g>
           );
         })}
-        <text className="caption" x={CENTRE.x} y={caption}>
-          {loss === undefined ? "" : `A stop now costs ${loss.toFixed(0)} s`}
+        <text className="caption" x={CENTRE.x} y={captionY}>
+          {loss === undefined || !caption ? "" : `A stop now costs ${loss.toFixed(0)} s`}
         </text>
         {view.mine.map((m, i) => {
           const from = y;
