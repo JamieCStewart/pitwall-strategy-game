@@ -233,12 +233,16 @@ def _tyre_estimate(
 
 def thin_soft_wear(soft: Estimate, medium: Estimate, config: ModelConfig) -> Estimate:
     """Teams avoid softs where they wear badly, which leaves few laps to show it. Unless a track has
-    enough of its own, softs there are assumed to wear faster than mediums."""
-    ratio = config.tyres.thin_soft_wear_ratio
-    if soft.source == "fitted" or soft.value >= ratio * medium.value:
+    enough of its own, softs there are assumed to wear faster than both the medium and the wear
+    borrowed from tracks where teams did use them."""
+    if soft.source == "fitted":
         return soft
-    note = f"{ratio:g} times the medium's wear, as {soft.n} clean-air laps gave {soft.value:.3f}"
-    return Estimate(ratio * medium.value, None, soft.n, "assumed", note)
+    ratio, higher = config.tyres.thin_soft_wear_ratio, max(soft.value, medium.value)
+    note = (
+        f"{ratio:g} times the higher of the medium's wear ({medium.value:.3f}) and the pooled"
+        f" estimate ({soft.value:.3f}, from {soft.note})"
+    )
+    return Estimate(ratio * higher, None, soft.n, "assumed", note)
 
 
 def cliff_age(laps: pl.DataFrame, compound: str, track: str, config: ModelConfig) -> Estimate:

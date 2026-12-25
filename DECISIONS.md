@@ -152,5 +152,7 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   at Barcelona and 42% at Suzuka, where at most 12% of classified cars stopped once in 2023-2024.
 - **Push wears tyres at 3.2x, not 3.0x** (user decision). With the later cliff, pushing paid for 7 laps before a
   stop at Austin, against a limit of 6.
-- **Softs with too few laps to fit wear at least 1.3 times as fast as mediums** (user decision: slightly quicker
-  where evidence is lacking). Barcelona, the only track here with enough soft laps, measures 1.28.
+- **Softs with too few laps to fit wear 1.3 times as fast as the medium or the wear borrowed from other tracks,
+  whichever is higher** (user decision: slightly quicker where evidence is lacking). Barcelona, the only track here
+  with enough soft laps, measures 1.28 times the medium. Raising only softs below 1.3 times the medium was tried
+  first and changed little at Hungaroring, Monza and Austin.

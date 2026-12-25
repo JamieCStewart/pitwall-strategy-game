@@ -21,10 +21,10 @@ Surprising signs or sizes. These are left as fitted.
 
 | Track | Compound | Clean laps | Start vs medium (s) | Wear (s per lap) | Cliff from lap (assumed) | Source |
 |---|---|---|---|---|---|---|
-| Hungaroring | Soft | 18 | -0.16 ± 0.11 | 0.084 | 25 | assumed |
+| Hungaroring | Soft | 18 | -0.16 ± 0.11 | 0.105 | 25 | assumed |
 | Hungaroring | Medium | 420 | 0 (reference) | 0.065 ± 0.008 | 27 | fitted |
 | Hungaroring | Hard | 895 | -0.07 ± 0.15 | 0.078 ± 0.010 | 35 | fitted |
-| Monza | Soft | 1 | -0.17 ± 0.11 | 0.082 | 19 | assumed |
+| Monza | Soft | 1 | -0.17 ± 0.11 | 0.107 | 19 | assumed |
 | Monza | Medium | 251 | 0 (reference) | 0.063 ± 0.013 | 21 | fitted |
 | Monza | Hard | 586 | -0.08 ± 0.20 | 0.065 ± 0.019 | 34 | fitted |
 | Barcelona | Soft | 348 | -0.18 ± 0.16 | 0.078 ± 0.016 | 22 | fitted |
@@ -36,10 +36,10 @@ Surprising signs or sizes. These are left as fitted.
 | Singapore | Soft | 83 | -0.06 ± 0.11 | 0.105 | 30 | assumed |
 | Singapore | Medium | 340 | 0 (reference) | 0.081 ± 0.022 | 32 | fitted |
 | Singapore | Hard | 509 | 0.66 ± 0.20 | 0.063 ± 0.008 | 37 | fitted |
-| Suzuka | Soft | 51 | -0.19 ± 0.12 | 0.144 | 12 | assumed |
+| Suzuka | Soft | 51 | -0.19 ± 0.12 | 0.162 | 12 | assumed |
 | Suzuka | Medium | 259 | 0 (reference) | 0.111 ± 0.012 | 19 | fitted |
 | Suzuka | Hard | 523 | -0.06 ± 0.17 | 0.094 ± 0.021 | 26 | fitted |
-| Austin | Soft | 8 | -0.20 ± 0.13 | 0.097 ± 0.032 | 25 | pooled |
+| Austin | Soft | 8 | -0.20 ± 0.13 | 0.126 | 25 | assumed |
 | Austin | Medium | 476 | 0 (reference) | 0.063 ± 0.017 | 27 | fitted |
 | Austin | Hard | 614 | 0.51 ± 0.13 | 0.038 ± 0.016 | 34 | fitted |
 
@@ -49,10 +49,10 @@ Wear in seconds per lap, refitted with other fuel effects:
 
 | Track | Compound | 0.025 s/kg | 0.03 s/kg | 0.035 s/kg |
 |---|---|---|---|---|
-| Hungaroring | Soft | 0.077 | 0.084 | 0.092 |
+| Hungaroring | Soft | 0.100 | 0.105 | 0.110 |
 | Hungaroring | Medium | 0.059 | 0.065 | 0.071 |
 | Hungaroring | Hard | 0.070 | 0.078 | 0.086 |
-| Monza | Soft | 0.079 | 0.082 | 0.092 |
+| Monza | Soft | 0.102 | 0.107 | 0.112 |
 | Monza | Medium | 0.056 | 0.063 | 0.071 |
 | Monza | Hard | 0.055 | 0.065 | 0.075 |
 | Barcelona | Soft | 0.078 | 0.078 | 0.079 |
@@ -64,10 +64,10 @@ Wear in seconds per lap, refitted with other fuel effects:
 | Singapore | Soft | 0.100 | 0.105 | 0.110 |
 | Singapore | Medium | 0.077 | 0.081 | 0.085 |
 | Singapore | Hard | 0.055 | 0.063 | 0.071 |
-| Suzuka | Soft | 0.136 | 0.144 | 0.151 |
+| Suzuka | Soft | 0.148 | 0.162 | 0.176 |
 | Suzuka | Medium | 0.105 | 0.111 | 0.116 |
 | Suzuka | Hard | 0.084 | 0.094 | 0.104 |
-| Austin | Soft | 0.093 | 0.097 | 0.101 |
+| Austin | Soft | 0.120 | 0.126 | 0.132 |
 | Austin | Medium | 0.059 | 0.063 | 0.067 |
 | Austin | Hard | 0.031 | 0.038 | 0.045 |
 

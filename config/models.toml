@@ -21,8 +21,9 @@ cliff_longest_stints = 5        # the cliff follows the median age of this many 
 cliff_share_of_longest = 0.9    # and begins just before it. At 1.0 one stop was too often best at Barcelona
                                 # and Suzuka, where few did it in 2023-2024
 cliff_min_stints = 20           # fewer than this: taken from the medium's cliff at the same track
-thin_soft_wear_ratio = 1.3      # with too few laps to fit, softs wear at least this many times as fast as
-                                # mediums. Barcelona, the one track here with enough, measures 1.28
+thin_soft_wear_ratio = 1.3      # with too few laps to fit, softs wear this many times as fast as the medium
+                                # or the pooled estimate, whichever is higher. Barcelona, the one track here
+                                # with enough laps, measures 1.28 times the medium
 
 [pace]
 min_laps = 10                   # usable laps for a car to count in a race

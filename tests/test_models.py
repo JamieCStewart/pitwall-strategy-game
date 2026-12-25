@@ -285,8 +285,11 @@ def test_thin_compounds_are_pooled() -> None:
     scarce = (pl.col("circuit") == "Monza") & (pl.col("compound") == "SOFT")
     laps = data.laps.with_columns(usable=pl.col("usable") & ~(scarce & (pl.col("lap") > 5)))
     tyre = fit_all(replace(data, laps=laps), CONFIG).tyres["Monza"]["SOFT"]
-    assert tyre.wear_s_per_lap.source == "pooled"
-    assert near(tyre.wear_s_per_lap, WEAR["SOFT"], 0.02)
+    assert tyre.offset_s.source == "pooled"
+    assert near(tyre.offset_s, OFFSET["SOFT"], 0.15)
+    assert tyre.wear_s_per_lap.source == "assumed"
+    ratio = CONFIG.tyres.thin_soft_wear_ratio
+    assert near(tyre.wear_s_per_lap, ratio * WEAR["SOFT"], ratio * 0.02)
 
 
 def test_every_parameter_records_its_origin(models: Models) -> None:
@@ -419,9 +422,11 @@ def test_thin_softs_wear_faster_than_mediums() -> None:
     raised = thin_soft_wear(Estimate(0.03, 0.02, 83, "pooled"), medium, CONFIG)
     assert raised.value == pytest.approx(ratio * 0.08)
     assert (raised.source, raised.n) == ("assumed", 83)
-    # Evidence wins: enough laps of their own, or borrowed wear that is already higher.
-    for kept in (Estimate(0.03, 0.02, 300, "fitted"), Estimate(0.2, 0.02, 83, "pooled")):
-        assert thin_soft_wear(kept, medium, CONFIG) == kept
+    # Borrowed wear comes from tracks where teams liked softs, so it is raised too.
+    borrowed = thin_soft_wear(Estimate(0.1, 0.02, 8, "pooled"), medium, CONFIG)
+    assert borrowed.value == pytest.approx(ratio * 0.1)
+    own = Estimate(0.03, 0.02, 300, "fitted")
+    assert thin_soft_wear(own, medium, CONFIG) == own
 
 
 def stints(ages: dict[tuple[str, str], list[int]]) -> pl.DataFrame:
