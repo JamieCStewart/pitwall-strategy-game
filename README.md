@@ -16,7 +16,7 @@ make check
 ```
 
 A longer check plays a whole race in a real browser, once on the local server and
-once as the hosted page, in about two minutes. It needs
+once as the hosted page, in two to four minutes. It needs
 `npx playwright install chromium` run once in `web/`:
 
 ```bash
