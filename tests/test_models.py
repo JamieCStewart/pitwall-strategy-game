@@ -16,7 +16,7 @@ from f1game.models.data import RaceData, forced_visits, is_test, prepare
 from f1game.models.estimate import Estimate, least_squares, pool
 from f1game.models.events import fit_overtaking, logistic
 from f1game.models.fit import Models, fit_all, parameters, plausibility_flags
-from f1game.models.laptime import cliff_age
+from f1game.models.laptime import cliff_age, thin_soft_wear
 from f1game.models.race_wear import race_factors, spread
 
 OFFSET = {"SOFT": -0.6, "MEDIUM": 0.0, "HARD": 0.5}
@@ -411,3 +411,49 @@ def test_a_stint_cut_short_by_a_forced_visit_does_not_bring_the_cliff_closer() -
         .otherwise(pl.col("exclusions")),
     )
     assert cliff_age(split, "SOFT", "Monza", CONFIG).value == before
+
+
+def test_thin_softs_wear_faster_than_mediums() -> None:
+    ratio = CONFIG.tyres.thin_soft_wear_ratio
+    medium = Estimate(0.08, 0.01, 400, "fitted")
+    raised = thin_soft_wear(Estimate(0.03, 0.02, 83, "pooled"), medium, CONFIG)
+    assert raised.value == pytest.approx(ratio * 0.08)
+    assert (raised.source, raised.n) == ("assumed", 83)
+    # Evidence wins: enough laps of their own, or borrowed wear that is already higher.
+    for kept in (Estimate(0.03, 0.02, 300, "fitted"), Estimate(0.2, 0.02, 83, "pooled")):
+        assert thin_soft_wear(kept, medium, CONFIG) == kept
+
+
+def stints(ages: dict[tuple[str, str], list[int]]) -> pl.DataFrame:
+    """One lap at the end of each stint, by track and compound."""
+    rows = [
+        {"circuit": t, "compound": c, "tyre_age": age, "session_key": i, "driver_number": n}
+        for i, ((t, c), found) in enumerate(ages.items())
+        for n, age in enumerate(found)
+    ]
+    return pl.DataFrame(rows).with_columns(
+        stint=1,
+        lap=pl.lit(30),
+        exclusions=pl.lit([], dtype=pl.List(pl.String)),
+        track_status=pl.lit([], dtype=pl.List(pl.String)),
+    )
+
+
+def test_the_cliff_starts_just_before_the_longest_stints() -> None:
+    ordinary = [10] * 20
+    laps = stints({("Monza", "HARD"): [*ordinary, 30, 31, 32, 33, 34]})
+    assert cliff_age(laps, "HARD", "Monza", CONFIG).value == 32
+    freak = stints({("Monza", "HARD"): [*ordinary, 30, 31, 32, 33, 60]})
+    assert cliff_age(freak, "HARD", "Monza", CONFIG).value == 32
+
+
+def test_a_rarely_used_tyre_takes_its_cliff_from_the_medium() -> None:
+    laps = stints(
+        {
+            ("Monza", "SOFT"): [3, 4],
+            ("Monza", "MEDIUM"): [30] * 20,
+            ("Catalunya", "SOFT"): [18] * 20,
+            ("Catalunya", "MEDIUM"): [20] * 20,
+        }
+    )
+    assert cliff_age(laps, "SOFT", "Monza", CONFIG).value == pytest.approx(27)

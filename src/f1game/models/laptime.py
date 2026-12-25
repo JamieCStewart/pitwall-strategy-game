@@ -5,7 +5,7 @@ race, plus an offset and a wear rate for each compound, plus time lost behind ot
 """
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 import polars as pl
@@ -182,6 +182,10 @@ def fit_tyres(
             )
             for c in COMPOUNDS
         }
+        soft, medium = models[track]["SOFT"], models[track][REFERENCE]
+        models[track]["SOFT"] = replace(
+            soft, wear_s_per_lap=thin_soft_wear(soft.wear_s_per_lap, medium.wear_s_per_lap, config)
+        )
     return fits, models
 
 
@@ -227,24 +231,46 @@ def _tyre_estimate(
     return Estimate(value * scale, error * scale, n, "pooled", note)
 
 
+def thin_soft_wear(soft: Estimate, medium: Estimate, config: ModelConfig) -> Estimate:
+    """Teams avoid softs where they wear badly, which leaves few laps to show it. Unless a track has
+    enough of its own, softs there are assumed to wear faster than mediums."""
+    ratio = config.tyres.thin_soft_wear_ratio
+    if soft.source == "fitted" or soft.value >= ratio * medium.value:
+        return soft
+    note = f"{ratio:g} times the medium's wear, as {soft.n} clean-air laps gave {soft.value:.3f}"
+    return Estimate(ratio * medium.value, None, soft.n, "assumed", note)
+
+
 def cliff_age(laps: pl.DataFrame, compound: str, track: str, config: ModelConfig) -> Estimate:
+    """Just before the longest stints anyone did on this tyre at this track."""
     # A stint cut short by a forced visit says nothing about how long the tyre lasts.
     cut = laps.join(forced_visits(laps), on=["session_key", "driver_number", "lap"], how="semi")
     stints = (
         laps.join(cut, on=["session_key", "driver_number", "stint"], how="anti")
-        .filter(pl.col("compound") == compound)
-        .group_by("circuit", "session_key", "driver_number", "stint")
+        .group_by("circuit", "compound", "session_key", "driver_number", "stint")
         .agg(pl.col("tyre_age").max())
+        .drop_nulls("tyre_age")
     )
-    own = stints.filter(pl.col("circuit") == track)
-    enough = own.height >= 20
-    ages = (own if enough else stints)["tyre_age"].drop_nulls().to_numpy()
-    where = "this track" if enough else "all tracks"
-    percent = f"{config.tyres.cliff_stint_quantile:.0%}"
-    return assumed(
-        float(np.quantile(ages, config.tyres.cliff_stint_quantile)),
-        f"{percent} of {len(ages)} stints at {where} ended by this age",
-    )
+    longest, enough = config.tyres.cliff_longest_stints, config.tyres.cliff_min_stints
+    ages = {
+        (str(circuit), str(c)): float(np.median(np.sort(rows["tyre_age"].to_numpy())[-longest:]))
+        for (circuit, c), rows in stints.group_by(["circuit", "compound"])
+        if rows.height >= enough
+    }
+    if (track, compound) in ages:
+        note = f"median of the {longest} longest stints at this track"
+        return assumed(ages[track, compound], note)
+    # Where few cars used a tyre, even its longest stint was probably cut short by choice.
+    shares = [
+        age / ages[t, REFERENCE]
+        for (t, c), age in ages.items()
+        if c == compound and (t, REFERENCE) in ages
+    ]
+    if (track, REFERENCE) not in ages or not shares:
+        raise ValueError(f"too few stints to place the {compound} cliff at {track}")
+    share = float(np.median(shares))
+    note = f"{share:.2f} of the medium's, the median of {len(shares)} tracks with enough stints"
+    return assumed(share * ages[track, REFERENCE], note)
 
 
 def fit_traffic(races: dict[int, LapFit], n: int) -> dict[str, Estimate]:

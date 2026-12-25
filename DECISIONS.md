@@ -144,3 +144,9 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   left out of cliff ages.
 - **Suzuka's outline may turn through nothing** rather than a full circle, because the track crosses itself.
 - **The command-line race test uses another seed.** After the refit, NOR retires early with the old one.
+- **The assumed cliff starts just before the longest stints anyone did** (user decision, replacing the M4 rule of
+  where 80% of stints had ended). It is the median age of the five longest at that track, because single
+  stints mislead: one 42-lap medium at Hungaroring, and a Barcelona hard listed as 49 laps old after a 25-lap
+  stint. Tyres with under 20 stints take a share of the medium's cliff.
+- **Softs with too few laps to fit wear at least 1.3 times as fast as mediums** (user decision: slightly quicker
+  where evidence is lacking). Barcelona, the only track here with enough soft laps, measures 1.28.

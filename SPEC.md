@@ -135,7 +135,7 @@ lap time = track base
 | Traffic | Time lost when close behind another car |
 | Variation | Per driver, with occasional slow laps. Do not assume it is normally distributed |
 
-**Known bias:** teams pit before tyres collapse, so the data understates wear on old tyres. Beyond the age by which 80% of observed stints had ended, add an assumed steep loss of pace (the "cliff") and mark it as assumed.
+**Known bias:** teams pit before tyres collapse, so the data understates wear on old tyres. Add an assumed steep loss of pace (the "cliff") from just before the longest stints anyone did on that tyre at that track, and mark it as assumed. Teams also avoid softs that wear badly, so where there are too few soft laps to fit, softs are assumed to wear somewhat faster than mediums.
 
 ### 5.2 Race events
 
