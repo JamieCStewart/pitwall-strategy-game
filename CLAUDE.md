@@ -49,5 +49,13 @@ truth for scope, data, models, targets and milestones.
 - Print summaries, not large tables or raw API responses.
 - Commit small working steps.
 
+## Race data
+
+Only refitting, validation and track evidence need `data/`. Do not download it again: attach the private
+repository `JamieCStewart/pitwall-data` (`add_repo`), clone it beside this one, then run
+`mkdir -p data && cp -r ../pitwall-data/clean data/`. It has every race except the held-back 2025 tests.
+Raw responses are not in it, so changing the cleaning code needs a full download, then an update there.
+This repository is public: never commit race data here.
+
 Tests use saved fixtures, never the live API. OpenF1 access in a cloud session needs an environment
 that allows `api.openf1.org`.
