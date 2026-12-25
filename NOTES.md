@@ -18,7 +18,7 @@ Wear now varies between races by 17% ± 5% (one standard deviation), measured on
 
 When the full data is used again: refit the wear spread on every track with two dry training races.
 
-## Borrowed softs and the assumed cliff (M5a)
+## Softs are still used too often (M5a)
 
-Softs are too attractive at tracks where real teams avoided them, worst at Singapore, and laps past the assumed
-cliff show no cliff. Both are waiting for the user's decision. Evidence: `reports/m5a.md`.
+Making thinly evidenced softs wear at least 1.3 times as fast as mediums helped at Singapore and Spielberg, but
+hardly at Hungaroring, Monza and Austin, where the borrowed wear was already about that high. Evidence: `reports/m5a.md`.

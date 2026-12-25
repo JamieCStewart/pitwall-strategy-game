@@ -10,52 +10,52 @@ Real dirty air and caution values come from the 41 suitable races downloaded. Wi
 
 | Check | What | Model | Real | | Simulated | | Limit |
 |---|---|---|---|---|---|---|---|
-| Wear | Hungaroring soft | 0.084 |  | no data | 0.083 ± 0.001 (n=13,364) | agrees | 0.02 |
-| Offset | Hungaroring soft | -0.16 |  | no data | -0.17 ± 0.02 (n=13,364) | agrees | 0.3 |
-| Wear | Hungaroring medium | 0.065 | 0.065 ± 0.012 (n=420) | agrees | 0.062 ± 0.001 (n=19,380) | agrees | 0.02 |
-| Wear | Hungaroring hard | 0.078 | 0.078 ± 0.011 (n=895) | agrees | 0.075 ± 0.001 (n=11,409) | agrees | 0.02 |
-| Offset | Hungaroring hard | -0.07 | -0.07 ± 0.21 (n=895) | agrees | -0.08 ± 0.02 (n=11,409) | agrees | 0.3 |
-| Pit loss | Hungaroring | 21.43 | 21.43 ± 0.54 (n=76) | agrees | 21.20 ± 0.04 (n=2,357) | agrees | 1.5 |
-| Wear | Monza soft | 0.082 |  | no data | 0.098 ± 0.002 (n=7,658) | agrees | 0.02 |
-| Offset | Monza soft | -0.17 |  | no data | -0.19 ± 0.04 (n=7,658) | agrees | 0.3 |
-| Wear | Monza medium | 0.063 | 0.063 ± 0.018 (n=251) | agrees | 0.076 ± 0.002 (n=7,075) | agrees | 0.02 |
-| Wear | Monza hard | 0.065 | 0.065 ± 0.020 (n=586) | agrees | 0.064 ± 0.001 (n=18,746) | agrees | 0.02 |
-| Offset | Monza hard | -0.08 | -0.08 ± 0.28 (n=586) | agrees | 0.03 ± 0.03 (n=18,746) | agrees | 0.3 |
-| Pit loss | Monza | 25.62 | 25.62 ± 0.38 (n=54) | agrees | 25.58 ± 0.05 (n=1,518) | agrees | 1.5 |
-| Wear | Barcelona soft | 0.078 | 0.078 ± 0.019 (n=348) | agrees | 0.081 ± 0.001 (n=7,823) | agrees | 0.02 |
-| Offset | Barcelona soft | -0.18 | -0.18 ± 0.23 (n=348) | agrees | -0.16 ± 0.02 (n=7,823) | agrees | 0.3 |
-| Wear | Barcelona medium | 0.061 | 0.061 ± 0.013 (n=451) | agrees | 0.065 ± 0.001 (n=10,254) | agrees | 0.02 |
-| Wear | Barcelona hard | 0.055 | 0.055 ± 0.013 (n=481) | agrees | 0.057 ± 0.001 (n=24,219) | agrees | 0.02 |
-| Offset | Barcelona hard | 0.03 | 0.03 ± 0.16 (n=481) | agrees | 0.02 ± 0.02 (n=24,219) | agrees | 0.3 |
-| Pit loss | Barcelona | 23.38 | 23.38 ± 0.46 (n=84) | agrees | 23.21 ± 0.04 (n=2,264) | agrees | 1.5 |
-| Wear | Spielberg soft | 0.099 |  | no data | 0.099 ± 0.001 (n=9,257) | agrees | 0.02 |
-| Offset | Spielberg soft | -0.14 |  | no data | -0.13 ± 0.02 (n=9,257) | agrees | 0.3 |
-| Wear | Spielberg medium | 0.076 | 0.076 ± 0.008 (n=508) | agrees | 0.076 ± 0.001 (n=24,324) | agrees | 0.02 |
-| Wear | Spielberg hard | 0.077 | 0.077 ± 0.006 (n=735) | agrees | 0.077 ± 0.001 (n=10,583) | agrees | 0.02 |
-| Offset | Spielberg hard | 0.08 | 0.08 ± 0.16 (n=735) | agrees | 0.04 ± 0.02 (n=10,583) | agrees | 0.3 |
-| Pit loss | Spielberg | 21.51 | 21.51 ± 0.61 (n=68) | agrees | 21.32 ± 0.03 (n=2,616) | agrees | 1.5 |
-| Wear | Singapore soft | 0.105 | 0.015 ± 0.016 (n=83) | **differs** | 0.101 ± 0.001 (n=13,036) | agrees | 0.02 |
-| Offset | Singapore soft | -0.06 | 0.46 ± 0.27 (n=83) | unclear | -0.04 ± 0.02 (n=13,036) | agrees | 0.3 |
-| Wear | Singapore medium | 0.081 | 0.081 ± 0.024 (n=340) | agrees | 0.080 ± 0.001 (n=23,391) | agrees | 0.02 |
-| Wear | Singapore hard | 0.063 | 0.063 ± 0.011 (n=509) | agrees | 0.062 ± 0.001 (n=5,453) | agrees | 0.02 |
-| Offset | Singapore hard | 0.66 | 0.66 ± 0.29 (n=509) | agrees | 0.61 ± 0.03 (n=5,453) | agrees | 0.3 |
-| Pit loss | Singapore | 30.99 | 30.99 ± 0.84 (n=26) | agrees | 30.74 ± 0.04 (n=2,042) | agrees | 1.5 |
-| Wear | Suzuka soft | 0.144 | 0.148 ± 0.027 (n=51) | agrees | 0.173 ± 0.006 (n=3,956) | **differs** | 0.02 |
-| Offset | Suzuka soft | -0.19 | -0.17 ± 0.35 (n=51) | agrees | -0.41 ± 0.06 (n=3,956) | agrees | 0.3 |
-| Wear | Suzuka medium | 0.111 | 0.111 ± 0.017 (n=259) | agrees | 0.109 ± 0.002 (n=7,787) | agrees | 0.02 |
-| Wear | Suzuka hard | 0.094 | 0.094 ± 0.022 (n=523) | agrees | 0.090 ± 0.001 (n=23,277) | agrees | 0.02 |
-| Offset | Suzuka hard | -0.06 | -0.06 ± 0.23 (n=523) | agrees | -0.11 ± 0.03 (n=23,277) | agrees | 0.3 |
-| Pit loss | Suzuka | 22.74 | 22.74 ± 0.27 (n=63) | agrees | 22.69 ± 0.04 (n=2,437) | agrees | 1.5 |
-| Wear | Austin soft | 0.097 |  | no data | 0.098 ± 0.001 (n=10,413) | agrees | 0.02 |
-| Offset | Austin soft | -0.20 |  | no data | -0.25 ± 0.02 (n=10,413) | agrees | 0.3 |
-| Wear | Austin medium | 0.063 | 0.063 ± 0.018 (n=476) | agrees | 0.062 ± 0.001 (n=17,967) | agrees | 0.02 |
-| Wear | Austin hard | 0.038 | 0.038 ± 0.017 (n=614) | agrees | 0.038 ± 0.001 (n=9,430) | agrees | 0.02 |
-| Offset | Austin hard | 0.51 | 0.51 ± 0.19 (n=614) | agrees | 0.49 ± 0.02 (n=9,430) | agrees | 0.3 |
-| Pit loss | Austin | 21.13 | 21.13 ± 0.40 (n=54) | agrees | 20.83 ± 0.04 (n=1,959) | agrees | 1.5 |
-| Dirty air | within 1 s | 0.43 | 0.43 ± 0.05 (n=44,877) | agrees | 0.50 ± 0.01 (n=635,785) | agrees | 0.15 |
-| Dirty air | 1-2 s behind | 0.20 | 0.20 ± 0.03 (n=44,877) | agrees | 0.25 ± 0.00 (n=635,785) | agrees | 0.15 |
-| Caution | safety car | 0.58 | 0.58 ± 0.14 (n=109) | agrees | 0.55 ± 0.02 (n=1,288) | agrees | 0.1 |
-| Caution | VSC | 0.64 | 0.64 ± 0.14 (n=40) | agrees | 0.61 ± 0.01 (n=749) | agrees | 0.1 |
+| Wear | Hungaroring soft | 0.084 |  | no data | 0.088 ± 0.001 (n=13,842) | agrees | 0.02 |
+| Offset | Hungaroring soft | -0.16 |  | no data | -0.17 ± 0.02 (n=13,842) | agrees | 0.3 |
+| Wear | Hungaroring medium | 0.065 | 0.065 ± 0.012 (n=420) | agrees | 0.067 ± 0.001 (n=19,384) | agrees | 0.02 |
+| Wear | Hungaroring hard | 0.078 | 0.078 ± 0.011 (n=895) | agrees | 0.074 ± 0.001 (n=11,000) | agrees | 0.02 |
+| Offset | Hungaroring hard | -0.07 | -0.07 ± 0.21 (n=895) | agrees | -0.02 ± 0.02 (n=11,000) | agrees | 0.3 |
+| Pit loss | Hungaroring | 21.43 | 21.43 ± 0.54 (n=76) | agrees | 21.26 ± 0.04 (n=2,391) | agrees | 1.5 |
+| Wear | Monza soft | 0.082 |  | no data | 0.088 ± 0.003 (n=5,962) | agrees | 0.02 |
+| Offset | Monza soft | -0.17 |  | no data | -0.07 ± 0.05 (n=5,962) | agrees | 0.3 |
+| Wear | Monza medium | 0.063 | 0.063 ± 0.018 (n=251) | agrees | 0.074 ± 0.002 (n=5,786) | agrees | 0.02 |
+| Wear | Monza hard | 0.065 | 0.065 ± 0.020 (n=586) | agrees | 0.065 ± 0.001 (n=21,721) | agrees | 0.02 |
+| Offset | Monza hard | -0.08 | -0.08 ± 0.28 (n=586) | agrees | -0.02 ± 0.03 (n=21,721) | agrees | 0.3 |
+| Pit loss | Monza | 25.62 | 25.62 ± 0.38 (n=54) | agrees | 25.53 ± 0.04 (n=1,669) | agrees | 1.5 |
+| Wear | Barcelona soft | 0.078 | 0.078 ± 0.019 (n=348) | agrees | 0.087 ± 0.002 (n=10,850) | agrees | 0.02 |
+| Offset | Barcelona soft | -0.18 | -0.18 ± 0.23 (n=348) | agrees | -0.13 ± 0.03 (n=10,850) | agrees | 0.3 |
+| Wear | Barcelona medium | 0.061 | 0.061 ± 0.013 (n=451) | agrees | 0.072 ± 0.001 (n=10,318) | agrees | 0.02 |
+| Wear | Barcelona hard | 0.055 | 0.055 ± 0.013 (n=481) | agrees | 0.059 ± 0.001 (n=20,725) | agrees | 0.02 |
+| Offset | Barcelona hard | 0.03 | 0.03 ± 0.16 (n=481) | agrees | 0.06 ± 0.02 (n=20,725) | agrees | 0.3 |
+| Pit loss | Barcelona | 23.38 | 23.38 ± 0.46 (n=84) | agrees | 23.22 ± 0.04 (n=2,382) | agrees | 1.5 |
+| Wear | Spielberg soft | 0.099 |  | no data | 0.103 ± 0.002 (n=9,263) | agrees | 0.02 |
+| Offset | Spielberg soft | -0.14 |  | no data | -0.13 ± 0.02 (n=9,263) | agrees | 0.3 |
+| Wear | Spielberg medium | 0.076 | 0.076 ± 0.008 (n=508) | agrees | 0.079 ± 0.001 (n=24,250) | agrees | 0.02 |
+| Wear | Spielberg hard | 0.077 | 0.077 ± 0.006 (n=735) | agrees | 0.079 ± 0.001 (n=10,525) | agrees | 0.02 |
+| Offset | Spielberg hard | 0.08 | 0.08 ± 0.16 (n=735) | agrees | 0.05 ± 0.02 (n=10,525) | agrees | 0.3 |
+| Pit loss | Spielberg | 21.51 | 21.51 ± 0.61 (n=68) | agrees | 21.37 ± 0.03 (n=2,616) | agrees | 1.5 |
+| Wear | Singapore soft | 0.105 | 0.015 ± 0.016 (n=83) | **differs** | 0.104 ± 0.001 (n=13,047) | agrees | 0.02 |
+| Offset | Singapore soft | -0.06 | 0.46 ± 0.27 (n=83) | unclear | -0.05 ± 0.02 (n=13,047) | agrees | 0.3 |
+| Wear | Singapore medium | 0.081 | 0.081 ± 0.024 (n=340) | agrees | 0.082 ± 0.001 (n=23,252) | agrees | 0.02 |
+| Wear | Singapore hard | 0.063 | 0.063 ± 0.011 (n=509) | agrees | 0.062 ± 0.001 (n=5,586) | agrees | 0.02 |
+| Offset | Singapore hard | 0.66 | 0.66 ± 0.29 (n=509) | agrees | 0.63 ± 0.03 (n=5,586) | agrees | 0.3 |
+| Pit loss | Singapore | 30.99 | 30.99 ± 0.84 (n=26) | agrees | 30.79 ± 0.04 (n=2,047) | agrees | 1.5 |
+| Wear | Suzuka soft | 0.144 | 0.148 ± 0.027 (n=51) | agrees | 0.182 ± 0.007 (n=3,849) | **differs** | 0.02 |
+| Offset | Suzuka soft | -0.19 | -0.17 ± 0.35 (n=51) | agrees | -0.33 ± 0.06 (n=3,849) | agrees | 0.3 |
+| Wear | Suzuka medium | 0.111 | 0.111 ± 0.017 (n=259) | agrees | 0.117 ± 0.004 (n=7,623) | agrees | 0.02 |
+| Wear | Suzuka hard | 0.094 | 0.094 ± 0.022 (n=523) | agrees | 0.092 ± 0.001 (n=23,703) | agrees | 0.02 |
+| Offset | Suzuka hard | -0.06 | -0.06 ± 0.23 (n=523) | agrees | -0.04 ± 0.04 (n=23,703) | agrees | 0.3 |
+| Pit loss | Suzuka | 22.74 | 22.74 ± 0.27 (n=63) | agrees | 22.65 ± 0.04 (n=2,507) | agrees | 1.5 |
+| Wear | Austin soft | 0.097 |  | no data | 0.101 ± 0.002 (n=10,069) | agrees | 0.02 |
+| Offset | Austin soft | -0.20 |  | no data | -0.28 ± 0.02 (n=10,069) | agrees | 0.3 |
+| Wear | Austin medium | 0.063 | 0.063 ± 0.018 (n=476) | agrees | 0.063 ± 0.001 (n=17,921) | agrees | 0.02 |
+| Wear | Austin hard | 0.038 | 0.038 ± 0.017 (n=614) | agrees | 0.041 ± 0.001 (n=9,607) | agrees | 0.02 |
+| Offset | Austin hard | 0.51 | 0.51 ± 0.19 (n=614) | agrees | 0.44 ± 0.03 (n=9,607) | agrees | 0.3 |
+| Pit loss | Austin | 21.13 | 21.13 ± 0.40 (n=54) | agrees | 20.88 ± 0.04 (n=1,958) | agrees | 1.5 |
+| Dirty air | within 1 s | 0.43 | 0.43 ± 0.05 (n=44,877) | agrees | 0.50 ± 0.01 (n=635,825) | agrees | 0.15 |
+| Dirty air | 1-2 s behind | 0.20 | 0.20 ± 0.03 (n=44,877) | agrees | 0.26 ± 0.00 (n=635,825) | agrees | 0.15 |
+| Caution | safety car | 0.58 | 0.58 ± 0.14 (n=109) | agrees | 0.57 ± 0.02 (n=1,272) | agrees | 0.1 |
+| Caution | VSC | 0.64 | 0.64 ± 0.14 (n=40) | agrees | 0.61 ± 0.01 (n=746) | agrees | 0.1 |
 
 ### Overtaking
 
@@ -63,41 +63,41 @@ Chance of a pass per lap, for cars within 1.5 s at the start of it. Predicted: t
 
 | Group | Real chances | Seen | Predicted | | Simulated |
 |---|---|---|---|---|---|
-| Hungaroring | 534 | 8.6% | 8.9% | agrees | 12.3% |
-| Monza | 627 | 8.5% | 8.6% | agrees | 12.1% |
-| Barcelona | 592 | 16.2% | 15.8% | agrees | 17.9% |
-| Spielberg | 670 | 10.1% | 10.0% | agrees | 13.5% |
+| Hungaroring | 534 | 8.6% | 8.9% | agrees | 12.2% |
+| Monza | 627 | 8.5% | 8.6% | agrees | 13.1% |
+| Barcelona | 592 | 16.2% | 15.8% | agrees | 17.0% |
+| Spielberg | 670 | 10.1% | 10.0% | agrees | 13.6% |
 | Singapore | 740 | 5.7% | 5.9% | agrees | 16.2% |
-| Suzuka | 380 | 15.8% | 15.8% | agrees | 17.8% |
-| Austin | 415 | 15.7% | 15.1% | agrees | 22.5% |
-| Under 0.6 s behind | 1023 | 30.9% | 30.2% | agrees | 31.8% |
-| 0.6-1.0 s behind | 1567 | 5.6% | 6.2% | agrees | 5.7% |
-| 1.0-1.5 s behind | 1368 | 1.9% | 1.6% | agrees | 1.4% |
-| Slower than the car ahead | 1629 | 1.0% | 1.6% | unclear | 1.4% |
-| Up to 0.5 s a lap quicker | 1319 | 5.5% | 5.9% | agrees | 10.6% |
-| Over 0.5 s a lap quicker | 1010 | 33.9% | 32.2% | agrees | 43.7% |
+| Suzuka | 380 | 15.8% | 15.8% | agrees | 17.6% |
+| Austin | 415 | 15.7% | 15.1% | agrees | 22.3% |
+| Under 0.6 s behind | 1023 | 30.9% | 30.2% | agrees | 31.6% |
+| 0.6-1.0 s behind | 1567 | 5.6% | 6.2% | agrees | 5.9% |
+| 1.0-1.5 s behind | 1368 | 1.9% | 1.6% | agrees | 1.5% |
+| Slower than the car ahead | 1629 | 1.0% | 1.6% | unclear | 1.5% |
+| Up to 0.5 s a lap quicker | 1319 | 5.5% | 5.9% | agrees | 10.7% |
+| Over 0.5 s a lap quicker | 1010 | 33.9% | 32.2% | agrees | 43.2% |
 
 ## Section 7 targets
 
 | Race | Lap time error | Bias | Without bias | Winning time | Real | Error |
 |---|---|---|---|---|---|---|
-| Hungaroring 2024 | 0.55% pass | -0.10% | 0.55% | 5871 s | 5882 s | -0.18% pass |
-| Monza 2024 | 0.54% pass | +0.02% | 0.54% | 4485 s | 4481 s | +0.11% pass |
-| Barcelona 2024 | 0.56% pass | -0.00% | 0.56% | 5305 s | 5300 s | +0.09% pass |
-| Spielberg 2024 | 0.63% pass | +0.16% | 0.61% | 5042 s | 5063 s | -0.42% pass |
-| Singapore 2024 | 0.51% pass | -0.04% | 0.51% | 6084 s | 6053 s | +0.52% pass |
-| Suzuka 2024 | 0.67% pass | -0.22% | 0.65% | 5153 s | 6864 s | -24.92% **miss** |
-| Austin 2024 | 0.46% pass | -0.10% | 0.46% | 5571 s | 5710 s | safety car, not compared |
+| Hungaroring 2024 | 0.55% pass | -0.08% | 0.56% | 5870 s | 5882 s | -0.21% pass |
+| Monza 2024 | 0.56% pass | +0.04% | 0.56% | 4487 s | 4481 s | +0.13% pass |
+| Barcelona 2024 | 0.56% pass | +0.01% | 0.56% | 5307 s | 5300 s | +0.13% pass |
+| Spielberg 2024 | 0.64% pass | +0.17% | 0.61% | 5043 s | 5063 s | -0.40% pass |
+| Singapore 2024 | 0.52% pass | -0.01% | 0.52% | 6085 s | 6053 s | +0.53% pass |
+| Suzuka 2024 | 0.68% pass | -0.21% | 0.66% | 5152 s | 6864 s | -24.94% **miss** |
+| Austin 2024 | 0.48% pass | -0.08% | 0.47% | 5571 s | 5710 s | safety car, not compared |
 
 | Race | Stops: simulated | Real | Share by stops | Rank correlation | In range |
 |---|---|---|---|---|---|
-| Hungaroring 2024 | 2 | 2 | 1: 3%, 2: 90%, 3: 7% | 0.83 | 19 of 19 |
-| Monza 2024 | 1 | 1 | 1: 72%, 2: 28% | 0.79 | 17 of 19 |
-| Barcelona 2024 | 2 | 2 | 1: 17%, 2: 80%, 3: 3% | 0.79 | 18 of 20 |
+| Hungaroring 2024 | 2 | 2 | 2: 92%, 3: 8% | 0.83 | 19 of 19 |
+| Monza 2024 | 1 | 1 | 1: 60%, 2: 40% | 0.78 | 17 of 19 |
+| Barcelona 2024 | 2 | 2 | 1: 7%, 2: 90%, 3: 3% | 0.79 | 18 of 20 |
 | Spielberg 2024 | 2 | 2 | 2: 87%, 3: 13% | 0.51 | 16 of 20 |
-| Singapore 2024 | 2 | 1 | 1: 39%, 2: 61% | 0.80 | 18 of 19 |
-| Suzuka 2024 | 2 | 2 | 1: 13%, 2: 81%, 3: 6% | 0.80 | 17 of 17 |
-| Austin 2024 | 1 | 1 | 1: 50%, 2: 46%, 3: 4% | 0.76 | 19 of 19 |
+| Singapore 2024 | 2 | 1 | 1: 38%, 2: 62% | 0.80 | 18 of 19 |
+| Suzuka 2024 | 2 | 2 | 1: 9%, 2: 85%, 3: 6% | 0.80 | 17 of 17 |
+| Austin 2024 | 1 | 1 | 1: 49%, 2: 47%, 3: 4% | 0.77 | 19 of 19 |
 
 | Target | Result | |
 |---|---|---|
@@ -105,7 +105,7 @@ Chance of a pass per lap, for cars within 1.5 s at the start of it. Predicted: t
 | Rank correlation at least 0.6 | 0.76 | pass |
 | 80-97% of finishes in the 5th-95th percentile range | 93% | pass |
 | Safety cars per race within 25% of 0.58 | 0.57 (-1%) | pass |
-| VSCs per race within 25% of 0.45 | 0.43 (-4%) | pass |
-| Retirements, % of starters within 25% of 11.12 | 11.81 (+6%) | pass |
+| VSCs per race within 25% of 0.45 | 0.44 (-4%) | pass |
+| Retirements, % of starters within 25% of 11.12 | 11.82 (+6%) | pass |
 
-Finishes outside the range: Monza: HUL (P17, simulated P6-P16), STR (P19, simulated P8-P18); Catalunya: TSU (P19, simulated P9-P19), SAR (P20, simulated P10-P19); Spielberg: NOR (P20, simulated P1-P6), RUS (P1, simulated P2-P8), LEC (P11, simulated P1-P8), ALO (P18, simulated P7-P16); Singapore: MAG (P19, simulated P8-P17).
+Finishes outside the range: Monza: HUL (P17, simulated P6-P16), STR (P19, simulated P8-P18); Catalunya: TSU (P19, simulated P9-P18), SAR (P20, simulated P10-P19); Spielberg: NOR (P20, simulated P1-P6), RUS (P1, simulated P2-P8), LEC (P11, simulated P1-P8), ALO (P18, simulated P7-P16); Singapore: MAG (P19, simulated P8-P17).

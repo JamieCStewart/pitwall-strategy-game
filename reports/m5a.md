@@ -1,7 +1,7 @@
 # M5a: more dry tracks (in progress)
 
-Spielberg, Singapore, Suzuka and Austin are playable. **M5a is not finished.** Two model questions need the
-user, and the fresh 2025 test has not been run.
+Spielberg, Singapore, Suzuka and Austin are playable. **M5a is not finished.** Softs are still used
+too often, the user has not yet reviewed the tracks, and the fresh 2025 test has not been run.
 
 ## Acceptance criteria
 
@@ -10,7 +10,7 @@ user, and the fresh 2025 test has not been run.
 | Evidence for each new track reviewed by the user | **Waiting.** `m5a-tracks.md`. The tracks were built before the review, as the user asked for as much progress as possible |
 | Old and new parameters compared | Done: new values kept, see below |
 | Section 8 complete at all seven tracks | Built, and tests play a race at each. **Maps need the user's eye:** `m5a/new-tracks.png` |
-| Always-push, always-conserve and random lose at each new track | Pass at three. **Singapore misses:** always conserving, with stops to suit, costs only 0.39 ± 0.21 places |
+| Always-push, always-conserve and random lose at each new track | Pass at all four |
 | Report says whether any track has an obvious best plan | See below |
 | Fresh 2025 test run once | **Not run.** Its races are not downloaded. It should wait until the model is final |
 | User plays each new track | **Waiting** |
@@ -22,56 +22,58 @@ user, and the fresh 2025 test has not been run.
 - **Suzuka:** two stops and by far the highest wear. Passing is about average, not hard as the plan assumed.
 - **Austin:** two stops in 2023 and one in 2024, with the easiest passing.
 
-## Question 1: softs are too good where teams avoided them
+## Softs where teams avoided them
 
-Teams rarely used softs at most of these tracks, so there are too few laps to fit them and the model borrows
-from other tracks. The borrowed soft is as good as a medium or better, so rivals use it heavily.
+Teams rarely used softs at most of these tracks, so there are too few laps to fit them. The user chose to assume
+that they wear slightly quicker there. They now wear at least 1.3 times as fast as mediums, as Barcelona's 1.28
+suggests. This changes Singapore (0.031 to 0.105 s a lap) and Spielberg (0.068 to 0.099) most, Suzuka a
+little, and Hungaroring and Monza hardly at all. **Austin's softs do not change:** the wear borrowed from other tracks was
+already 1.5 times the medium's.
 
-| Track | Real cars that used softs | Simulated soft stints per car |
-|---|---|---|
-| Barcelona (own data) | 98% | 1.0 |
-| Hungaroring | 25% | 1.2 |
-| Monza | 2% | 0.7 |
-| Spielberg | 8% | 2.2 |
-| Singapore | 26% | 1.7 |
-| Suzuka | 48% | 0.8 |
-| Austin | 8% | 0.8 |
+| Track | Real cars that used softs | Rivals planning softs: before | Now | Soft stints per car now |
+|---|---|---|---|---|
+| Barcelona (own data) | 98% | 63% | 63% | 1.0 |
+| Hungaroring | 25% | 72% | 69% | 1.1 |
+| Monza | 2% | 60% | 57% | 0.7 |
+| Spielberg | 8% | 100% | 63% | 0.8 |
+| Singapore | 26% | 100% | 75% | 0.9 |
+| Suzuka | 48% | 63% | 51% | 0.6 |
+| Austin | 8% | 63% | 67% | 0.8 |
 
-- **Singapore is worst.** Its 83 soft laps suggest softs hardly wear. The model prefers two stops (86% of
-  simulated cars), while 89% of real cars stopped once in 2024.
-- Borrowing the soft's wear relative to the medium was tried and does not help.
-- With softs unavailable, the quickest plan matches the usual real one at Singapore (one stop) and Spielberg
-  (two). Austin splits about evenly between one and two stops.
+**Softs are still used too often** everywhere but Barcelona and Suzuka. At Singapore the assumed wear also disagrees with the 83
+real soft laps (0.015 ± 0.016 s a lap), as intended: only cars whose softs lasted kept them on.
 
-## Question 2: the data shows no tyre cliff
+## The tyre cliff
 
-On 342 clean 2023-2024 laps beyond the assumed cliff (96 stints, seven tracks), lap times rose by
--0.006 ± 0.018 s more per lap than ordinary wear. The model assumes 0.3 s. This is a one-off analysis.
-
-**Caution:** teams keep a set out only when it is still working, so this understates any real cliff. In M4 a
-later cliff also made one stop too common at Barcelona. The cliff has not been changed.
+Laps past the old assumed cliff showed no cliff (342 laps, -0.006 ± 0.018 s more per lap than ordinary wear). The
+user chose to place it by the longest stints instead. It now starts at 90% of the median of the five longest stints
+on that tyre at that track. At 100%, a medium-hard one-stop was best too often at Barcelona and Suzuka.
+Its size, 0.3 s per lap, is still assumed.
 
 ## Balance
 
-200 races a strategy, against 1,000 in M4, so ± is about twice as large. Tables: `m5a-balance.md`.
+200 races a strategy, against 1,000 in M4, so ± is about twice as large. Tables: `m5a-balance.md`. Pushing now
+wears tyres at 3.2x, not 3.0x, as it paid for too long at Austin.
 
-- **Spielberg, Suzuka:** no obvious best plan (best in at most 23% and 27% of races).
-- **Austin:** medium-hard leads with 32%, soft-medium-medium has 24%.
-- **Singapore:** medium-soft is best in 46%. That rests on the soft described above.
+- **Always-push, always-conserve and random lose at every track,** Singapore included.
+- **Hungaroring, Spielberg, Suzuka, Austin:** no obvious best plan (best in at most 21-24% of races).
+- **Barcelona:** a medium-hard one-stop is best in 33% (28% before), though nobody did it in 2023-2024.
+- **Singapore:** medium-soft is best in 39% (46% before) and medium-hard in 28%.
 - **Monza:** still a one-stop race, as in M4.
 
 ## Realism on the 2024 training races
 
-`m5a-training-check.md`, 400 races each. Lap times pass at all seven tracks. Stop counts match at 5 of 7,
-missing Singapore and Austin (two simulated, one real). Overall rank correlation is 0.76, though Spielberg's
-is 0.51. Safety car, VSC and retirement rates pass.
+`m5a-training-check.md`, 400 races each. Lap times pass at all seven tracks. Stop counts match at 6 of 7, up
+from 5: Austin now matches, narrowly (49% one stop, 47% two). Singapore still misses, though one-stops rose from
+14% to 38%. Overall rank correlation is 0.76, though Spielberg's is 0.51. Safety car, VSC and retirement rates pass.
 
 - **Suzuka 2024's winning time misses by 25%** because the real time includes a red flag stoppage. The spec
   leaves out only races with a safety car.
-- In simulated races the measured wear of softs differs from the model's at four tracks, probably because rivals run them past
-  the cliff.
+- In simulated races the measured wear of softs differs from the model's at Suzuka only, down from four tracks.
 
 ## Old and new parameters
+
+This compares the full refit with M4, before the soft and cliff changes, which altered only tyre values.
 
 Everything measured only on 2023-2024 at the first three tracks is identical. The rest moved little, and is
 listed in `DECISIONS.md`. The 2025 values now leave out the new tracks' 2025 races.
