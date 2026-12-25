@@ -20,5 +20,7 @@ When the full data is used again: refit the wear spread on every track with two 
 
 ## Softs are still used too often (M5a)
 
-Making thinly evidenced softs wear at least 1.3 times as fast as mediums helped at Singapore and Spielberg, but
-hardly at Hungaroring, Monza and Austin, where the borrowed wear was already about that high. Evidence: `reports/m5a.md`.
+Three attempts: borrowing the soft's wear relative to the medium (no help), wearing thin softs at least 1.3 times as
+fast as mediums (helped at Singapore and Spielberg), then 1.3 times the borrowed wear as well (helped at Hungaroring,
+Monza and Austin). They remain too common at Spielberg, Singapore, Austin and Monza. Rivals also share out plans
+within a few seconds of each other fairly evenly, so slower soft plans still get used. Evidence: `reports/m5a.md`.

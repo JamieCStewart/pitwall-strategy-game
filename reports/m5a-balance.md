@@ -8,16 +8,16 @@ Pace modes: push -0.5 s a lap, 3.2x wear; conserve +0.6 s a lap, 0.7x wear.
 
 | Track | Strategy | Places lost | Seconds lost | |
 |---|---|---|---|---|
-| Hungaroring | Always push, AI's stops | +7.32 ± 0.38 | usually lapped | loses |
-| Hungaroring | Always push, stops to suit | +7.31 ± 0.38 | usually lapped | loses |
-| Hungaroring | Always conserve, AI's stops | +2.51 ± 0.21 | +13.7 ± 1.2 | loses |
-| Hungaroring | Always conserve, stops to suit | +2.25 ± 0.21 | +12.7 ± 1.2 | loses |
-| Hungaroring | Random stops, tyres and modes | +7.25 ± 0.38 | usually lapped | loses |
-| Monza | Always push, AI's stops | +7.47 ± 0.40 | usually lapped | loses |
-| Monza | Always push, stops to suit | +7.43 ± 0.40 | usually lapped | loses |
-| Monza | Always conserve, AI's stops | +2.29 ± 0.18 | +10.5 ± 0.8 | loses |
-| Monza | Always conserve, stops to suit | +1.78 ± 0.23 | +8.4 ± 0.9 | loses |
-| Monza | Random stops, tyres and modes | +7.13 ± 0.39 | +35.3 ± 3.7 | loses |
+| Hungaroring | Always push, AI's stops | +7.14 ± 0.38 | usually lapped | loses |
+| Hungaroring | Always push, stops to suit | +7.14 ± 0.38 | usually lapped | loses |
+| Hungaroring | Always conserve, AI's stops | +2.69 ± 0.19 | +15.3 ± 1.2 | loses |
+| Hungaroring | Always conserve, stops to suit | +2.13 ± 0.21 | +12.7 ± 1.4 | loses |
+| Hungaroring | Random stops, tyres and modes | +7.16 ± 0.38 | usually lapped | loses |
+| Monza | Always push, AI's stops | +7.82 ± 0.41 | usually lapped | loses |
+| Monza | Always push, stops to suit | +7.80 ± 0.40 | usually lapped | loses |
+| Monza | Always conserve, AI's stops | +2.56 ± 0.20 | +11.5 ± 0.9 | loses |
+| Monza | Always conserve, stops to suit | +2.14 ± 0.23 | +9.6 ± 1.0 | loses |
+| Monza | Random stops, tyres and modes | +7.55 ± 0.39 | +39.4 ± 3.5 | loses |
 | Barcelona | Always push, AI's stops | +7.43 ± 0.39 | usually lapped | loses |
 | Barcelona | Always push, stops to suit | +7.43 ± 0.39 | usually lapped | loses |
 | Barcelona | Always conserve, AI's stops | +3.96 ± 0.25 | +20.0 ± 1.2 | loses |
@@ -33,16 +33,16 @@ Pace modes: push -0.5 s a lap, 3.2x wear; conserve +0.6 s a lap, 0.7x wear.
 | Singapore | Always conserve, AI's stops | +1.79 ± 0.17 | +11.0 ± 1.1 | loses |
 | Singapore | Always conserve, stops to suit | +0.94 ± 0.27 | +6.1 ± 1.6 | loses |
 | Singapore | Random stops, tyres and modes | +7.30 ± 0.37 | +49.6 ± 5.1 | loses |
-| Suzuka | Always push, AI's stops | +7.67 ± 0.39 | usually lapped | loses |
-| Suzuka | Always push, stops to suit | +7.67 ± 0.39 | usually lapped | loses |
-| Suzuka | Always conserve, AI's stops | +2.17 ± 0.19 | +11.1 ± 1.0 | loses |
-| Suzuka | Always conserve, stops to suit | +1.45 ± 0.21 | +6.7 ± 1.1 | loses |
-| Suzuka | Random stops, tyres and modes | +7.44 ± 0.39 | +47.1 ± 4.4 | loses |
-| Austin | Always push, AI's stops | +7.61 ± 0.39 | usually lapped | loses |
-| Austin | Always push, stops to suit | +7.37 ± 0.38 | +57.3 ± 3.4 | loses |
-| Austin | Always conserve, AI's stops | +3.02 ± 0.20 | +15.7 ± 1.1 | loses |
-| Austin | Always conserve, stops to suit | +2.73 ± 0.22 | +13.3 ± 1.1 | loses |
-| Austin | Random stops, tyres and modes | +6.75 ± 0.36 | +45.6 ± 3.6 | loses |
+| Suzuka | Always push, AI's stops | +7.64 ± 0.39 | usually lapped | loses |
+| Suzuka | Always push, stops to suit | +7.64 ± 0.39 | usually lapped | loses |
+| Suzuka | Always conserve, AI's stops | +2.27 ± 0.20 | +11.2 ± 0.9 | loses |
+| Suzuka | Always conserve, stops to suit | +1.45 ± 0.22 | +7.9 ± 1.0 | loses |
+| Suzuka | Random stops, tyres and modes | +7.44 ± 0.38 | +47.9 ± 3.7 | loses |
+| Austin | Always push, AI's stops | +7.62 ± 0.40 | usually lapped | loses |
+| Austin | Always push, stops to suit | +7.34 ± 0.38 | +59.9 ± 2.9 | loses |
+| Austin | Always conserve, AI's stops | +3.40 ± 0.21 | +18.4 ± 1.1 | loses |
+| Austin | Always conserve, stops to suit | +2.98 ± 0.24 | +16.0 ± 1.1 | loses |
+| Austin | Random stops, tyres and modes | +6.90 ± 0.37 | +48.4 ± 3.4 | loses |
 
 ## How much modes are worth
 
@@ -50,13 +50,13 @@ The best mix conserves early in a stint and pushes at its end, as worked out for
 
 | Track | Strategy | Places lost | Seconds lost | On paper |
 |---|---|---|---|---|
-| Hungaroring | Best mix of modes on paper | -0.30 ± 0.10 | -2.3 ± 0.5 | -2.8 s |
-| Monza | Best mix of modes on paper | +0.08 ± 0.12 | +0.1 ± 0.5 | -1.6 s |
+| Hungaroring | Best mix of modes on paper | -0.24 ± 0.08 | -1.3 ± 0.4 | -2.8 s |
+| Monza | Best mix of modes on paper | +0.12 ± 0.12 | +0.3 ± 0.4 | -1.6 s |
 | Barcelona | Best mix of modes on paper | -0.09 ± 0.11 | -1.0 ± 0.7 | -3.6 s |
 | Spielberg | Best mix of modes on paper | -0.44 ± 0.12 | -2.9 ± 0.6 | -2.7 s |
 | Singapore | Best mix of modes on paper | -0.21 ± 0.08 | -1.4 ± 0.5 | -2.7 s |
-| Suzuka | Best mix of modes on paper | -0.30 ± 0.12 | -2.0 ± 0.6 | -2.5 s |
-| Austin | Best mix of modes on paper | -0.21 ± 0.08 | -0.9 ± 0.4 | -2.0 s |
+| Suzuka | Best mix of modes on paper | -0.09 ± 0.13 | -1.4 ± 0.6 | -2.5 s |
+| Austin | Best mix of modes on paper | -0.20 ± 0.07 | -1.2 ± 0.4 | -2.0 s |
 
 ## Is there an obvious best plan?
 
@@ -64,19 +64,18 @@ Each quick plan, followed whatever happens (stops still come forward under a cau
 
 | Track | Plan | Places against AI plans | Seconds | Best in |
 |---|---|---|---|---|
-| Hungaroring | S-M-M | -0.44 ± 0.34 | -2.2 ± 1.7 | 21% |
-| Hungaroring | M-H-M | -0.42 ± 0.31 | -1.9 ± 1.2 | 16% |
-| Hungaroring | S-M-S | -0.29 ± 0.34 | -2.0 ± 1.6 | 13% |
-| Hungaroring | S-M-H | -0.20 ± 0.33 | -1.4 ± 1.6 | 10% |
-| Hungaroring | M-H-H | -0.03 ± 0.30 | +0.5 ± 1.4 | 15% |
-| Hungaroring | S-S-H | -0.15 ± 0.34 | +0.5 ± 1.5 | 13% |
-| Hungaroring | S-S-M-S | +1.19 ± 0.40 | +6.6 ± 2.3 | 12% |
-| Monza | M-H | -0.93 ± 0.34 | -4.1 ± 1.4 | 37% |
-| Monza | S-H | -0.84 ± 0.34 | -3.4 ± 1.7 | 36% |
-| Monza | S-H-H | +1.04 ± 0.37 | +4.3 ± 1.6 | 10% |
-| Monza | M-H-H | +1.30 ± 0.36 | +4.9 ± 1.7 | 7% |
-| Monza | S-S-H | +1.45 ± 0.36 | +5.1 ± 1.5 | 4% |
-| Monza | S-M-H | +1.34 ± 0.36 | +5.5 ± 1.6 | 5% |
+| Hungaroring | M-H-M | -0.74 ± 0.22 | -4.8 ± 1.4 | 22% |
+| Hungaroring | M-H-H | -0.25 ± 0.27 | -2.4 ± 1.6 | 16% |
+| Hungaroring | S-M-M | -0.65 ± 0.30 | -3.1 ± 1.9 | 26% |
+| Hungaroring | S-M-H | -0.40 ± 0.30 | -0.5 ± 1.7 | 20% |
+| Hungaroring | H-M-M-M | +1.06 ± 0.32 | +4.9 ± 2.1 | 9% |
+| Hungaroring | M-H-H-M | +1.43 ± 0.33 | +5.9 ± 1.9 | 7% |
+| Monza | M-H | -0.99 ± 0.40 | -3.7 ± 1.5 | 49% |
+| Monza | S-H | -0.09 ± 0.34 | +1.1 ± 1.6 | 26% |
+| Monza | M-H-H | +1.75 ± 0.38 | +6.9 ± 1.8 | 7% |
+| Monza | M-H-M | +1.88 ± 0.38 | +7.8 ± 1.7 | 6% |
+| Monza | S-H-H | +1.95 ± 0.45 | +7.9 ± 1.8 | 8% |
+| Monza | S-M-H | +2.19 ± 0.43 | +8.2 ± 1.8 | 4% |
 | Barcelona | S-H-H | -0.25 ± 0.24 | -3.2 ± 1.3 | 14% |
 | Barcelona | M-H-H | +0.17 ± 0.21 | -0.6 ± 1.0 | 11% |
 | Barcelona | S-S-H | +0.21 ± 0.27 | -0.4 ± 1.2 | 9% |
@@ -97,20 +96,19 @@ Each quick plan, followed whatever happens (stops still come forward under a cau
 | Singapore | M-H | -1.35 ± 0.32 | -4.8 ± 1.8 | 28% |
 | Singapore | M-H-M | +1.30 ± 0.40 | +6.6 ± 1.9 | 6% |
 | Singapore | S-M-H | +2.01 ± 0.41 | +9.4 ± 2.0 | 3% |
-| Suzuka | M-H-H | -0.53 ± 0.29 | -3.5 ± 1.5 | 19% |
-| Suzuka | S-H-H | -0.74 ± 0.31 | -3.4 ± 1.6 | 20% |
-| Suzuka | M-H-M | -0.15 ± 0.26 | -1.5 ± 1.5 | 15% |
-| Suzuka | S-M-H | +0.11 ± 0.31 | +1.6 ± 1.9 | 8% |
-| Suzuka | S-S-H | +0.38 ± 0.34 | +4.5 ± 1.6 | 9% |
-| Suzuka | M-H | -0.42 ± 0.30 | -1.7 ± 1.4 | 23% |
-| Suzuka | S-H-H-H | +1.55 ± 0.34 | +9.3 ± 2.0 | 6% |
-| Austin | M-H | -0.62 ± 0.24 | -2.6 ± 1.4 | 24% |
-| Austin | S-M-M | -0.20 ± 0.21 | -0.3 ± 1.1 | 23% |
-| Austin | S-M-S | +0.23 ± 0.24 | +0.7 ± 1.1 | 16% |
-| Austin | M-S | -0.05 ± 0.36 | -0.5 ± 1.6 | 19% |
-| Austin | S-H | +0.46 ± 0.34 | +3.7 ± 1.8 | 9% |
-| Austin | M-H-M | +0.61 ± 0.24 | +3.3 ± 1.6 | 5% |
-| Austin | S-M-M-M | +2.11 ± 0.31 | +12.4 ± 1.8 | 4% |
+| Suzuka | M-H-H | -0.60 ± 0.28 | -4.2 ± 1.4 | 20% |
+| Suzuka | S-H-H | -0.57 ± 0.27 | -3.0 ± 1.8 | 19% |
+| Suzuka | M-H-M | -0.20 ± 0.26 | -0.8 ± 1.4 | 15% |
+| Suzuka | S-M-H | +0.14 ± 0.29 | +2.3 ± 1.8 | 10% |
+| Suzuka | M-H | -0.39 ± 0.37 | -2.5 ± 1.6 | 30% |
+| Suzuka | M-H-H-H | +1.66 ± 0.37 | +9.6 ± 1.9 | 6% |
+| Austin | M-H | -1.06 ± 0.33 | -3.8 ± 1.4 | 41% |
+| Austin | S-M-M | -0.36 ± 0.31 | +1.3 ± 1.5 | 23% |
+| Austin | M-H-M | -0.07 ± 0.30 | +2.8 ± 1.7 | 12% |
+| Austin | S-M-H | +0.50 ± 0.29 | +6.2 ± 1.5 | 8% |
+| Austin | S-M-S | +0.71 ± 0.27 | +7.2 ± 1.5 | 7% |
+| Austin | M-H-H | +0.70 ± 0.29 | +7.8 ± 1.8 | 5% |
+| Austin | S-M-M-M | +1.75 ± 0.31 | +13.6 ± 2.1 | 3% |
 
 ## Medium or hard?
 
@@ -118,14 +116,14 @@ The same stops after a first stint on softs, with hards in place of mediums. Neg
 
 | Track | Stops | Cliff | Places | Seconds | Hards finish higher |
 |---|---|---|---|---|---|
-| Hungaroring | 1 | as fitted | -1.94 ± 0.23 | -11.2 ± 0.7 | 81% |
-| Hungaroring | 2 | as fitted | +0.30 ± 0.13 | +2.1 ± 0.6 | 41% |
-| Hungaroring | 1 | same cliff | +1.00 ± 0.18 | +6.5 ± 0.4 | 29% |
-| Hungaroring | 2 | same cliff | +0.44 ± 0.12 | +2.9 ± 0.6 | 39% |
-| Monza | 1 | as fitted | -3.79 ± 0.36 | -18.4 ± 0.8 | 92% |
-| Monza | 2 | as fitted | -0.66 ± 0.16 | -2.6 ± 0.5 | 66% |
-| Monza | 1 | same cliff | -0.26 ± 0.10 | -1.2 ± 0.2 | 55% |
-| Monza | 2 | same cliff | -0.28 ± 0.08 | -1.2 ± 0.2 | 59% |
+| Hungaroring | 1 | as fitted | -1.96 ± 0.26 | -13.8 ± 0.9 | 78% |
+| Hungaroring | 2 | as fitted | +0.17 ± 0.15 | +2.4 ± 0.7 | 43% |
+| Hungaroring | 1 | same cliff | +0.68 ± 0.12 | +5.7 ± 0.8 | 31% |
+| Hungaroring | 2 | same cliff | +0.40 ± 0.14 | +3.9 ± 0.7 | 39% |
+| Monza | 1 | as fitted | -4.47 ± 0.37 | -22.6 ± 1.0 | 91% |
+| Monza | 2 | as fitted | -0.54 ± 0.16 | -2.3 ± 0.7 | 59% |
+| Monza | 1 | same cliff | -0.12 ± 0.06 | -1.4 ± 0.2 | 54% |
+| Monza | 2 | same cliff | -0.36 ± 0.11 | -1.7 ± 0.5 | 60% |
 | Barcelona | 1 | as fitted | -3.33 ± 0.30 | -21.1 ± 0.8 | 90% |
 | Barcelona | 2 | as fitted | -0.55 ± 0.12 | -3.0 ± 0.5 | 64% |
 | Barcelona | 1 | same cliff | -0.47 ± 0.10 | -2.9 ± 0.2 | 66% |
@@ -138,11 +136,11 @@ The same stops after a first stint on softs, with hards in place of mediums. Neg
 | Singapore | 2 | as fitted | +2.30 ± 0.23 | +14.6 ± 1.5 | 12% |
 | Singapore | 1 | same cliff | +1.57 ± 0.22 | +9.4 ± 0.9 | 21% |
 | Singapore | 2 | same cliff | +2.33 ± 0.23 | +14.7 ± 1.5 | 12% |
-| Suzuka | 1 | as fitted | -4.39 ± 0.43 | -30.9 ± 1.2 | 88% |
-| Suzuka | 2 | as fitted | -1.81 ± 0.22 | -11.1 ± 1.1 | 81% |
-| Suzuka | 1 | same cliff | -1.25 ± 0.21 | -9.2 ± 0.8 | 73% |
-| Suzuka | 2 | same cliff | -1.39 ± 0.19 | -8.7 ± 0.9 | 81% |
-| Austin | 1 | as fitted | +0.78 ± 0.20 | +4.2 ± 0.7 | 30% |
-| Austin | 2 | as fitted | +1.68 ± 0.22 | +9.4 ± 1.3 | 21% |
-| Austin | 1 | same cliff | +0.85 ± 0.18 | +4.9 ± 0.7 | 31% |
-| Austin | 2 | same cliff | +1.62 ± 0.20 | +9.9 ± 1.0 | 21% |
+| Suzuka | 1 | as fitted | -3.62 ± 0.42 | -28.2 ± 1.4 | 83% |
+| Suzuka | 2 | as fitted | -1.59 ± 0.22 | -10.2 ± 1.1 | 78% |
+| Suzuka | 1 | same cliff | -0.84 ± 0.16 | -8.0 ± 0.6 | 69% |
+| Suzuka | 2 | same cliff | -1.41 ± 0.20 | -9.0 ± 1.0 | 80% |
+| Austin | 1 | as fitted | -1.59 ± 0.24 | -9.8 ± 1.2 | 78% |
+| Austin | 2 | as fitted | +2.04 ± 0.31 | +11.8 ± 1.5 | 22% |
+| Austin | 1 | same cliff | +0.30 ± 0.16 | +2.6 ± 0.8 | 41% |
+| Austin | 2 | same cliff | +1.93 ± 0.31 | +10.2 ± 1.3 | 22% |
