@@ -373,8 +373,9 @@ CAVEATS = [
     "Three test races are a sanity check, not proof, and **no longer a fully independent one**. The"
     " first run, in `m3-validation.md`, prompted two changes: wear now varies between races, and"
     " rivals try every close number of stops. The assumed tyre cliff was then moved earlier, on"
-    " 2023-2024 evidence but with the 2025 results known. Nothing was fitted to the 2025 races, and"
-    " the model was committed before this was run.",
+    " 2023-2024 evidence but with the 2025 results known, and in M5a later again, to the longest"
+    " stints of 2023-2024. Nothing was fitted to the 2025 races, and the model was committed before"
+    " this was run.",
     "",
 ]
 

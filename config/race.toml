@@ -41,5 +41,5 @@ grid_gap_s = 0.15               # time between grid slots
 [modes]                         # push, normal, conserve. Tuned in M4 so that pushing pays for about four
                                 # laps at a time and no mode wins a race (see reports/m4-balance.md)
 lap_time_s = [-0.5, 0.0, 0.6]
-tyre_wear = [3.0, 1.0, 0.7]
+tyre_wear = [3.2, 1.0, 0.7]
 slow_lap_chance = [1.25, 1.0, 0.8]

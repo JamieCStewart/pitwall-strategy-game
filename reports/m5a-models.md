@@ -11,11 +11,8 @@ Surprising signs or sizes. These are left as fitted.
 - Hungaroring HARD offset is -0.0735 ± 0.15, outside 0 to 1.5 (within two standard errors)
 - Hungaroring: MEDIUM wears more slowly than HARD (0.065 against 0.078 s per lap)
 - Monza HARD offset is -0.0816 ± 0.2, outside 0 to 1.5 (within two standard errors)
-- Monza: the assumed SOFT cliff comes later than MEDIUM
 - Monza: MEDIUM wears more slowly than HARD (0.063 against 0.065 s per lap)
-- Spielberg: SOFT wears more slowly than MEDIUM (0.068 against 0.076 s per lap)
 - Spielberg: MEDIUM wears more slowly than HARD (0.076 against 0.077 s per lap)
-- Singapore: SOFT wears more slowly than MEDIUM (0.031 against 0.081 s per lap)
 - Suzuka HARD offset is -0.0648 ± 0.17, outside 0 to 1.5 (within two standard errors)
 
 ## Tyres
@@ -24,27 +21,27 @@ Surprising signs or sizes. These are left as fitted.
 
 | Track | Compound | Clean laps | Start vs medium (s) | Wear (s per lap) | Cliff from lap (assumed) | Source |
 |---|---|---|---|---|---|---|
-| Hungaroring | Soft | 18 | -0.16 ± 0.11 | 0.081 ± 0.027 | 20 | pooled |
-| Hungaroring | Medium | 420 | 0 (reference) | 0.065 ± 0.008 | 25 | fitted |
-| Hungaroring | Hard | 895 | -0.07 ± 0.15 | 0.078 ± 0.010 | 33 | fitted |
-| Monza | Soft | 1 | -0.17 ± 0.11 | 0.082 ± 0.027 | 20 | pooled |
-| Monza | Medium | 251 | 0 (reference) | 0.063 ± 0.013 | 19 | fitted |
-| Monza | Hard | 586 | -0.08 ± 0.20 | 0.065 ± 0.019 | 33 | fitted |
+| Hungaroring | Soft | 18 | -0.16 ± 0.11 | 0.105 | 25 | assumed |
+| Hungaroring | Medium | 420 | 0 (reference) | 0.065 ± 0.008 | 27 | fitted |
+| Hungaroring | Hard | 895 | -0.07 ± 0.15 | 0.078 ± 0.010 | 35 | fitted |
+| Monza | Soft | 1 | -0.17 ± 0.11 | 0.107 | 19 | assumed |
+| Monza | Medium | 251 | 0 (reference) | 0.063 ± 0.013 | 21 | fitted |
+| Monza | Hard | 586 | -0.08 ± 0.20 | 0.065 ± 0.019 | 34 | fitted |
 | Barcelona | Soft | 348 | -0.18 ± 0.16 | 0.078 ± 0.016 | 22 | fitted |
-| Barcelona | Medium | 451 | 0 (reference) | 0.061 ± 0.012 | 26 | fitted |
-| Barcelona | Hard | 481 | 0.03 ± 0.12 | 0.055 ± 0.011 | 29 | fitted |
-| Spielberg | Soft | 6 | -0.14 ± 0.09 | 0.068 ± 0.022 | 20 | pooled |
-| Spielberg | Medium | 508 | 0 (reference) | 0.076 ± 0.006 | 24 | fitted |
-| Spielberg | Hard | 735 | 0.08 ± 0.12 | 0.077 ± 0.005 | 29 | fitted |
-| Singapore | Soft | 83 | -0.06 ± 0.11 | 0.031 ± 0.014 | 20 | pooled |
-| Singapore | Medium | 340 | 0 (reference) | 0.081 ± 0.022 | 28 | fitted |
-| Singapore | Hard | 509 | 0.66 ± 0.20 | 0.063 ± 0.008 | 41 | fitted |
-| Suzuka | Soft | 51 | -0.19 ± 0.12 | 0.124 ± 0.020 | 12 | pooled |
-| Suzuka | Medium | 259 | 0 (reference) | 0.111 ± 0.012 | 18 | fitted |
-| Suzuka | Hard | 523 | -0.06 ± 0.17 | 0.094 ± 0.021 | 23 | fitted |
-| Austin | Soft | 8 | -0.20 ± 0.13 | 0.097 ± 0.032 | 20 | pooled |
-| Austin | Medium | 476 | 0 (reference) | 0.063 ± 0.017 | 25 | fitted |
-| Austin | Hard | 614 | 0.51 ± 0.13 | 0.038 ± 0.016 | 30 | fitted |
+| Barcelona | Medium | 451 | 0 (reference) | 0.061 ± 0.012 | 24 | fitted |
+| Barcelona | Hard | 481 | 0.03 ± 0.12 | 0.055 ± 0.011 | 32 | fitted |
+| Spielberg | Soft | 6 | -0.14 ± 0.09 | 0.099 | 24 | assumed |
+| Spielberg | Medium | 508 | 0 (reference) | 0.076 ± 0.006 | 26 | fitted |
+| Spielberg | Hard | 735 | 0.08 ± 0.12 | 0.077 ± 0.005 | 30 | fitted |
+| Singapore | Soft | 83 | -0.06 ± 0.11 | 0.105 | 30 | assumed |
+| Singapore | Medium | 340 | 0 (reference) | 0.081 ± 0.022 | 32 | fitted |
+| Singapore | Hard | 509 | 0.66 ± 0.20 | 0.063 ± 0.008 | 37 | fitted |
+| Suzuka | Soft | 51 | -0.19 ± 0.12 | 0.162 | 12 | assumed |
+| Suzuka | Medium | 259 | 0 (reference) | 0.111 ± 0.012 | 19 | fitted |
+| Suzuka | Hard | 523 | -0.06 ± 0.17 | 0.094 ± 0.021 | 26 | fitted |
+| Austin | Soft | 8 | -0.20 ± 0.13 | 0.126 | 25 | assumed |
+| Austin | Medium | 476 | 0 (reference) | 0.063 ± 0.017 | 27 | fitted |
+| Austin | Hard | 614 | 0.51 ± 0.13 | 0.038 ± 0.016 | 34 | fitted |
 
 ### If the fuel assumption is wrong
 
@@ -52,25 +49,25 @@ Wear in seconds per lap, refitted with other fuel effects:
 
 | Track | Compound | 0.025 s/kg | 0.03 s/kg | 0.035 s/kg |
 |---|---|---|---|---|
-| Hungaroring | Soft | 0.077 | 0.081 | 0.084 |
+| Hungaroring | Soft | 0.100 | 0.105 | 0.110 |
 | Hungaroring | Medium | 0.059 | 0.065 | 0.071 |
 | Hungaroring | Hard | 0.070 | 0.078 | 0.086 |
-| Monza | Soft | 0.079 | 0.082 | 0.086 |
+| Monza | Soft | 0.102 | 0.107 | 0.112 |
 | Monza | Medium | 0.056 | 0.063 | 0.071 |
 | Monza | Hard | 0.055 | 0.065 | 0.075 |
 | Barcelona | Soft | 0.078 | 0.078 | 0.079 |
 | Barcelona | Medium | 0.054 | 0.061 | 0.069 |
 | Barcelona | Hard | 0.046 | 0.055 | 0.063 |
-| Spielberg | Soft | 0.065 | 0.068 | 0.071 |
+| Spielberg | Soft | 0.092 | 0.099 | 0.106 |
 | Spielberg | Medium | 0.070 | 0.076 | 0.081 |
 | Spielberg | Hard | 0.069 | 0.077 | 0.085 |
-| Singapore | Soft | 0.036 | 0.031 | 0.027 |
+| Singapore | Soft | 0.100 | 0.105 | 0.110 |
 | Singapore | Medium | 0.077 | 0.081 | 0.085 |
 | Singapore | Hard | 0.055 | 0.063 | 0.071 |
-| Suzuka | Soft | 0.114 | 0.124 | 0.135 |
+| Suzuka | Soft | 0.148 | 0.162 | 0.176 |
 | Suzuka | Medium | 0.105 | 0.111 | 0.116 |
 | Suzuka | Hard | 0.084 | 0.094 | 0.104 |
-| Austin | Soft | 0.093 | 0.097 | 0.101 |
+| Austin | Soft | 0.120 | 0.126 | 0.132 |
 | Austin | Medium | 0.059 | 0.063 | 0.067 |
 | Austin | Hard | 0.031 | 0.038 | 0.045 |
 
