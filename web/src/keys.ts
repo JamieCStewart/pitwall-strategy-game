@@ -12,6 +12,9 @@ export const KEYS: CarKeys[] = [
   { pit: ["U", "I", "O"], cancel: "P", mode: ["J", "K", "L"] },
 ];
 
+/** Keys that change what is on screen, and never the race. */
+export const VIEW_KEYS = { map: "T", strip: "G" };
+
 /** The order a key gives, or null if it means nothing now. It allows only what the buttons do. */
 export function orderFor(key: string, cars: MyCar[]): Order | null {
   const pressed = key.toUpperCase();

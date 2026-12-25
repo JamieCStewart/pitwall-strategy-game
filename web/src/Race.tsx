@@ -3,17 +3,19 @@ import { advance, type Advanced, type Order, type RaceStart, type SetupInfo, typ
 import { CarPanel } from "./CarPanel";
 import { addLaps } from "./chart";
 import { GapChart } from "./GapChart";
-import { KEYS, orderFor } from "./keys";
+import { KEYS, orderFor, VIEW_KEYS } from "./keys";
+import { PitWindow } from "./PitWindow";
 import { chunk, Playback } from "./playback";
+import { Tabs } from "./Tabs";
 import { Tower } from "./Tower";
 import { type MapHandle, TrackMap } from "./TrackMap";
 
 const SPEEDS = [1, 2, 4];
 const TITLES = { green: "Track clear", safety_car: "SAFETY CAR", vsc: "VIRTUAL SAFETY CAR" };
 const PAUSES = {
-  safety_car: "Safety car. Paused so that you can react: stops cost less now.",
-  vsc: "Virtual safety car. Paused so that you can react: stops cost less now.",
-  compound: "Paused: a car still needs a second compound.",
+  safety_car: "Stops are cheaper while it’s out.",
+  vsc: "Stops are cheaper until it ends.",
+  compound: "One of your cars still hasn’t used a second compound.",
 };
 
 interface Props {
@@ -26,8 +28,12 @@ export function Race({ setup, race, onFinish }: Props) {
   const track = setup.tracks.find((t) => t.id === race.track)!;
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
+  const [main, setMain] = useState<"window" | "track">("window");
+  const [strip, setStrip] = useState<"gaps" | "log">("gaps");
   const [autoPause, setAutoPause] = useState(true);
-  const [notice, setNotice] = useState("Ready. Press Start, or give orders first.");
+  const [notice, setNotice] = useState(
+    race.view.step === 0 ? "On the grid." : "",
+  );
   const [problem, setProblem] = useState("");
   // What is on screen lags the server's last word by up to a fifth of a second. The tower and log
   // follow the screen; the car panels show the last word, since that is what an order would meet.
@@ -136,7 +142,10 @@ export function Race({ setup, race, onFinish }: Props) {
         event.preventDefault();
         if (!live.current.over) play(!live.current.playing);
       } else if (["1", "2", "4"].includes(event.key)) changeSpeed(Number(event.key));
-      else if (!event.repeat && !live.current.over) {
+      else if (event.repeat) return;
+      else if (event.key.toUpperCase() === VIEW_KEYS.map) setMain((v) => (v === "window" ? "track" : "window"));
+      else if (event.key.toUpperCase() === VIEW_KEYS.strip) setStrip((v) => (v === "gaps" ? "log" : "gaps"));
+      else if (!live.current.over) {
         const wanted = orderFor(event.key, cars.current);
         if (wanted) live.current.orders.push(wanted);
       }
@@ -156,11 +165,16 @@ export function Race({ setup, race, onFinish }: Props) {
     >
       <header className={`top ${shown.status}`}>
         <b className="lap">
-          Lap {shown.lap}/{track.laps}
+          Lap {shown.lap}
+          <span>/{track.laps}</span>
         </b>
+        <span className="where">{track.name}</span>
         <b className="status" role="status">
           {TITLES[shown.status]}
         </b>
+        <p className={problem ? "notice problem" : "notice"} aria-live="polite">
+          {problem || notice || (playing ? "" : "Paused. You can still give orders.")}
+        </p>
         <div className="row">
           {shown.over ? (
             <button key="result" className="go" autoFocus onClick={onFinish}>
@@ -189,20 +203,61 @@ export function Race({ setup, race, onFinish }: Props) {
           </label>
         </div>
       </header>
-      <p className={problem ? "notice problem" : "notice"} aria-live="polite">
-        {problem || notice || (playing ? "" : "Paused. Orders you give now take effect at once.")}
-      </p>
       <Tower setup={setup} view={shown} />
       <div className="middle">
-        <TrackMap ref={map} track={track} setup={setup} view={shown} status={shown.status} />
-        <GapChart setup={setup} gaps={gaps} laps={track.laps} cautions={shown.cautions} mine={mine} />
-        <ol className="log" aria-label="Event log" tabIndex={0}>
-          {log.map((e, i) => (
-            <li key={`${e.step}-${e.text}-${i}`} className={e.kind}>
-              <span>Lap {e.lap}</span> {e.text}
-            </li>
-          ))}
-        </ol>
+        <section className="panel stage">
+          <div className="panel-head">
+            <Tabs
+              label="Main view"
+              tabs={[
+                ["window", "Pit window"],
+                ["track", "Track"],
+              ]}
+              chosen={main}
+              onChoose={setMain}
+              hint={VIEW_KEYS.map}
+            />
+            <span className="quiet">
+              Rings show where you’d rejoin
+            </span>
+          </div>
+          {main === "window" ? (
+            <PitWindow ref={map} setup={setup} view={shown} />
+          ) : (
+            <TrackMap ref={map} track={track} setup={setup} view={shown} status={shown.status} />
+          )}
+        </section>
+        <section className="panel strip">
+          <div className="panel-head">
+            <Tabs
+              label="Race history"
+              tabs={[
+                ["gaps", "Gaps"],
+                ["log", "Race log"],
+              ]}
+              chosen={strip}
+              onChoose={setStrip}
+              hint={VIEW_KEYS.strip}
+            />
+            {strip === "gaps" && log[0] && (
+              <span className="quiet latest">
+                Lap {log[0].lap}: {log[0].text}
+              </span>
+            )}
+          </div>
+          {strip === "gaps" ? (
+            <GapChart setup={setup} gaps={gaps} laps={track.laps} cautions={shown.cautions} mine={mine} height={148} />
+          ) : (
+            <ol className="log" aria-label="Event log" tabIndex={0}>
+              {log.length === 0 && <li className="quiet">Nothing yet.</li>}
+              {log.map((e, i) => (
+                <li key={`${e.step}-${e.text}-${i}`} className={e.kind}>
+                  <span>Lap {e.lap}</span> {e.text}
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
       </div>
       <div className="panels">
         {latest.mine.map((m, i) => (
@@ -210,6 +265,7 @@ export function Race({ setup, race, onFinish }: Props) {
             key={m.car}
             setup={setup}
             mine={m}
+            index={i}
             keys={KEYS[i]!}
             tower={latest.cars.find((c) => c.car === m.car)!}
             onOrder={order}

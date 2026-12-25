@@ -24,6 +24,18 @@ test("a full race can be played", async ({ page }) => {
   await page.keyboard.press("r");
   await expect(cars.first().locator(".pit-status")).toContainText("Can pit this lap");
 
+  // The pit window and the track share a panel, and each shows where both cars would rejoin.
+  const ghosts = page.locator('.ghost[visibility="visible"]');
+  await expect(page.locator("svg.window")).toBeVisible();
+  await expect(ghosts).toHaveCount(2);
+  await page.keyboard.press("t");
+  await expect(page.locator("svg.map")).toBeVisible();
+  await expect(ghosts).toHaveCount(2);
+  await page.getByRole("tab", { name: "Pit window" }).click();
+  await page.keyboard.press("g");
+  await expect(page.locator(".log")).toBeVisible();
+  await page.keyboard.press("g");
+
   await page.keyboard.press("Space");
   await page.keyboard.press("4");
   await page.keyboard.press("j");
@@ -38,6 +50,7 @@ test("a full race can be played", async ({ page }) => {
     const now = Number((await lap.innerText()).match(/\d+/)![0]);
     if (!ordered && now >= 20) {
       ordered = true;
+      expect(await page.locator(".tower .meter").count()).toBeGreaterThan(10);
       await page.keyboard.press("e");
       await page.keyboard.press("o");
     } else if (!reloaded && now >= 35) {
@@ -57,5 +70,10 @@ test("a full race can be played", async ({ page }) => {
   expect(await page.locator(".moments li").count()).toBeGreaterThan(0);
   await expect(page.locator(".results tbody tr")).toHaveCount(20);
   await expect(page.locator(".results tr.own")).toHaveCount(2);
+  await expect(page.locator(".outcome .mine")).toHaveCount(2);
+  await expect(page.locator(".places path.reach")).toHaveCount(20);
+  await page.getByRole("tab", { name: "Gaps by lap" }).click();
+  await expect(page.locator(".gaps")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
   expect(errors).toEqual([]);
 });
