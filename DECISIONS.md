@@ -144,3 +144,16 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   left out of cliff ages.
 - **Suzuka's outline may turn through nothing** rather than a full circle, because the track crosses itself.
 - **The command-line race test uses another seed.** After the refit, NOR retires early with the old one.
+
+## Screen redesign
+
+- **The pit window is the main view of the race screen, with the track map on a tab beside it** (user decision).
+  It is a circle of time in which one turn is one lap. The leader stays at the top, so cars move only when gaps
+  change; turning with the cars would mean a full turn every two seconds at 4x.
+- **Ghosts show where each car would be after a normal stop**, in the pit window and on the map. The server sends how
+  much of a lap a stop costs, and the browser only draws it. "In traffic" means within the same 2 s as dirty air.
+- **Pace is seconds a lap against the middle of the field on the same laps**, averaged over up to four laps since a
+  car's last stop. Laps with a start, stop or caution are left out, and a lap counts once half the field has
+  finished it. It uses only lap times, which every real team can see.
+- **The player's two cars have their own colours everywhere**, since team-mates share a team colour.
+- **No font is bundled.** The screen uses IBM Plex Sans or Inter if installed, and otherwise the system font.

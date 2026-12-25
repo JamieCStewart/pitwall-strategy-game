@@ -57,6 +57,7 @@ function App() {
       <Results
         id={race.id}
         setup={setup}
+        track={setup.tracks.find((t) => t.id === race.track)!.name}
         laps={setup.tracks.find((t) => t.id === race.track)!.laps}
         mine={race.view.mine.map((m) => m.car)}
         onAgain={() => {

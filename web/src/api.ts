@@ -9,6 +9,7 @@ export interface Track {
   points: [number, number][];
   pit_entry: number;
   pit_exit: number;
+  pit_loss_s: number;
   steps_per_second: number;
 }
 export interface Team {
@@ -35,6 +36,9 @@ export interface TowerCar {
   in_pit: boolean;
   out: boolean;
   dirty_air: boolean;
+  /** Seconds a lap against the middle of the field on recent laps. Negative is quicker. */
+  pace_s: number | null;
+  last_lap_s: number | null;
 }
 export interface Rejoin {
   position: number;
@@ -43,6 +47,8 @@ export interface Rejoin {
   behind: number | null;
   gap_behind_s: number | null;
   loss_s: number;
+  loss_laps: number;
+  traffic: boolean;
 }
 export type Rule = "met" | "planned" | "note" | "warn" | "urgent" | "last" | "broken";
 export interface MyCar {
@@ -79,6 +85,8 @@ export interface RaceEvent {
 export interface View {
   step: number;
   clock_s: number;
+  /** How long a lap takes at the moment. */
+  lap_s: number;
   lap: number;
   status: Status;
   over: boolean;
@@ -118,6 +126,7 @@ export interface ResultRow {
   retired: boolean;
   disqualified: boolean;
   stops: number;
+  best_lap_s: number | null;
   stints: { compound: number; from_lap: number; to_lap: number }[];
 }
 export interface Moment {
@@ -130,6 +139,8 @@ export interface Results {
   rows: ResultRow[];
   events: RaceEvent[];
   moments: Moment[];
+  /** Place on the grid, then at the end of each lap, by car. */
+  places: number[][];
   gaps: number[][];
   cautions: Caution[];
 }

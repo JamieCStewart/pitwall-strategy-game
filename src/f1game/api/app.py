@@ -69,6 +69,7 @@ def setup_info() -> dict[str, Any]:
                 "points": drawn.points.round(1).tolist(),
                 "pit_entry": params.pit.entry_fraction,
                 "pit_exit": params.pit.exit_fraction,
+                "pit_loss_s": params.pit.loss_s,
                 # How many steps make a second on screen at normal speed.
                 "steps_per_second": params.nominal_lap_s / LAP_ON_SCREEN_S / params.step_s,
             }

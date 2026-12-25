@@ -1,5 +1,5 @@
 import type { MyCar, Order, SetupInfo, TowerCar } from "./api";
-import { lapTime, LETTERS, MODES } from "./format";
+import { CAR_COLOURS, lapTime, LETTERS, MODES } from "./format";
 import type { CarKeys } from "./keys";
 import { Tyre } from "./Tyre";
 
@@ -7,6 +7,7 @@ interface Props {
   setup: SetupInfo;
   mine: MyCar;
   tower: TowerCar;
+  index: number;
   keys: CarKeys;
   onOrder: (order: Order) => void;
 }
@@ -55,15 +56,14 @@ function RuleWarning({ mine }: { mine: MyCar }) {
   }
 }
 
-export function CarPanel({ setup, mine, tower, keys, onOrder }: Props) {
+export function CarPanel({ setup, mine, tower, index, keys, onOrder }: Props) {
   const name = (car: number | null) => (car === null ? "" : setup.cars[car]!.name);
-  const colour = setup.teams.find((t) => t.id === setup.cars[mine.car]!.team)?.colour;
   const active = mine.pit.state === "open" || mine.pit.state === "missed";
   const { rejoin } = mine;
   const single = mine.used.length < 2;
   const sameAgain = single && mine.order >= 0 && mine.used.includes(mine.order);
   return (
-    <section className="car" aria-label={name(mine.car)} style={{ borderTopColor: colour }}>
+    <section className="car" aria-label={name(mine.car)} style={{ borderTopColor: CAR_COLOURS[index] }}>
       <header>
         <h2>{name(mine.car)}</h2>
         <b className="place">{tower.out ? "OUT" : `P${tower.position}`}</b>
@@ -84,7 +84,7 @@ export function CarPanel({ setup, mine, tower, keys, onOrder }: Props) {
                 disabled={!active}
                 onClick={() => onOrder({ car: mine.car, pit: compound })}
               >
-                Pit <Tyre compound={compound} /> <kbd>{keys.pit[compound]}</kbd>
+                <Tyre compound={compound} /> <kbd>{keys.pit[compound]}</kbd>
               </button>
             ))}
             <button
@@ -101,10 +101,13 @@ export function CarPanel({ setup, mine, tower, keys, onOrder }: Props) {
             <dd>
               {rejoin ? (
                 <>
-                  <b>P{rejoin.position}</b>
-                  {rejoin.ahead !== null && `, ${rejoin.gap_ahead_s!.toFixed(1)} s behind ${name(rejoin.ahead)}`}
-                  {rejoin.behind !== null && `, ${rejoin.gap_behind_s!.toFixed(1)} s clear of ${name(rejoin.behind)}`}
-                  <small> (costs about {rejoin.loss_s.toFixed(0)} s)</small>
+                  <b className={rejoin.traffic ? "amber" : "clear"}>
+                    P{rejoin.position}, {rejoin.traffic ? "in traffic" : "clear air"}
+                  </b>
+                  <br />
+                  {rejoin.ahead !== null && `${rejoin.gap_ahead_s!.toFixed(1)} s behind ${name(rejoin.ahead)}`}
+                  {rejoin.ahead !== null && rejoin.behind !== null && ", "}
+                  {rejoin.behind !== null && `${rejoin.gap_behind_s!.toFixed(1)} s clear of ${name(rejoin.behind)}`}
                 </>
               ) : (
                 "–"
@@ -112,7 +115,7 @@ export function CarPanel({ setup, mine, tower, keys, onOrder }: Props) {
             </dd>
             {mine.queue_s > 0 && (
               <>
-                <dt>Both together</dt>
+                <dt>Double stop</dt>
                 <dd className="amber">would wait {mine.queue_s.toFixed(1)} s for the other car</dd>
               </>
             )}
