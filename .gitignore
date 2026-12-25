@@ -228,4 +228,5 @@ __marimo__/
 # Web app
 web/node_modules/
 web/dist/
+web/dist-static/
 web/test-results/

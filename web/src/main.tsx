@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { getRace, getSetup, type RaceStart, type SetupInfo } from "./api";
+import { getRace, getSetup, HOSTED, type RaceStart, type SetupInfo } from "./api";
 import { Race } from "./Race";
 import { Results } from "./Results";
 import { Setup } from "./Setup";
@@ -32,7 +32,11 @@ function App() {
         }
         setSetup(info);
       } catch {
-        setProblem("The game server is not answering. Is it still running?");
+        setProblem(
+          HOSTED
+            ? "The game could not be loaded. Check your connection and reload the page."
+            : "The game server is not answering. Is it still running?",
+        );
       }
     })();
   }, []);

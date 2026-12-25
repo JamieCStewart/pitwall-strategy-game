@@ -1,4 +1,5 @@
-// What the server sends (see src/f1game/api). The browser shows it and never works out a result.
+// What the server sends (see src/f1game/api). The screen shows it and never works out a result.
+// The hosted game has no server: src/game/ takes its place, and answers in the same form.
 
 export type Status = "green" | "safety_car" | "vsc";
 
@@ -160,12 +161,19 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
   return (await answer.json()) as T;
 }
 
-export const getSetup = () => call<SetupInfo>("/setup");
-export const getRace = (id: string) => call<RaceStart>(`/races/${id}`);
-export const getResults = (id: string) => call<Results>(`/races/${id}/results`);
-export const createRace = (race: { track: string; team: string; tyres: number[] }) =>
-  call<RaceStart>("/races", race);
-export const advance = (
-  id: string,
-  request: { expected_step: number; steps: number; orders: Order[]; pause_on_caution: boolean },
-) => call<Advanced>(`/races/${id}/advance`, request);
+type NewRace = { track: string; team: string; tyres: number[] };
+type Request = { expected_step: number; steps: number; orders: Order[]; pause_on_caution: boolean };
+
+/** Whether this is the hosted game. Fixed when it is built, so each build holds only what it uses. */
+export const HOSTED = import.meta.env.MODE === "static";
+const races = () => import("./game/races");
+
+export const getSetup = async () => (HOSTED ? (await races()).getSetup() : call<SetupInfo>("/setup"));
+export const getRace = async (id: string) =>
+  HOSTED ? (await races()).getRace(id) : call<RaceStart>(`/races/${id}`);
+export const getResults = async (id: string) =>
+  HOSTED ? (await races()).getResults(id) : call<Results>(`/races/${id}/results`);
+export const createRace = async (race: NewRace) =>
+  HOSTED ? (await races()).createRace(race) : call<RaceStart>("/races", race);
+export const advance = async (id: string, request: Request) =>
+  HOSTED ? (await races()).advance(id, request) : call<Advanced>(`/races/${id}/advance`, request);

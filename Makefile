@@ -7,7 +7,7 @@ check:  ## Run every check
 	uv run pytest
 	cd web && npm ci --silent && npm run check
 
-race-test:  ## Play a full race in a real browser
+race-test:  ## Play a full race in a real browser, on the server and in the hosted build
 	cd web && npm run build && npx playwright test --trace off
 
 fix:  ## Apply automatic formatting and lint fixes
