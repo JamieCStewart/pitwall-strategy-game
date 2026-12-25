@@ -38,6 +38,8 @@ class Traffic:
 class ModelConfig:
     tracks: list[str]
     training_years: list[int]
+    held_out: list[str]
+    """Tracks whose later races are kept for testing, playable or not."""
     base_lap_year: int
     fuel: Fuel
     tyres: Tyres
@@ -56,6 +58,7 @@ def load_model_config(path: Path = ROOT / "config" / "models.toml") -> ModelConf
     return ModelConfig(
         tracks=raw["tracks"],
         training_years=raw["training_years"],
+        held_out=raw["held_out"],
         base_lap_year=raw["base_lap_year"],
         fuel=Fuel(**raw["fuel"]),
         tyres=Tyres(**raw["tyres"]),

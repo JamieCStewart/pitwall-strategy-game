@@ -18,6 +18,7 @@ from f1game.ai.strategies import choose_rivals
 from f1game.engine import advance, classify, next_stop_lap, start_race, visible
 from f1game.engine.params import COMPOUNDS, GREEN, SAFETY_CAR, VSC, RaceParams
 from f1game.engine.state import IN_BOX, NO_CHANGE, ON_TRACK, RaceState
+from f1game.models.config import load_model_config
 from f1game.models.race_params import race_params
 
 STATUS = {SAFETY_CAR: "SC", VSC: "VSC"}
@@ -142,7 +143,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("track", choices=["Hungaroring", "Monza", "Catalunya"])
+    parser.add_argument("track", choices=load_model_config().tracks)
     parser.add_argument("--year", type=int, default=2025, help="whose cars and drivers to use")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--car", help="a driver to follow, such as NOR")

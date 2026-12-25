@@ -20,9 +20,10 @@ from f1game.balance import (
     random_plan,
 )
 from f1game.engine.params import CONSERVE, HARD, MEDIUM, NORMAL, PUSH
+from f1game.models.config import load_model_config
 from f1game.models.race_params import race_params
 
-TRACKS = ["Hungaroring", "Monza", "Catalunya"]
+TRACKS = load_model_config().tracks
 
 
 @pytest.mark.parametrize("track", TRACKS)

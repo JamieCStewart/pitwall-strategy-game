@@ -2,13 +2,21 @@ from dataclasses import replace
 
 import httpx
 
+from f1game.ingest.__main__ import chosen_races
 from f1game.ingest.checks import Check, run_checks
 from f1game.ingest.clean import Tables
 from f1game.ingest.client import DownloadError, OpenF1Client, RawStore
-from f1game.ingest.config import ReportConfig, load_config, load_report_config, load_small_config
+from f1game.ingest.config import (
+    ReportConfig,
+    load_config,
+    load_held_back,
+    load_report_config,
+    load_small_config,
+)
 from f1game.ingest.download import fetch_all
 from f1game.ingest.races import RawRace
 from f1game.ingest.summary import RaceSummary, combined_report, summarise, track_verdict
+from f1game.models.config import load_model_config
 from tests.conftest import FIXTURES, refuse
 
 CONFIG = ReportConfig(["Monza"], [2023, 2024], [2025], 800, 300, 150, 2)
@@ -121,3 +129,15 @@ def test_the_small_download_takes_only_what_it_lists() -> None:
     assert not wants("Austin", 2025) and not wants("Baku", 2024)
     client = OpenF1Client(RawStore(FIXTURES), load_config()[0], httpx.MockTransport(refuse))
     assert list(fetch_all(client, (2024,), wanted=lambda session: False)) == []
+
+
+def test_fresh_test_races_are_only_downloaded_when_asked_for() -> None:
+    ordinary, final = chosen_races(None, False), chosen_races(None, True)
+    held = load_held_back()
+    for track in held.tracks:
+        session = {"circuit_short_name": track, "year": 2025}
+        assert not ordinary(session) and final(session)
+        assert ordinary({**session, "year": 2024})
+    assert ordinary({"circuit_short_name": "Baku", "year": 2025})
+    # The fit must leave out the same races, in case they have been downloaded.
+    assert held.tracks == load_model_config().held_out

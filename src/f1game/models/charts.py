@@ -62,8 +62,16 @@ def draw_all(models: Models, config: ModelConfig, folder: Path) -> None:
 
 
 def _panels(count: int, height: float, **options: Any) -> tuple[Figure, list[Axes]]:  # noqa: ANN401
-    figure, axes = plt.subplots(1, count, figsize=(12, height), layout="constrained", **options)
-    return figure, list(np.atleast_1d(axes))
+    """Up to four charts to a row."""
+    columns = min(count, 4)
+    rows = -(-count // columns)
+    figure, grid = plt.subplots(
+        rows, columns, figsize=(12, height * rows), layout="constrained", squeeze=False, **options
+    )
+    axes = list(grid.flat)
+    for spare in axes[count:]:
+        spare.set_visible(False)
+    return figure, axes[:count]
 
 
 def _track_residuals(models: Models, track: str) -> pl.DataFrame:
@@ -156,7 +164,12 @@ def pace(models: Models) -> Figure:
 
 def residual_charts(models: Models, config: ModelConfig) -> Figure:
     figure, grid = plt.subplots(
-        2, len(config.tracks), figsize=(12, 6.4), layout="constrained", sharex="row", sharey="row"
+        2,
+        len(config.tracks),
+        figsize=(4 * len(config.tracks), 6.4),
+        layout="constrained",
+        sharex="row",
+        sharey="row",
     )
     for column, track in enumerate(config.tracks):
         laps = _track_residuals(models, track).filter(pl.col("error_s").is_finite())

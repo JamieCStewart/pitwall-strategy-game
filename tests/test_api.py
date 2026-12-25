@@ -14,8 +14,9 @@ from f1game.api.app import create_app
 from f1game.api.game import Game, Setup
 from f1game.api.track_map import build_map, load_map
 from f1game.engine import visible
-from f1game.engine.params import HARD, MEDIUM, SAFETY_CAR
+from f1game.engine.params import HARD, MEDIUM, SAFETY_CAR, Floats
 from f1game.engine.state import NO_CHANGE
+from f1game.models.config import load_model_config
 from f1game.models.race_params import race_params
 
 NEW = {"track": "Catalunya", "team": "McLaren", "tyres": [1, 2], "seed": 5}
@@ -54,7 +55,15 @@ def game(laps: int = 66, tyres: tuple[int, int] = (MEDIUM, HARD), safety_car: fl
 
 def test_setup_lists_what_the_first_screen_needs(client: TestClient) -> None:
     info = client.get("/api/setup").json()
-    assert [t["name"] for t in info["tracks"]] == ["Barcelona", "Hungaroring", "Monza"]
+    assert [t["name"] for t in info["tracks"]] == [
+        "Barcelona",
+        "Hungaroring",
+        "Monza",
+        "Spielberg",
+        "Singapore",
+        "Suzuka",
+        "Austin",
+    ]
     assert len(info["teams"]) == 10 and len(info["cars"]) == 20
     assert all(len(t["drivers"]) == 2 for t in info["teams"])
 
@@ -207,7 +216,16 @@ def test_a_planned_stop_for_another_tyre_ends_the_warning() -> None:
 
 
 @pytest.mark.parametrize(
-    ("track", "length_m"), [("Catalunya", 4657), ("Hungaroring", 4381), ("Monza", 5793)]
+    ("track", "length_m"),
+    [
+        ("Catalunya", 4657),
+        ("Hungaroring", 4381),
+        ("Monza", 5793),
+        ("Spielberg", 4318),
+        ("Singapore", 4940),
+        ("Suzuka", 5807),
+        ("Austin", 5513),
+    ],
 )
 def test_cars_on_the_map_slow_for_corners(track: str, length_m: float) -> None:
     drawn = load_map(track)
@@ -217,6 +235,22 @@ def test_cars_on_the_map_slow_for_corners(track: str, length_m: float) -> None:
     assert np.corrcoef(moved, drawn.speed)[0, 1] > 0.98
     assert drawn.length_m == pytest.approx(length_m, rel=0.05)
     assert drawn.lap_s == pytest.approx(race_params(track, 2025).base_lap_s, rel=0.12)
+
+
+@pytest.mark.parametrize("track", load_model_config().tracks)
+def test_only_suzuka_crosses_over_itself(track: str) -> None:
+    a = load_map(track).points[::3]
+    b = np.roll(a, -1, axis=0)
+
+    def side(p: Floats, q: Floats, r: Floats) -> Floats:
+        return np.sign(
+            (q[..., 0] - p[..., 0]) * (r[..., 1] - p[..., 1])
+            - (q[..., 1] - p[..., 1]) * (r[..., 0] - p[..., 0])
+        )
+
+    p, q, r, s = a[:, None], b[:, None], a[None], b[None]
+    crossing = (side(p, q, r) * side(p, q, s) < 0) & (side(r, s, p) * side(r, s, q) < 0)
+    assert np.triu(crossing).sum() == (track == "Suzuka")
 
 
 def test_an_outline_that_does_not_turn_full_circle_is_refused() -> None:
@@ -246,7 +280,7 @@ def test_gaps_arrive_lap_by_lap_and_match_the_result() -> None:
 
 
 def test_a_race_can_be_played_and_explained_at_every_track(client: TestClient) -> None:
-    for track in ("Catalunya", "Hungaroring", "Monza"):
+    for track in load_model_config().tracks:
         race = start(client, track=track)
         step, over = 0, False
         while not over:

@@ -11,6 +11,7 @@ import numpy as np
 import polars as pl
 
 from f1game.models.config import ModelConfig
+from f1game.models.data import forced_visits
 from f1game.models.estimate import (
     Array,
     Estimate,
@@ -227,8 +228,11 @@ def _tyre_estimate(
 
 
 def cliff_age(laps: pl.DataFrame, compound: str, track: str, config: ModelConfig) -> Estimate:
+    # A stint cut short by a forced visit says nothing about how long the tyre lasts.
+    cut = laps.join(forced_visits(laps), on=["session_key", "driver_number", "lap"], how="semi")
     stints = (
-        laps.filter(pl.col("compound") == compound)
+        laps.join(cut, on=["session_key", "driver_number", "stint"], how="anti")
+        .filter(pl.col("compound") == compound)
         .group_by("circuit", "session_key", "driver_number", "stint")
         .agg(pl.col("tyre_age").max())
     )

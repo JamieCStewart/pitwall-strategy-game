@@ -17,3 +17,8 @@ Wear now varies between races by 17% ± 5% (one standard deviation), measured on
   all dry 2025 races it was 0.46 ± 0.21, against 0.58 in the model.
 
 When the full data is used again: refit the wear spread on every track with two dry training races.
+
+## Borrowed softs and the assumed cliff (M5a)
+
+Softs are too attractive at tracks where real teams avoided them, worst at Singapore, and laps past the assumed
+cliff show no cliff. Both are waiting for the user's decision. Evidence: `reports/m5a.md`.

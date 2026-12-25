@@ -129,3 +129,18 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   chart uses two colours checked for colour blindness, and its scale fits the player's cars.
 - **Keys:** Q W E pit the first car for soft, medium and hard, R cancels, A S D set its pace; U I O, P and J K L do
   the same for the second. Every button shows its key.
+
+## M5a
+
+- **New tracks: Spielberg, Singapore, Suzuka and Austin** (user decision). Mexico City is the reserve.
+- **Their 2025 races are held back twice:** ordinary downloads skip them, and the fit ignores them if present.
+  `--final-test` writes its report once and refuses to run again, or on an uncommitted model.
+- **The first full refit since M2 changed nothing measured only on 2023-2024 at the first three tracks.** What
+  moved: 2025 pace and driver consistency (five fewer races), stationary times, wear between races (0.17 to
+  0.19, now from 17 tracks), and the borrowed soft cliff at Hungaroring and Monza (21 to 20 laps). One of
+  about 60 values moved by over two standard errors (ANT's consistency, 2.2). The new values were kept.
+- **Pit lane visits nobody chose are not stops:** those under a red flag, or made by at least 80% of cars on
+  one lap. Everyone was led through the pit lane at Spielberg in 2023. Stints cut short that way are also
+  left out of cliff ages.
+- **Suzuka's outline may turn through nothing** rather than a full circle, because the track crosses itself.
+- **The command-line race test uses another seed.** After the refit, NOR retires early with the old one.

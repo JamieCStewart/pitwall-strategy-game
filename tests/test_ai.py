@@ -10,11 +10,12 @@ from f1game.ai.strategies import NEVER, candidate_plans, choose_rivals
 from f1game.engine import start_race, visible
 from f1game.engine.params import SAFETY_CAR
 from f1game.engine.state import RaceState, Visible
+from f1game.models.config import load_model_config
 from f1game.models.race_params import race_params
 from f1game.race import Order, race
 from f1game.strategy_checks import simulated_data
 
-TRACKS = ["Hungaroring", "Monza", "Catalunya"]
+TRACKS = load_model_config().tracks
 HIDDEN = {
     "caution_at",
     "race_wear",
@@ -109,7 +110,7 @@ def test_the_command_line_race_follows_a_players_orders() -> None:
     params = race_params("Monza", 2025)
     car = params.cars.name.index("NOR")
     order = Order.parse("20.5:HARD")
-    lines = race(params, 3, car, [order])
+    lines = race(params, 4, car, [order])  # a race that NOR finishes
     assert len([line for line in lines if line[:3].strip().isdigit() and "NOR P" in line]) == 53
     assert any("NOR called in at 20.5" in line and "end of lap 21" in line for line in lines)
     assert any(line.startswith(" 1  ") for line in lines[lines.index("Result") :])

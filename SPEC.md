@@ -17,7 +17,7 @@ When realism and fun conflict, keep the fitted baseline realistic and tune the g
 ### In scope (version 1)
 
 - One player, one race at a time, two cars, all other cars run by AI
-- Dry races at three tracks: Hungaroring, Monza, Barcelona
+- Dry races at seven tracks: Hungaroring, Monza, Barcelona, Spielberg, Singapore, Suzuka, Austin
 - Decisions: when to pit, which compound to fit, pace mode
 - Safety cars, virtual safety cars, retirements, variable pit stops
 - Runs locally
@@ -211,13 +211,15 @@ Events are found by comparing the race before and after a step.
 
 ## 7. Validation
 
-**Data split:** fit track, tyre and overtaking parameters on 2023 and 2024. Test on the 2025 races at the three tracks. Take 2025 car and driver pace from *other* 2025 races only.
+**Data split:** fit track, tyre and overtaking parameters on 2023 and 2024. Test on the 2025 races at the seven tracks. Take 2025 car and driver pace from *other* 2025 races only.
+
+**Fresh test:** the 2025 races at Spielberg, Singapore, Suzuka and Austin are not downloaded until the model is committed, and are run once. Mexico City 2025 is also held out of fitting, as the reserve track. The original three tracks' 2025 races are no longer independent, so they are reported separately.
 
 | Check | Starting target |
 |---|---|
 | Green-flag lap time error on test races | Mean absolute error within 0.7% |
 | Winning time, for test races without a safety car | Median within 1% |
-| Stop count | Most common simulated count matches the real one at 2 or more of 3 tracks |
+| Stop count | Most common simulated count matches the real one at two thirds or more of the tracks in each group (2 of the original 3, 3 of the 4 new ones) |
 | Finishing order | Average rank correlation with the real result of 0.6 or more |
 | Spread of results | 80-97% of real finishes fall inside the simulated 5th-95th percentile range |
 | Retirements and safety cars | Simulated rate within 25% of the 2023-2025 rate |
@@ -240,7 +242,7 @@ reported as unclear, not as a pass.
 The 2025 results prompted two changes in milestone 4 (wear varying between races, and rivals trying every
 close number of stops), so later runs are no longer fully independent and must say so.
 
-Use 1,000 simulated races per track. With only three test races this is a sanity check, not proof, and the report must say so.
+Use 1,000 simulated races per track. With so few test races this is a sanity check, not proof, and the report must say so.
 
 **These targets are starting estimates. Claude must not loosen a target, drop a race or change the data split to get a pass.** If a target looks wrong, stop, explain why, and ask.
 
@@ -312,8 +314,20 @@ Work on one at a time, in order. Each ends with passing tests, a short report in
 - [ ] Balance report: always-push, always-conserve and random strategies all lose to the AI plan on average with equal cars
 - [ ] **User plays at least five races and decides what to tune**
 
-### M5: Breadth (later)
-More dry tracks first, then rain, then red flags. Write a spec update before starting.
+### M5a: More dry tracks
+- [ ] Evidence for each new track reviewed by the user before it is built
+- [ ] Old and new parameters compared, and the choice recorded
+- [ ] Section 8 complete at all seven tracks, with maps checked by the user
+- [ ] Always-push, always-conserve and random strategies lose to the AI plan at each new track
+- [ ] Report says whether any new track has an obvious best plan
+- [ ] Fresh 2025 test run once and reported, including misses
+- [ ] **User plays each new track**
+
+### M5b: Rain (later)
+Write a spec update before starting.
+
+### M5c: Red flags (later)
+Write a spec update before starting.
 
 ### M6: Multiplayer (later)
 Private rooms, with the server running the clock instead of the browser. Write a spec update before starting.

@@ -72,4 +72,13 @@ def is_training(config: ModelConfig) -> pl.Expr:
 
 
 def is_test(config: ModelConfig) -> pl.Expr:
-    return ~is_training(config) & pl.col("circuit").is_in(config.tracks)
+    return ~is_training(config) & pl.col("circuit").is_in([*config.tracks, *config.held_out])
+
+
+def forced_visits(laps: pl.DataFrame) -> pl.DataFrame:
+    """Laps on which a car entered the pit lane without choosing to: under a red flag, or with
+    nearly the whole field, as when the safety car leads everyone through it."""
+    in_lap = pl.col("exclusions").list.contains("in_lap")
+    everyone = in_lap.mean().over("session_key", "lap") >= 0.8
+    red = pl.col("track_status").list.contains("red_flag")
+    return laps.filter(in_lap & (everyone | red)).select("session_key", "driver_number", "lap")

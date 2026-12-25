@@ -40,8 +40,9 @@ def load_map(track: str, path: Path = ROOT / "config" / "maps.toml") -> TrackMap
 def build_map(sections: list[list[float]], heading: float) -> TrackMap:
     straights = [s[0] if len(s) == 1 else 0.0 for s in sections]
     turned = sum(s[1] for s in sections if len(s) == 2)
-    if abs(abs(turned) - 360) > 1e-6:
-        raise ValueError(f"the corners turn {turned:g} degrees, not a full circle")
+    # A lap turns a full circle, or not at all if it crosses over itself, as at Suzuka.
+    if min(abs(abs(turned) - 360), abs(turned)) > 1e-6:
+        raise ValueError(f"the corners turn {turned:g} degrees, neither a full circle nor none")
     lengths = _close_the_lap(sections, straights, heading)
     points, curvature = _walk(sections, lengths, heading)
     gaps = np.hypot(*(np.roll(points, -1, axis=0) - points).T)
