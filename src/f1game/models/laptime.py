@@ -252,13 +252,15 @@ def cliff_age(laps: pl.DataFrame, compound: str, track: str, config: ModelConfig
         .drop_nulls("tyre_age")
     )
     longest, enough = config.tyres.cliff_longest_stints, config.tyres.cliff_min_stints
+    before = config.tyres.cliff_share_of_longest
     ages = {
-        (str(circuit), str(c)): float(np.median(np.sort(rows["tyre_age"].to_numpy())[-longest:]))
+        (str(circuit), str(c)): before
+        * float(np.median(np.sort(rows["tyre_age"].to_numpy())[-longest:]))
         for (circuit, c), rows in stints.group_by(["circuit", "compound"])
         if rows.height >= enough
     }
     if (track, compound) in ages:
-        note = f"median of the {longest} longest stints at this track"
+        note = f"{before:g} of the median of the {longest} longest stints at this track"
         return assumed(ages[track, compound], note)
     # Where few cars used a tyre, even its longest stint was probably cut short by choice.
     shares = [

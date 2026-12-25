@@ -440,11 +440,12 @@ def stints(ages: dict[tuple[str, str], list[int]]) -> pl.DataFrame:
 
 
 def test_the_cliff_starts_just_before_the_longest_stints() -> None:
-    ordinary = [10] * 20
+    ordinary, share = [10] * 20, CONFIG.tyres.cliff_share_of_longest
+    assert 0.8 < share < 1
     laps = stints({("Monza", "HARD"): [*ordinary, 30, 31, 32, 33, 34]})
-    assert cliff_age(laps, "HARD", "Monza", CONFIG).value == 32
+    assert cliff_age(laps, "HARD", "Monza", CONFIG).value == pytest.approx(share * 32)
     freak = stints({("Monza", "HARD"): [*ordinary, 30, 31, 32, 33, 60]})
-    assert cliff_age(freak, "HARD", "Monza", CONFIG).value == 32
+    assert cliff_age(freak, "HARD", "Monza", CONFIG).value == pytest.approx(share * 32)
 
 
 def test_a_rarely_used_tyre_takes_its_cliff_from_the_medium() -> None:
@@ -456,4 +457,4 @@ def test_a_rarely_used_tyre_takes_its_cliff_from_the_medium() -> None:
             ("Catalunya", "MEDIUM"): [20] * 20,
         }
     )
-    assert cliff_age(laps, "SOFT", "Monza", CONFIG).value == pytest.approx(27)
+    assert cliff_age(laps, "SOFT", "Monza", CONFIG).value == pytest.approx(0.9 * 27)

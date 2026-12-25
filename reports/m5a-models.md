@@ -21,27 +21,27 @@ Surprising signs or sizes. These are left as fitted.
 
 | Track | Compound | Clean laps | Start vs medium (s) | Wear (s per lap) | Cliff from lap (assumed) | Source |
 |---|---|---|---|---|---|---|
-| Hungaroring | Soft | 18 | -0.16 ± 0.11 | 0.084 | 28 | assumed |
-| Hungaroring | Medium | 420 | 0 (reference) | 0.065 ± 0.008 | 30 | fitted |
-| Hungaroring | Hard | 895 | -0.07 ± 0.15 | 0.078 ± 0.010 | 39 | fitted |
-| Monza | Soft | 1 | -0.17 ± 0.11 | 0.082 | 21 | assumed |
-| Monza | Medium | 251 | 0 (reference) | 0.063 ± 0.013 | 23 | fitted |
-| Monza | Hard | 586 | -0.08 ± 0.20 | 0.065 ± 0.019 | 38 | fitted |
-| Barcelona | Soft | 348 | -0.18 ± 0.16 | 0.078 ± 0.016 | 25 | fitted |
-| Barcelona | Medium | 451 | 0 (reference) | 0.061 ± 0.012 | 27 | fitted |
-| Barcelona | Hard | 481 | 0.03 ± 0.12 | 0.055 ± 0.011 | 35 | fitted |
-| Spielberg | Soft | 6 | -0.14 ± 0.09 | 0.099 | 27 | assumed |
-| Spielberg | Medium | 508 | 0 (reference) | 0.076 ± 0.006 | 29 | fitted |
-| Spielberg | Hard | 735 | 0.08 ± 0.12 | 0.077 ± 0.005 | 33 | fitted |
-| Singapore | Soft | 83 | -0.06 ± 0.11 | 0.105 | 33 | assumed |
-| Singapore | Medium | 340 | 0 (reference) | 0.081 ± 0.022 | 36 | fitted |
-| Singapore | Hard | 509 | 0.66 ± 0.20 | 0.063 ± 0.008 | 41 | fitted |
-| Suzuka | Soft | 51 | -0.19 ± 0.12 | 0.144 | 13 | assumed |
-| Suzuka | Medium | 259 | 0 (reference) | 0.111 ± 0.012 | 21 | fitted |
-| Suzuka | Hard | 523 | -0.06 ± 0.17 | 0.094 ± 0.021 | 29 | fitted |
-| Austin | Soft | 8 | -0.20 ± 0.13 | 0.097 ± 0.032 | 28 | pooled |
-| Austin | Medium | 476 | 0 (reference) | 0.063 ± 0.017 | 30 | fitted |
-| Austin | Hard | 614 | 0.51 ± 0.13 | 0.038 ± 0.016 | 38 | fitted |
+| Hungaroring | Soft | 18 | -0.16 ± 0.11 | 0.084 | 25 | assumed |
+| Hungaroring | Medium | 420 | 0 (reference) | 0.065 ± 0.008 | 27 | fitted |
+| Hungaroring | Hard | 895 | -0.07 ± 0.15 | 0.078 ± 0.010 | 35 | fitted |
+| Monza | Soft | 1 | -0.17 ± 0.11 | 0.082 | 19 | assumed |
+| Monza | Medium | 251 | 0 (reference) | 0.063 ± 0.013 | 21 | fitted |
+| Monza | Hard | 586 | -0.08 ± 0.20 | 0.065 ± 0.019 | 34 | fitted |
+| Barcelona | Soft | 348 | -0.18 ± 0.16 | 0.078 ± 0.016 | 22 | fitted |
+| Barcelona | Medium | 451 | 0 (reference) | 0.061 ± 0.012 | 24 | fitted |
+| Barcelona | Hard | 481 | 0.03 ± 0.12 | 0.055 ± 0.011 | 32 | fitted |
+| Spielberg | Soft | 6 | -0.14 ± 0.09 | 0.099 | 24 | assumed |
+| Spielberg | Medium | 508 | 0 (reference) | 0.076 ± 0.006 | 26 | fitted |
+| Spielberg | Hard | 735 | 0.08 ± 0.12 | 0.077 ± 0.005 | 30 | fitted |
+| Singapore | Soft | 83 | -0.06 ± 0.11 | 0.105 | 30 | assumed |
+| Singapore | Medium | 340 | 0 (reference) | 0.081 ± 0.022 | 32 | fitted |
+| Singapore | Hard | 509 | 0.66 ± 0.20 | 0.063 ± 0.008 | 37 | fitted |
+| Suzuka | Soft | 51 | -0.19 ± 0.12 | 0.144 | 12 | assumed |
+| Suzuka | Medium | 259 | 0 (reference) | 0.111 ± 0.012 | 19 | fitted |
+| Suzuka | Hard | 523 | -0.06 ± 0.17 | 0.094 ± 0.021 | 26 | fitted |
+| Austin | Soft | 8 | -0.20 ± 0.13 | 0.097 ± 0.032 | 25 | pooled |
+| Austin | Medium | 476 | 0 (reference) | 0.063 ± 0.017 | 27 | fitted |
+| Austin | Hard | 614 | 0.51 ± 0.13 | 0.038 ± 0.016 | 34 | fitted |
 
 ### If the fuel assumption is wrong
 

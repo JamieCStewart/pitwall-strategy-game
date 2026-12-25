@@ -16,8 +16,10 @@ sensitivity_s_per_kg = [0.025, 0.035]
 min_laps = 150                  # fewer clean-air laps than this: pooled with other tracks
 min_laps_to_fit = 30            # fewer than this: no own estimate at all
 cliff_s_per_lap = 0.3           # assumed extra loss per lap beyond the cliff
-cliff_longest_stints = 5        # the cliff begins at the median age of this many longest stints, so just
-                                # before the longest, and one freak stint cannot set it
+cliff_longest_stints = 5        # the cliff follows the median age of this many longest stints, so one freak
+                                # stint cannot set it
+cliff_share_of_longest = 0.9    # and begins just before it. At 1.0 one stop was too often best at Barcelona
+                                # and Suzuka, where few did it in 2023-2024
 cliff_min_stints = 20           # fewer than this: taken from the medium's cliff at the same track
 thin_soft_wear_ratio = 1.3      # with too few laps to fit, softs wear at least this many times as fast as
                                 # mediums. Barcelona, the one track here with enough, measures 1.28

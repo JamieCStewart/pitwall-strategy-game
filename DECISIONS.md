@@ -148,5 +148,9 @@ Notable technical decisions, newest last. Scope and targets live in `SPEC.md`.
   where 80% of stints had ended). It is the median age of the five longest at that track, because single
   stints mislead: one 42-lap medium at Hungaroring, and a Barcelona hard listed as 49 laps old after a 25-lap
   stint. Tyres with under 20 stints take a share of the medium's cliff.
+- **The cliff begins at 90% of that age** (user decision). At 100%, a medium-hard one-stop was best in 38% of races
+  at Barcelona and 42% at Suzuka, where at most 12% of classified cars stopped once in 2023-2024.
+- **Push wears tyres at 3.2x, not 3.0x** (user decision). With the later cliff, pushing paid for 7 laps before a
+  stop at Austin, against a limit of 6.
 - **Softs with too few laps to fit wear at least 1.3 times as fast as mediums** (user decision: slightly quicker
   where evidence is lacking). Barcelona, the only track here with enough soft laps, measures 1.28.

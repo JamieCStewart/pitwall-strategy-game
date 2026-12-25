@@ -20,6 +20,7 @@ class Tyres:
     min_laps_to_fit: int
     cliff_s_per_lap: float
     cliff_longest_stints: int
+    cliff_share_of_longest: float
     cliff_min_stints: int
     thin_soft_wear_ratio: float
 
